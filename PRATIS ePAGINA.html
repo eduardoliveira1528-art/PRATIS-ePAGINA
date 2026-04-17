@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratis Digital | Tráfego e Estratégias Digitais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ================= VARIÁVEIS DE COR ================= */
+        :root {
+            --bg-main: #050505; /* Preto Absoluto */
+            --bg-sec: #111111;  /* Preto Mais Claro */
+            --bg-card: #1a1a1a; /* Fundo de Cards */
+            --text-main: #ffffff; /* Branco */
+            --text-muted: #a3a3a3; /* Cinza Claro para leitura */
+            --accent: #e50914; /* Vermelho Impactante */
+            --accent-hover: #b80710; /* Vermelho Escuro (Hover) */
+        }
+
+        /* ================= RESET E BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ================= BOTÕES ================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--accent);
+            color: var(--text-main);
+            padding: 18px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 9, 20, 0.6);
+        }
+
+        .highlight {
+            color: var(--accent);
+        }
+
+        /* ================= SEÇÃO 1: HERO ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* CAMINHO DA IMAGEM 1: Fundo Principal */
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)), url('beckgraund.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 100px 20px 60px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 900;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p.subheadline {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: #efefef;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .proof-badge {
+            display: inline-block;
+            background: rgba(229, 9, 20, 0.2);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--accent);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        /* ================= SEÇÃO 2: RESULTADOS ================= */
+        .results {
+            background-color: var(--bg-sec);
+            padding: 100px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .results-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .results-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .results-bullets {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .results-bullets li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            background: var(--bg-card);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .results-bullets i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .closing-phrase {
+            margin-top: 40px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        /* Estilo para a imagem de resultados */
+        .results-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+
+        /* ================= SEÇÃO 3: SERVIÇOS ================= */
+        .services {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-sec);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            background-color: var(--bg-card);
+            transform: translateY(-10px);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* ================= SEÇÃO 4 & 5: EQUIPE ================= */
+        .team-section {
+            background-color: var(--bg-sec);
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+        }
+
+        .founder-card {
+            background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-main) 100%);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 50px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* Estilos para as fotos da equipe */
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.2);
+        }
+
+        .founder-photo {
+            width: 180px;
+            height: 180px;
+            border-width: 4px;
+        }
+
+        .founder-card h3 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .founder-card .role {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .founder-card p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 15px auto;
+            color: #d1d1d1;
+        }
+
+        .founder-focus {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .team-member {
+            background-color: var(--bg-main);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            text-align: center; /* Centraliza a foto e o texto */
+        }
+
+        .team-member h4 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .team-member .role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .team-member p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        /* ================= SEÇÃO 6: FOTO IMPACTO ================= */
+        .impact-section {
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            /* CAMINHO DA IMAGEM 5: Fundo da seção de impacto */
+            background: linear-gradient(rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0.95)), url('impacto-fundo.png') center/cover;
+            background-attachment: fixed;
+            border-top: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .impact-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.3;
+            font-weight: 300;
+        }
+
+        .impact-section h2 strong {
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        /* ================= SEÇÃO 7: CTA FINAL ================= */
+        .cta-final {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: var(--bg-main);
+        }
+
+        .cta-final h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-final p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--bg-sec);
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        /* ================= RESPONSIVIDADE ================= */
+        @media (max-width: 992px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero, .impact-section {
+                background-attachment: scroll; /* Melhora a performance no mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="proof-badge">
+                <i class="fa-solid fa-chart-line" style="margin-right: 8px;"></i>
+                Mais de 10 milhões em vendas geradas
+            </div>
+            <h1>Sua empresa vendendo <span class="highlight">todos os dias</span> através do tráfego pago.</h1>
+            <p class="subheadline">Tráfego pago, estratégias digitais e produção de conteúdo focados em fazer sua empresa vender mais.</p>
+            <a href="https://wa.me/SEUNUMEROAQUI" target="_blank" class="btn">
+                <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <section class="results">
+        <div class="container results-grid">
+            <div class="results-content">
+                <h2>Resultados que <span class="highlight">falam por si</span></h2>
+                <p>Não trabalhamos com promessas. Trabalhamos com crescimento real.</p>
+                <p>Através de estratégias validadas de tráfego pago e marketing digital, ajudamos empresas a aumentar seu faturamento, atrair clientes qualificados e escalar suas vendas online.</p>
+                
+                <ul class="results-bullets">
+                    <li><i class="fa-solid fa-fire"></i> Campanhas otimizadas diariamente</li>
+                    <li><i class="fa-solid fa-user-check"></i> Geração constante de leads qualificados</li>
+                    <li><i class="fa-solid fa-arrow-trend-up"></i> Crescimento previsível e escalável</li>
+                    <li><i class="fa-solid fa-bullseye"></i> Estratégias testadas no mercado real</li>
+                </ul>
+
+                <p class="closing-phrase"></p>
+            </div>
+            
+            <div class="results-image">
+                <img src="resultados-crescimento.png" alt="Gráfico de crescimento em vendas da Pratis Digital">
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2>O que fazemos pela <span class="highlight">sua empresa</span></h2>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fa-solid fa-mouse-pointer service-icon"></i>
+                    <h3>Tráfego Pago</h3>
+                    <p>Gestão completa de anúncios no Instagram, Facebook e Google, focada em gerar leads e vendas todos os dias.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fa-solid fa-video service-icon"></i>
+                    <h3>Produção de Vídeo</h3>
+                    <p>Criamos vídeos estratégicos que prendem atenção, geram conexão e aumentam suas conversões.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fa-solid fa-hashtag service-icon"></i>
+                    <h3>Social Media</h3>
+                    <p>Gestão de redes sociais com posicionamento estratégico, crescimento de audiência e autoridade.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fa-solid fa-chess-knight service-icon"></i>
+                    <h3>Estratégias Digitais</h3>
+                    <p>Planejamento completo para transformar sua presença online em uma máquina de vendas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Quem está <span class="highlight">por trás</span> do seu sucesso</h2>
+            </div>
+
+            <div class="founder-card">
+                <img src="lucas-pratis.png" alt="Foto de Lucas Pratis" class="team-photo founder-photo">
+                
+                <h3>Lucas Pratis</h3>
+                <span class="role">Fundador & Estrategista</span>
+                <p>Com mais de 8 anos de experiência, Lucas Pratis é especialista em tráfego pago e estratégias de marketing digital.</p>
+                <p>Ao longo de sua trajetória, ajudou empresas a saírem do zero e alcançarem resultados expressivos através da internet.</p>
+                <div class="founder-focus">
+                    Seu foco é simples: <span class="highlight">gerar crescimento real, previsível e escalável</span> para cada cliente.
+                </div>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="eduard-oliveira.png" alt="Foto de Eduard de Oliveira" class="team-photo">
+                    
+                    <h4>Eduard de Oliveira</h4>
+                    <span class="role">Especialista Audiovisual</span>
+                    <p>Editor, especialista em roteirização, edição e gravação.</p>
+                    <p>Transforma ideias em conteúdos visuais que geram impacto. Com domínio técnico e visão estratégica, cria vídeos que prendem a atenção e aumentam o engajamento nas redes sociais.</p>
+                </div>
+
+                <div class="team-member">
+                    <img src="kauan-gomes.png" alt="Foto de Kauan Gomes" class="team-photo">
+                    
+                    <h4>Kauan Gomes</h4>
+                    <span class="role">Estrategista Digital</span>
+                    <p>Social media, estrategista digital e especialista em vendas online através das redes sociais.</p>
+                    <p>Kauan atua diretamente no posicionamento digital das marcas, criando estratégias que atraem, engajam e convertem seguidores em clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact-section">
+        <h2>Não somos apenas uma agência.<br><strong>Somos o time que vai te ajudar e caminhar com você</strong> em busca do crescimento da sua empresa através das vendas online.</h2>
+    </section>
+
+    <section class="cta-final">
+        <div class="container">
+            <h2>Pronto para levar sua empresa para <span class="highlight">outro nível?</span></h2>
+            <p>Se você quer aumentar suas vendas e ter resultados reais no digital, chegou a hora de dar o próximo passo.</p>
+            <a href="https://wa.me/SEUNUMEROAQUI" target="_blank" class="btn">
+                Falar com um especialista <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Pratis Digital. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
