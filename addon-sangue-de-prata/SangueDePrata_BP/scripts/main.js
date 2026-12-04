@@ -23,6 +23,7 @@ import { tickPaisagem } from "./paisagem.js";
 import { tickHistoria, eventoHistoria, aoAbaterHistoria, chefeDerrotado, linhaRastreador, falarComElowen, tickElowen } from "./historia.js";
 import { tickReinos, aoRenascerReinos } from "./reinos.js";
 import { abrirAtlas } from "./atlas.js";
+import { tickPovo, falarComMorador } from "./povo.js";
 
 // ---------------------------------------------------------------------------
 // Uso de itens
@@ -228,6 +229,7 @@ world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
     return abrirComTentativas(p, async (j) => {
       if (!(await eventoHistoria(j, "falar", "mestre"))) return falarComMestre(j, tipo.slice(10));
     });
+  if (tipo === "sp:aldeao") return abrirComTentativas(p, (j) => falarComMorador(j, npc));
   if (tipo === "sp:arquimaga") return abrirComTentativas(p, falarComArquimaga);
   if (tipo === "sp:maga") return abrirComTentativas(p, (j) => falarComMaga(j, npc));
   if (tipo === "sp:elowen") return abrirComTentativas(p, falarComElowen);
@@ -389,6 +391,7 @@ system.runInterval(() => {
   if (ciclo % 2 === 0) seguro(tickHistoria);
   if (ciclo % 2 === 1) seguro(tickReinos);
   if (ciclo % 6 === 2) seguro(tickFronteiras);
+  if (ciclo % 2 === 0) seguro(tickPovo);
 
   for (const p of world.getAllPlayers()) {
     try {

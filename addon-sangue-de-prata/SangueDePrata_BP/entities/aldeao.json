@@ -1,0 +1,1550 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sp:aldeao",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "sp:acao": {
+          "type": "int",
+          "range": [
+            0,
+            7
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "passear": {
+        "minecraft:behavior.random_stroll": {
+          "priority": 7,
+          "speed_multiplier": 0.55,
+          "xz_dist": 6,
+          "y_dist": 2,
+          "interval": 80
+        }
+      },
+      "parado": {
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
+        }
+      },
+      "acordado": {
+        "minecraft:behavior.look_at_player": {
+          "priority": 5,
+          "look_distance": 7,
+          "probability": 0.35,
+          "angle_of_view_horizontal": 300
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 8
+        }
+      },
+      "crianca": {
+        "minecraft:scale": {
+          "value": 0.58
+        },
+        "minecraft:is_baby": {},
+        "minecraft:collision_box": {
+          "width": 0.4,
+          "height": 1.0
+        }
+      },
+      "ir_0": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_0"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_1": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_1"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_2": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_2"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_3": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_3"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_4": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_4"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_5": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_5"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_6": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_6"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_7": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_7"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_8": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_8"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_9": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_9"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_10": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_10"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_11": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_11"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_12": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_12"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_13": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_13"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_14": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_14"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "ir_15": {
+        "minecraft:behavior.move_to_block": {
+          "priority": 3,
+          "tick_interval": 10,
+          "start_chance": 1.0,
+          "search_range": 40,
+          "search_height": 12,
+          "goal_radius": 1.1,
+          "speed_multiplier": 0.7,
+          "target_selection_method": "nearest",
+          "target_blocks": [
+            "sp:destino_15"
+          ],
+          "on_reach": [
+            {
+              "event": "sp:chegou",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      "p0": {
+        "minecraft:skin_id": {
+          "value": 0
+        }
+      },
+      "p1": {
+        "minecraft:skin_id": {
+          "value": 1
+        }
+      },
+      "p2": {
+        "minecraft:skin_id": {
+          "value": 2
+        }
+      },
+      "p3": {
+        "minecraft:skin_id": {
+          "value": 3
+        }
+      },
+      "p4": {
+        "minecraft:skin_id": {
+          "value": 4
+        }
+      },
+      "p5": {
+        "minecraft:skin_id": {
+          "value": 5
+        }
+      },
+      "p6": {
+        "minecraft:skin_id": {
+          "value": 6
+        }
+      },
+      "p7": {
+        "minecraft:skin_id": {
+          "value": 7
+        }
+      },
+      "p8": {
+        "minecraft:skin_id": {
+          "value": 8
+        }
+      },
+      "p9": {
+        "minecraft:skin_id": {
+          "value": 9
+        }
+      },
+      "v0": {
+        "minecraft:variant": {
+          "value": 0
+        }
+      },
+      "v1": {
+        "minecraft:variant": {
+          "value": 1
+        }
+      },
+      "v2": {
+        "minecraft:variant": {
+          "value": 2
+        }
+      },
+      "v3": {
+        "minecraft:variant": {
+          "value": 3
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "sp_npc",
+          "sp_aldeao",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.8
+      },
+      "minecraft:movement": {
+        "value": 0.5
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true,
+        "avoid_damage_blocks": true,
+        "can_open_doors": true,
+        "can_pass_doors": true,
+        "can_walk": true
+      },
+      "minecraft:annotation.open_door": {},
+      "minecraft:follow_range": {
+        "value": 48,
+        "max": 48
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:nameable": {
+        "always_show": false,
+        "allow_name_tag_renaming": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_water": true,
+        "breathes_air": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.avoid_mob_type": {
+        "priority": 1,
+        "max_dist": 10,
+        "walk_speed_multiplier": 0.8,
+        "sprint_speed_multiplier": 1.1,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "monster"
+            },
+            "max_dist": 10,
+            "walk_speed_multiplier": 0.8,
+            "sprint_speed_multiplier": 1.1
+          }
+        ]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "sp:parar",
+              "target": "self"
+            },
+            "interact_text": "Conversar",
+            "swing": false
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "sequence": [
+          {
+            "randomize": [
+              {
+                "weight": 3,
+                "add": {
+                  "component_groups": [
+                    "p0"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "p1"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "p2"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "p3"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "p4"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "p5"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "p6"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "p7"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "p8"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "randomize": [
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "v0"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "v1"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "v2"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "v3"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "add": {
+              "component_groups": [
+                "passear",
+                "acordado"
+              ]
+            }
+          }
+        ]
+      },
+      "sp:passear": {
+        "remove": {
+          "component_groups": [
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "passear",
+            "acordado"
+          ]
+        }
+      },
+      "sp:parar": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "parado",
+            "acordado"
+          ]
+        }
+      },
+      "sp:chegou": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "parado",
+            "acordado"
+          ]
+        }
+      },
+      "sp:dormir": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "acordado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "parado"
+          ]
+        }
+      },
+      "sp:ir_0": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_0",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_1": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_1",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_2": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_2",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_3": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_3",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_4": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_4",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_5": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_5",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_6": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_6",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_7": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_7",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_8": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_8",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_9": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_9",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_10": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_10",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_11": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_12",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_11",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_12": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_13",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_12",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_13": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_14",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_13",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_14": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_15"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_14",
+            "acordado"
+          ]
+        }
+      },
+      "sp:ir_15": {
+        "remove": {
+          "component_groups": [
+            "passear",
+            "parado",
+            "ir_0",
+            "ir_1",
+            "ir_2",
+            "ir_3",
+            "ir_4",
+            "ir_5",
+            "ir_6",
+            "ir_7",
+            "ir_8",
+            "ir_9",
+            "ir_10",
+            "ir_11",
+            "ir_12",
+            "ir_13",
+            "ir_14"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ir_15",
+            "acordado"
+          ]
+        }
+      },
+      "sp:prof_0": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p0"
+          ]
+        }
+      },
+      "sp:prof_1": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p1"
+          ]
+        }
+      },
+      "sp:prof_2": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p2"
+          ]
+        }
+      },
+      "sp:prof_3": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p3"
+          ]
+        }
+      },
+      "sp:prof_4": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p4"
+          ]
+        }
+      },
+      "sp:prof_5": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p5"
+          ]
+        }
+      },
+      "sp:prof_6": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p6"
+          ]
+        }
+      },
+      "sp:prof_7": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p7"
+          ]
+        }
+      },
+      "sp:prof_8": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p8"
+          ]
+        }
+      },
+      "sp:prof_9": {
+        "remove": {
+          "component_groups": [
+            "p0",
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "crianca"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "p9",
+            "crianca"
+          ]
+        }
+      },
+      "sp:var_0": {
+        "remove": {
+          "component_groups": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "v0"
+          ]
+        }
+      },
+      "sp:var_1": {
+        "remove": {
+          "component_groups": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "v1"
+          ]
+        }
+      },
+      "sp:var_2": {
+        "remove": {
+          "component_groups": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "v2"
+          ]
+        }
+      },
+      "sp:var_3": {
+        "remove": {
+          "component_groups": [
+            "v0",
+            "v1",
+            "v2",
+            "v3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "v3"
+          ]
+        }
+      }
+    }
+  }
+}

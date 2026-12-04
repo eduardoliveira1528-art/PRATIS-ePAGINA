@@ -1,0 +1,98 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:aldeao",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "t0": "textures/entity/sp/povo/povo_0",
+        "t1": "textures/entity/sp/povo/povo_1",
+        "t2": "textures/entity/sp/povo/povo_2",
+        "t3": "textures/entity/sp/povo/povo_3",
+        "t4": "textures/entity/sp/povo/povo_4",
+        "t5": "textures/entity/sp/povo/povo_5",
+        "t6": "textures/entity/sp/povo/povo_6",
+        "t7": "textures/entity/sp/povo/povo_7",
+        "t8": "textures/entity/sp/povo/povo_8",
+        "t9": "textures/entity/sp/povo/povo_9",
+        "t10": "textures/entity/sp/povo/povo_10",
+        "t11": "textures/entity/sp/povo/povo_11",
+        "t12": "textures/entity/sp/povo/povo_12",
+        "t13": "textures/entity/sp/povo/povo_13",
+        "t14": "textures/entity/sp/povo/povo_14",
+        "t15": "textures/entity/sp/povo/povo_15",
+        "t16": "textures/entity/sp/povo/povo_16",
+        "t17": "textures/entity/sp/povo/povo_17",
+        "t18": "textures/entity/sp/povo/povo_18",
+        "t19": "textures/entity/sp/povo/povo_19",
+        "t20": "textures/entity/sp/povo/povo_20",
+        "t21": "textures/entity/sp/povo/povo_21",
+        "t22": "textures/entity/sp/povo/povo_22",
+        "t23": "textures/entity/sp/povo/povo_23",
+        "t24": "textures/entity/sp/povo/povo_24",
+        "t25": "textures/entity/sp/povo/povo_25",
+        "t26": "textures/entity/sp/povo/povo_26",
+        "t27": "textures/entity/sp/povo/povo_27",
+        "t28": "textures/entity/sp/povo/povo_28",
+        "t29": "textures/entity/sp/povo/povo_29",
+        "t30": "textures/entity/sp/povo/povo_30",
+        "t31": "textures/entity/sp/povo/povo_31",
+        "t32": "textures/entity/sp/povo/povo_32",
+        "t33": "textures/entity/sp/povo/povo_33",
+        "t34": "textures/entity/sp/povo/povo_34",
+        "t35": "textures/entity/sp/povo/povo_35",
+        "t36": "textures/entity/sp/povo/povo_36",
+        "t37": "textures/entity/sp/povo/povo_37",
+        "t38": "textures/entity/sp/povo/povo_38",
+        "t39": "textures/entity/sp/povo/povo_39"
+      },
+      "geometry": {
+        "default": "geometry.sp.povo"
+      },
+      "animations": {
+        "base": "animation.sp.povo.base",
+        "olhar": "animation.sp.povo.olhar",
+        "andar": "animation.sp.povo.andar",
+        "trab_ferreiro": "animation.sp.povo.trab_ferreiro",
+        "trab_padeiro": "animation.sp.povo.trab_padeiro",
+        "trab_taverneiro": "animation.sp.povo.trab_taverneiro",
+        "trab_herbalista": "animation.sp.povo.trab_herbalista",
+        "trab_escriba": "animation.sp.povo.trab_escriba",
+        "trab_tecela": "animation.sp.povo.trab_tecela",
+        "trab_campones": "animation.sp.povo.trab_campones",
+        "trab_pescador": "animation.sp.povo.trab_pescador",
+        "trab_sacerdote": "animation.sp.povo.trab_sacerdote",
+        "trab_crianca": "animation.sp.povo.trab_crianca",
+        "falar": "animation.sp.povo.falar",
+        "ouvir": "animation.sp.povo.ouvir",
+        "acenar": "animation.sp.povo.acenar",
+        "sentar": "animation.sp.povo.sentar",
+        "dormir": "animation.sp.povo.dormir",
+        "medo": "animation.sp.povo.medo",
+        "ctrl": "controller.animation.sp.povo"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.idx = q.skin_id * 4 + q.variant;",
+          "v.acao = q.property('sp:acao');"
+        ],
+        "animate": [
+          "base",
+          {
+            "olhar": "v.acao != 6 && v.acao != 1"
+          },
+          "ctrl"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.povo"
+      ],
+      "spawn_egg": {
+        "base_color": "#8a6a44",
+        "overlay_color": "#d8ccb0"
+      }
+    }
+  }
+}

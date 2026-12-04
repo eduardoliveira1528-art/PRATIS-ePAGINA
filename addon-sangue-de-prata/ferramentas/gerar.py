@@ -21,6 +21,7 @@ import modelos  # noqa: E402
 import icones  # noqa: E402
 import npcs  # noqa: E402
 import veiculos  # noqa: E402
+import povo  # noqa: E402
 from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
 from historia import MUNDO, NACOES, REINOS, CAPITULOS, FINAIS, PERSONAGENS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
@@ -1159,6 +1160,149 @@ def gerar_npcs():
                    {"A": "minecraft:paper", "P": "tag:minecraft:planks", "S": "minecraft:stick"}, "sp:quadro_avisos")
 
 
+
+N_DESTINOS = 16
+
+
+def gerar_povo():
+    """Moradores de Ermeria: um só tipo de entidade com 10 ofícios x 4 aparências, rotina guiada por script."""
+    m, imgs = povo.gerar()
+    escrever(os.path.join(RP, "models", "entity", "povo.geo.json"), m.geometria_json())
+    texturas = {}
+    for i, img in enumerate(imgs):
+        salvar_png(img, os.path.join(RP, "textures", "entity", "sp", "povo", f"povo_{i}.png"))
+        texturas[f"t{i}"] = f"textures/entity/sp/povo/povo_{i}"
+    escrever(os.path.join(RP, "animations", "sp_povo.animation.json"),
+             {"format_version": "1.8.0", "animations": povo.animacoes()})
+    escrever(os.path.join(RP, "animation_controllers", "sp_povo.animation_controllers.json"),
+             {"format_version": "1.10.0", "animation_controllers": povo.controlador()})
+    vis = povo.visibilidade()
+    escrever(os.path.join(RP, "render_controllers", "sp_povo.render_controllers.json"), {
+        "format_version": "1.8.0", "render_controllers": {"controller.render.sp.povo": {
+            "arrays": {"textures": {"Array.pele": [f"Texture.t{i}" for i in range(len(imgs))]}},
+            "geometry": "Geometry.default", "materials": [{"*": "Material.default"}],
+            "textures": ["Array.pele[v.idx]"],
+            "part_visibility": [{"*": True}] + [{osso: e} for osso, e in sorted(vis.items())]}}})
+    anims = {k.split(".")[-1]: k for k in povo.animacoes()}
+    anims["ctrl"] = "controller.animation.sp.povo"
+    escrever(os.path.join(RP, "entity", "aldeao.entity.json"), {
+        "format_version": "1.10.0",
+        "minecraft:client_entity": {"description": {
+            "identifier": "sp:aldeao",
+            "materials": {"default": "entity_alphatest"},
+            "textures": texturas,
+            "geometry": {"default": "geometry.sp.povo"},
+            "animations": anims,
+            "scripts": {
+                "pre_animation": ["v.idx = q.skin_id * 4 + q.variant;", "v.acao = q.property('sp:acao');"],
+                "animate": ["base", {"olhar": "v.acao != 6 && v.acao != 1"}, "ctrl"],
+            },
+            "render_controllers": ["controller.render.sp.povo"],
+            "spawn_egg": {"base_color": "#8a6a44", "overlay_color": "#d8ccb0"},
+        }},
+    })
+    # marcadores de destino invisíveis (o morador caminha até o seu com move_to_block)
+    salvar_png(Image.new("RGBA", (16, 16), (0, 0, 0, 0)), os.path.join(RP, "textures", "blocks", NS, "vazio.png"))
+    TERRAIN_TEX["sp_vazio"] = {"textures": "textures/blocks/sp/vazio"}
+    for k in range(N_DESTINOS):
+        escrever(os.path.join(BP, "blocks", f"destino_{k}.json"), {
+            "format_version": "1.21.40",
+            "minecraft:block": {
+                "description": {"identifier": f"sp:destino_{k}", "menu_category": {"category": "none"}},
+                "components": {
+                    "minecraft:collision_box": False,
+                    "minecraft:selection_box": False,
+                    "minecraft:light_dampening": 0,
+                    "minecraft:destructible_by_mining": {"seconds_to_destroy": 0},
+                    "minecraft:destructible_by_explosion": False,
+                    "minecraft:loot": "loot_tables/blocks/sp/vazio.json",
+                    "minecraft:material_instances": {"*": {"texture": "sp_vazio", "render_method": "alpha_test",
+                                                           "ambient_occlusion": False, "face_dimming": False}},
+                },
+            },
+        })
+    escrever(os.path.join(BP, "loot_tables", "blocks", "sp", "vazio.json"), {"pools": []})
+    ofi = povo.OFICIOS
+    todos_ir = [f"ir_{k}" for k in range(N_DESTINOS)]
+    grupos = {
+        "passear": {"minecraft:behavior.random_stroll": {"priority": 7, "speed_multiplier": 0.55, "xz_dist": 6, "y_dist": 2, "interval": 80}},
+        "parado": {"minecraft:behavior.random_look_around": {"priority": 9}},
+        "acordado": {
+            "minecraft:behavior.look_at_player": {"priority": 5, "look_distance": 7, "probability": 0.35, "angle_of_view_horizontal": 300},
+            "minecraft:behavior.random_look_around": {"priority": 8},
+        },
+        "crianca": {"minecraft:scale": {"value": 0.58}, "minecraft:is_baby": {},
+                    "minecraft:collision_box": {"width": 0.4, "height": 1.0}},
+    }
+    for k in range(N_DESTINOS):
+        grupos[f"ir_{k}"] = {"minecraft:behavior.move_to_block": {
+            "priority": 3, "tick_interval": 10, "start_chance": 1.0, "search_range": 40, "search_height": 12,
+            "goal_radius": 1.1, "speed_multiplier": 0.7, "target_selection_method": "nearest",
+            "target_blocks": [f"sp:destino_{k}"], "on_reach": [{"event": "sp:chegou", "target": "self"}]}}
+    for p in range(len(ofi)):
+        grupos[f"p{p}"] = {"minecraft:skin_id": {"value": p}}
+    for v in range(povo.N_VAR):
+        grupos[f"v{v}"] = {"minecraft:variant": {"value": v}}
+    todos_p = [f"p{p}" for p in range(len(ofi))]
+    todos_v = [f"v{v}" for v in range(povo.N_VAR)]
+    eventos = {
+        "minecraft:entity_spawned": {"sequence": [
+            {"randomize": [{"weight": 3 if p == 0 else 1, "add": {"component_groups": [f"p{p}"]}} for p in range(len(ofi) - 1)]},
+            {"randomize": [{"weight": 1, "add": {"component_groups": [f"v{v}"]}} for v in range(povo.N_VAR)]},
+            {"add": {"component_groups": ["passear", "acordado"]}},
+        ]},
+        "sp:passear": {"remove": {"component_groups": ["parado"] + todos_ir}, "add": {"component_groups": ["passear", "acordado"]}},
+        "sp:parar": {"remove": {"component_groups": ["passear"] + todos_ir}, "add": {"component_groups": ["parado", "acordado"]}},
+        "sp:chegou": {"remove": {"component_groups": ["passear"] + todos_ir}, "add": {"component_groups": ["parado", "acordado"]}},
+        "sp:dormir": {"remove": {"component_groups": ["passear", "acordado"] + todos_ir}, "add": {"component_groups": ["parado"]}},
+    }
+    for k in range(N_DESTINOS):
+        eventos[f"sp:ir_{k}"] = {"remove": {"component_groups": ["passear", "parado"] + [g for g in todos_ir if g != f"ir_{k}"]},
+                                 "add": {"component_groups": [f"ir_{k}", "acordado"]}}
+    for p in range(len(ofi)):
+        ad = [f"p{p}"] + (["crianca"] if ofi[p] == "crianca" else [])
+        eventos[f"sp:prof_{p}"] = {"remove": {"component_groups": todos_p + ["crianca"]}, "add": {"component_groups": ad}}
+    for v in range(povo.N_VAR):
+        eventos[f"sp:var_{v}"] = {"remove": {"component_groups": todos_v}, "add": {"component_groups": [f"v{v}"]}}
+    comp = {
+        "minecraft:type_family": {"family": ["sp_npc", "sp_aldeao", "mob"]},
+        "minecraft:health": {"value": 20, "max": 20},
+        "minecraft:collision_box": {"width": 0.6, "height": 1.8},
+        "minecraft:movement": {"value": 0.5},
+        "minecraft:movement.basic": {},
+        "minecraft:jump.static": {},
+        "minecraft:navigation.walk": {"can_path_over_water": False, "avoid_water": True, "avoid_damage_blocks": True,
+                                      "can_open_doors": True, "can_pass_doors": True, "can_walk": True},
+        "minecraft:annotation.open_door": {},
+        "minecraft:follow_range": {"value": 48, "max": 48},
+        "minecraft:physics": {},
+        "minecraft:pushable": {"is_pushable": True, "is_pushable_by_piston": True},
+        "minecraft:persistent": {},
+        "minecraft:nameable": {"always_show": False, "allow_name_tag_renaming": False},
+        "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": False}]},
+        "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0, "breathes_water": True, "breathes_air": True},
+        "minecraft:conditional_bandwidth_optimization": {},
+        "minecraft:behavior.float": {"priority": 0},
+        "minecraft:behavior.avoid_mob_type": {"priority": 1, "max_dist": 10, "walk_speed_multiplier": 0.8, "sprint_speed_multiplier": 1.1,
+                                              "entity_types": [{"filters": {"test": "is_family", "subject": "other", "value": "monster"},
+                                                                "max_dist": 10, "walk_speed_multiplier": 0.8, "sprint_speed_multiplier": 1.1}]},
+        "minecraft:interact": {"interactions": [{
+            "on_interact": {"filters": {"test": "is_family", "subject": "other", "value": "player"}, "event": "sp:parar", "target": "self"},
+            "interact_text": "Conversar", "swing": False}]},
+    }
+    escrever(os.path.join(BP, "entities", "aldeao.json"), {
+        "format_version": FMT_ENT,
+        "minecraft:entity": {
+            "description": {"identifier": "sp:aldeao", "is_spawnable": True, "is_summonable": True, "is_experimental": False,
+                            "properties": {"sp:acao": {"type": "int", "range": [0, 7], "default": 0, "client_sync": True}}},
+            "component_groups": grupos, "components": comp, "events": eventos,
+        },
+    })
+    LANG.append("entity.sp:aldeao.name=Morador de Ermeria")
+    LANG.append("item.spawn_egg.entity.sp:aldeao.name=Invocar Morador")
+    for k in range(N_DESTINOS):
+        LANG.append(f"tile.sp:destino_{k}.name=Marco de Caminho")
+
 def gerar_veiculos():
     """Carroça de lona puxada por cavalo: montável (condutor + passageiro), com baú e 4 aparências."""
     m, imgs = veiculos.gerar()
@@ -1415,6 +1559,7 @@ def main():
     gerar_monstros()
     gerar_npcs()
     gerar_veiculos()
+    gerar_povo()
     gerar_nevoas()
     dados_script()
     copiar_scripts()

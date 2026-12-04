@@ -1,0 +1,272 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sp.povo": {
+      "initial_state": "livre",
+      "states": {
+        "livre": {
+          "animations": [
+            "andar"
+          ],
+          "transitions": [
+            {
+              "trabalho": "v.acao == 1"
+            },
+            {
+              "falar": "v.acao == 2"
+            },
+            {
+              "ouvir": "v.acao == 3"
+            },
+            {
+              "acenar": "v.acao == 4"
+            },
+            {
+              "sentar": "v.acao == 5"
+            },
+            {
+              "dormir": "v.acao == 6"
+            },
+            {
+              "medo": "v.acao == 7"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "trabalho": {
+          "animations": [
+            {
+              "trab_campones": "q.skin_id == 0"
+            },
+            {
+              "trab_taverneiro": "q.skin_id == 1"
+            },
+            {
+              "trab_ferreiro": "q.skin_id == 2"
+            },
+            {
+              "trab_padeiro": "q.skin_id == 3"
+            },
+            {
+              "trab_herbalista": "q.skin_id == 4"
+            },
+            {
+              "trab_escriba": "q.skin_id == 5"
+            },
+            {
+              "trab_tecela": "q.skin_id == 6"
+            },
+            {
+              "trab_pescador": "q.skin_id == 7"
+            },
+            {
+              "trab_sacerdote": "q.skin_id == 8"
+            },
+            {
+              "trab_crianca": "q.skin_id == 9"
+            }
+          ],
+          "transitions": [
+            {
+              "livre": "v.acao == 0"
+            },
+            {
+              "falar": "v.acao == 2"
+            },
+            {
+              "ouvir": "v.acao == 3"
+            },
+            {
+              "acenar": "v.acao == 4"
+            },
+            {
+              "sentar": "v.acao == 5"
+            },
+            {
+              "dormir": "v.acao == 6"
+            },
+            {
+              "medo": "v.acao == 7"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "falar": {
+          "animations": [
+            "falar"
+          ],
+          "transitions": [
+            {
+              "livre": "v.acao == 0"
+            },
+            {
+              "trabalho": "v.acao == 1"
+            },
+            {
+              "ouvir": "v.acao == 3"
+            },
+            {
+              "acenar": "v.acao == 4"
+            },
+            {
+              "sentar": "v.acao == 5"
+            },
+            {
+              "dormir": "v.acao == 6"
+            },
+            {
+              "medo": "v.acao == 7"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "ouvir": {
+          "animations": [
+            "ouvir"
+          ],
+          "transitions": [
+            {
+              "livre": "v.acao == 0"
+            },
+            {
+              "trabalho": "v.acao == 1"
+            },
+            {
+              "falar": "v.acao == 2"
+            },
+            {
+              "acenar": "v.acao == 4"
+            },
+            {
+              "sentar": "v.acao == 5"
+            },
+            {
+              "dormir": "v.acao == 6"
+            },
+            {
+              "medo": "v.acao == 7"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "acenar": {
+          "animations": [
+            "acenar"
+          ],
+          "transitions": [
+            {
+              "livre": "v.acao == 0"
+            },
+            {
+              "trabalho": "v.acao == 1"
+            },
+            {
+              "falar": "v.acao == 2"
+            },
+            {
+              "ouvir": "v.acao == 3"
+            },
+            {
+              "sentar": "v.acao == 5"
+            },
+            {
+              "dormir": "v.acao == 6"
+            },
+            {
+              "medo": "v.acao == 7"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "sentar": {
+          "animations": [
+            "sentar"
+          ],
+          "transitions": [
+            {
+              "livre": "v.acao == 0"
+            },
+            {
+              "trabalho": "v.acao == 1"
+            },
+            {
+              "falar": "v.acao == 2"
+            },
+            {
+              "ouvir": "v.acao == 3"
+            },
+            {
+              "acenar": "v.acao == 4"
+            },
+            {
+              "dormir": "v.acao == 6"
+            },
+            {
+              "medo": "v.acao == 7"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "dormir": {
+          "animations": [
+            "dormir"
+          ],
+          "transitions": [
+            {
+              "livre": "v.acao == 0"
+            },
+            {
+              "trabalho": "v.acao == 1"
+            },
+            {
+              "falar": "v.acao == 2"
+            },
+            {
+              "ouvir": "v.acao == 3"
+            },
+            {
+              "acenar": "v.acao == 4"
+            },
+            {
+              "sentar": "v.acao == 5"
+            },
+            {
+              "medo": "v.acao == 7"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "medo": {
+          "animations": [
+            "medo",
+            "andar"
+          ],
+          "transitions": [
+            {
+              "livre": "v.acao == 0"
+            },
+            {
+              "trabalho": "v.acao == 1"
+            },
+            {
+              "falar": "v.acao == 2"
+            },
+            {
+              "ouvir": "v.acao == 3"
+            },
+            {
+              "acenar": "v.acao == 4"
+            },
+            {
+              "sentar": "v.acao == 5"
+            },
+            {
+              "dormir": "v.acao == 6"
+            }
+          ],
+          "blend_transition": 0.3
+        }
+      }
+    }
+  }
+}

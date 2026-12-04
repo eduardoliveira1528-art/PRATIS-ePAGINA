@@ -2,7 +2,8 @@
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { DADOS } from "./dados.js";
-import { Obra, chao, carregado, gerarCidade, CIDADE_NPCS, placa } from "./construcao.js";
+import { Obra, chao, carregado, gerarCidade, CIDADE_NPCS, CIDADE_CASAS, placa } from "./construcao.js";
+import { povoarCasas } from "./povo.js";
 import { posCapital, portoesCapital, nacaoDe, MEIO_CIDADE } from "./rede.js";
 import { dist, som } from "./util.js";
 import { eventoHistoria, falasHistoria } from "./historia.js";
@@ -126,13 +127,10 @@ function povoar(dim, id, info) {
   const chave = "sp:cap_povo_" + id;
   if (world.getDynamicProperty(chave) !== true) {
     world.setDynamicProperty(chave, true);
-    for (const m of CIDADE_NPCS.moradores) {
-      try {
-        dim.spawnEntity("minecraft:villager_v2", abs(m));
-      } catch (e) {
-        /* nada */
-      }
-    }
+    // moradores com ofício, casa e rotina (as casas da capital recém-erguida)
+    if (CIDADE_CASAS.length)
+      povoarCasas(dim, { x: info.x, y: info.y, z: info.z }, CIDADE_CASAS, { nome: n.capital, regiao: n.nome, tipo: n.id, max: 16, praca: { x: 0, z: -28 }, raioPraca: 4 });
+    else for (const m of CIDADE_NPCS.moradores) criar(dim, "sp:aldeao", abs(m));
     const merc = criar(dim, "sp:mercador", abs(CIDADE_NPCS.mercador), `§eMercador\n§7${n.capital}`);
     void merc;
     for (const c of [{ x: 10, y: 0, z: -27 }, { x: -3, y: 0, z: 30 }]) {

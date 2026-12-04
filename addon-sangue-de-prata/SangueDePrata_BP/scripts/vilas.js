@@ -4,6 +4,7 @@ import { DADOS } from "./dados.js";
 import { Obra, chao, carregado, gerarVila, temaDoTerreno, rngDe, placa } from "./construcao.js";
 import { CELULA, hash, vilaValida, entradaVila, regiaoDe } from "./rede.js";
 import { dist } from "./util.js";
+import { povoarCasas } from "./povo.js";
 
 const ocupadas = new Set();
 
@@ -85,22 +86,25 @@ function construirVila(dim, c, cx, cz, chave) {
       registrarVila({ nome: v.nome, regiao: v.regiao, x: c.x, y, z: c.z, tipo });
       const e = entradaVila(c);
       placa(dim, { x: e.x + 2, z: e.z + 2 }, { x: 1, z: -1 }, `§l${v.nome}§r\n${v.regiao}`);
-      system.runTimeout(() => povoarVila(dim, obra, v, saida, semente), 5);
+      system.runTimeout(() => povoarVila(dim, obra, v, saida, semente, tipo), 5);
     })(),
   );
 }
 
 /** @param {Obra} obra */
-function povoarVila(dim, obra, v, saida, semente) {
+function povoarVila(dim, obra, v, saida, semente, tipo) {
   const rnd = rngDe(semente + 7);
   const abs = (r) => ({ x: obra.o.x + r.x + 0.5, y: obra.o.y + r.y, z: obra.o.z + r.z + 0.5 });
-  for (const m of saida.moradores || []) {
-    try {
-      dim.spawnEntity("minecraft:villager_v2", abs(m));
-    } catch (e) {
-      /* nada */
+  // moradores de Ermeria: cada um com nome, ofício, casa, cama e posto de trabalho
+  if (saida.casas && saida.casas.length) povoarCasas(dim, obra.o, saida.casas, { nome: v.nome, regiao: v.regiao, tipo, max: 16 });
+  else
+    for (const m of saida.moradores || []) {
+      try {
+        dim.spawnEntity("sp:aldeao", abs(m));
+      } catch (e) {
+        /* nada */
+      }
     }
-  }
   if (saida.mercador) {
     try {
       const casa = abs(saida.mercador);

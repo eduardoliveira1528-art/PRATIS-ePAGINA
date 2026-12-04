@@ -1,0 +1,169 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.sp.povo": {
+      "arrays": {
+        "textures": {
+          "Array.pele": [
+            "Texture.t0",
+            "Texture.t1",
+            "Texture.t2",
+            "Texture.t3",
+            "Texture.t4",
+            "Texture.t5",
+            "Texture.t6",
+            "Texture.t7",
+            "Texture.t8",
+            "Texture.t9",
+            "Texture.t10",
+            "Texture.t11",
+            "Texture.t12",
+            "Texture.t13",
+            "Texture.t14",
+            "Texture.t15",
+            "Texture.t16",
+            "Texture.t17",
+            "Texture.t18",
+            "Texture.t19",
+            "Texture.t20",
+            "Texture.t21",
+            "Texture.t22",
+            "Texture.t23",
+            "Texture.t24",
+            "Texture.t25",
+            "Texture.t26",
+            "Texture.t27",
+            "Texture.t28",
+            "Texture.t29",
+            "Texture.t30",
+            "Texture.t31",
+            "Texture.t32",
+            "Texture.t33",
+            "Texture.t34",
+            "Texture.t35",
+            "Texture.t36",
+            "Texture.t37",
+            "Texture.t38",
+            "Texture.t39"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.pele[v.idx]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "aba": "v.idx == 0 || v.idx == 2 || v.idx == 4 || v.idx == 6 || v.idx == 8 || v.idx == 10 || v.idx == 12 || v.idx == 14 || v.idx == 16 || v.idx == 18 || v.idx == 24 || v.idx == 26 || v.idx == 28 || v.idx == 30 || v.idx == 36 || v.idx == 38"
+        },
+        {
+          "avental": "v.idx == 4 || v.idx == 5 || v.idx == 6 || v.idx == 7 || v.idx == 8 || v.idx == 9 || v.idx == 10 || v.idx == 11 || v.idx == 12 || v.idx == 13 || v.idx == 14 || v.idx == 15 || v.idx == 24 || v.idx == 25 || v.idx == 26 || v.idx == 27"
+        },
+        {
+          "boneca": "v.idx == 37"
+        },
+        {
+          "cabelo_longo": "v.idx == 1 || v.idx == 3 || v.idx == 5 || v.idx == 7 || v.idx == 9 || v.idx == 11 || v.idx == 13 || v.idx == 15 || v.idx == 17 || v.idx == 19 || v.idx == 21 || v.idx == 23 || v.idx == 25 || v.idx == 27 || v.idx == 29 || v.idx == 31 || v.idx == 33 || v.idx == 35 || v.idx == 37 || v.idx == 39"
+        },
+        {
+          "caneca": "v.idx == 4 || v.idx == 5 || v.idx == 6"
+        },
+        {
+          "capa": "v.idx == 16 || v.idx == 17 || v.idx == 18 || v.idx == 19 || v.idx == 32 || v.idx == 33 || v.idx == 34 || v.idx == 35"
+        },
+        {
+          "cesto": "v.idx == 0 || v.idx == 1 || v.idx == 3 || v.idx == 17"
+        },
+        {
+          "chapeu_boina": "v.idx == 20 || v.idx == 21"
+        },
+        {
+          "chapeu_capuz": "v.idx == 16 || v.idx == 17 || v.idx == 18 || v.idx == 34"
+        },
+        {
+          "chapeu_feltro": "v.idx == 22 || v.idx == 26 || v.idx == 30"
+        },
+        {
+          "chapeu_gorro": "v.idx == 6 || v.idx == 10 || v.idx == 12 || v.idx == 14 || v.idx == 28 || v.idx == 31 || v.idx == 38"
+        },
+        {
+          "chapeu_lenco": "v.idx == 1 || v.idx == 5 || v.idx == 9 || v.idx == 13 || v.idx == 15 || v.idx == 25 || v.idx == 27 || v.idx == 29 || v.idx == 33 || v.idx == 35 || v.idx == 39"
+        },
+        {
+          "chapeu_palha": "v.idx == 0 || v.idx == 3"
+        },
+        {
+          "coque": "v.idx == 3 || v.idx == 7 || v.idx == 11 || v.idx == 19 || v.idx == 23 || v.idx == 31"
+        },
+        {
+          "erva": "v.idx == 16 || v.idx == 17 || v.idx == 18 || v.idx == 19"
+        },
+        {
+          "espada_madeira": "v.idx == 36"
+        },
+        {
+          "flor": "v.idx == 39"
+        },
+        {
+          "foice": "v.idx == 0 || v.idx == 2"
+        },
+        {
+          "fuso": "v.idx == 24 || v.idx == 25 || v.idx == 26 || v.idx == 27"
+        },
+        {
+          "livro": "v.idx == 20 || v.idx == 21 || v.idx == 22 || v.idx == 23 || v.idx == 32 || v.idx == 33 || v.idx == 34 || v.idx == 35"
+        },
+        {
+          "martelo": "v.idx == 8 || v.idx == 9 || v.idx == 10 || v.idx == 11"
+        },
+        {
+          "pa": "v.idx == 14"
+        },
+        {
+          "palpebras": "v.acao == 6 || math.mod(q.life_time + v.idx * 0.37, 4.3) < 0.13"
+        },
+        {
+          "pano": "v.idx == 6 || v.idx == 7"
+        },
+        {
+          "pao": "v.idx == 12 || v.idx == 13 || v.idx == 15"
+        },
+        {
+          "peitilho": "v.idx == 8 || v.idx == 9 || v.idx == 10 || v.idx == 11 || v.idx == 12 || v.idx == 13 || v.idx == 14 || v.idx == 15"
+        },
+        {
+          "peixe": "v.idx == 28 || v.idx == 29 || v.idx == 31"
+        },
+        {
+          "pena": "v.idx == 20 || v.idx == 21 || v.idx == 23"
+        },
+        {
+          "pinca": "v.idx == 10"
+        },
+        {
+          "rede": "v.idx == 30"
+        },
+        {
+          "saia": "v.idx == 1 || v.idx == 3 || v.idx == 5 || v.idx == 7 || v.idx == 9 || v.idx == 11 || v.idx == 13 || v.idx == 15 || v.idx == 17 || v.idx == 19 || v.idx == 20 || v.idx == 21 || v.idx == 22 || v.idx == 23 || v.idx == 25 || v.idx == 27 || v.idx == 29 || v.idx == 31 || v.idx == 32 || v.idx == 33 || v.idx == 34 || v.idx == 35 || v.idx == 37 || v.idx == 39"
+        },
+        {
+          "tesoura": "v.idx == 27"
+        },
+        {
+          "tranca": "v.idx == 1 || v.idx == 5 || v.idx == 9 || v.idx == 13 || v.idx == 17 || v.idx == 21 || v.idx == 25 || v.idx == 29 || v.idx == 33 || v.idx == 37"
+        },
+        {
+          "vela": "v.idx == 34"
+        }
+      ]
+    }
+  }
+}
