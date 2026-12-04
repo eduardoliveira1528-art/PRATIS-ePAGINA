@@ -120,7 +120,7 @@ def construir(tipo, ident, esc_id=None, opc=None):
         for peca in ("peitoral", "calcas", "botas"):
             a = armaduras3d.construir(peca, esc_id)
             for c in a.cubos:
-                if c["papel"] == "bainha":
+                if c["papel"] == "bainha" or c["papel"].startswith("x_"):
                     continue
                 m.cubos.append(dict(c))
         _espadas_costas(p)
@@ -271,6 +271,8 @@ def paleta(tipo, cores):
         "luva": ((80, 60, 44), "couro"), "bota": ((60, 44, 32), "couro"),
         "capa_viagem": ((74, 90, 70), "tecido"), "cabelo": ((184, 184, 188), "cabelo"), "fita_cabelo": ((120, 170, 110), "tecido"),
         "vestido_curto": ((88, 104, 80), "tecido"),
+        "bainha": ((58, 40, 28), "couro"), "fivela": ((200, 180, 110), "ouro"), "capuz_manto": (c1, "tecido"),
+        "faixa_escola": (c3, "tecido"),
     }
     base["_c1"], base["_c2"], base["_c3"] = (c1, ""), (c2, ""), (c3, "")
     return base
@@ -282,6 +284,11 @@ def pintar(m, pele, tipo, cores, esc_id=None, seed=1):
     img.paste(pele.convert("RGBA").crop((0, 0, 64, 64)), (0, 0))
     if esc_id:
         armaduras3d.pintar(m, esc_id, cores, img)
+    return pintar_extras(m, img, tipo, cores, esc_id, seed)
+
+
+def pintar_extras(m, img, tipo, cores, esc_id=None, seed=1):
+    """Pinta os cubos "x_..." sobre img."""
     P = paleta(esc_id or tipo, cores)
     c1, c2, c3 = P["_c1"][0], P["_c2"][0], P["_c3"][0]
     rng = random.Random(seed)

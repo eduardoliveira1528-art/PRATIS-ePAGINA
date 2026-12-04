@@ -26,6 +26,28 @@ ESTILO = {
 }
 
 
+def _x(m, osso, origem, tam, papel, inflate=0.0, rot=None, pivo=None):
+    """Peça extra (pintada pelo pintor de personagens3d)."""
+    c = m.cubo(osso, origem, tam, "x_" + papel, inflate=inflate)
+    if rot:
+        c["extra"] = {"rotation": rot, "pivot": pivo}
+    return c
+
+
+def _bainhas_costas(m):
+    """Duas bainhas cruzadas nas costas, com os punhos das espadas aparecendo sobre os ombros."""
+    for lado in (1, -1):
+        rot, piv = [0, 0, -26 * lado], [0, 15, 3.6]
+        _x(m, "body", [-0.5, 5, 3.0], [1, 14, 1], "bainha", inflate=0.25, rot=rot, pivo=piv)
+        _x(m, "body", [-0.5, 18.4, 2.9], [1, 1, 1], "pomo", inflate=0.35, rot=rot, pivo=piv)    # boca da bainha
+        _x(m, "body", [-2, 19.5, 2.9], [4, 1, 1], "guarda", inflate=0.1, rot=rot, pivo=piv)
+        _x(m, "body", [-0.5, 20.5, 3.0], [1, 4, 1], "cabo", rot=rot, pivo=piv)
+        _x(m, "body", [-0.5, 24.5, 2.9], [1, 1, 1], "pomo", inflate=0.2, rot=rot, pivo=piv)
+    _x(m, "body", [-4.6, 17, -2], [9, 1, 4], "correia", inflate=0.68, rot=[0, 0, 34], pivo=[0, 17.5, 0])
+    _x(m, "body", [-4.6, 17, -2], [9, 1, 4], "correia", inflate=0.66, rot=[0, 0, -34], pivo=[0, 17.5, 0])
+    _x(m, "body", [-0.5, 17, -3.0], [1, 1, 1], "fivela", inflate=0.15)
+
+
 def construir(peca, esc_id):
     E = ESTILO[esc_id]
     m = Modelo(f"geometry.sp.arm_{esc_id}_{peca}")
@@ -54,6 +76,15 @@ def construir(peca, esc_id):
         if tipo in ("mascara", "lenco"):
             m.cubo("head", [-4, 24, -4.6], [8, 3, 1], "mascara", inflate=0.35)
         m.cubo("head", [-3, 27, -4.12], [6, 1, 1], "olhos", inflate=0.04)       # olhar de mutação
+        m.bone("body", None, [0, 24, 0])
+        if tipo == "elmo":
+            _x(m, "body", [-4.5, 21, -2.5], [9, 3, 5], "malha", inflate=0.9)        # cota de malha sobre os ombros
+        elif tipo == "turbante":
+            _x(m, "body", [-4.5, 20.5, -2.5], [9, 3, 5], "faixa_escola", inflate=1.0)
+            _x(m, "body", [2.5, 12, 2.6], [2, 9, 1], "faixa_escola")              # ponta do tecido nas costas
+        else:
+            _x(m, "body", [-4.5, 20.5, -2.5], [9, 3, 5], "capuz_manto", inflate=1.05)  # capuz desce sobre os ombros
+            _x(m, "body", [-3.5, 16, 2.6], [7, 5, 1], "capuz_manto", inflate=0.5)
     elif peca == "peitoral":
         m.bone("body", None, [0, 24, 0])
         m.bone("rightArm", None, [-5, 22, 0])
@@ -72,13 +103,20 @@ def construir(peca, esc_id):
             m.cubo("body", [-2, 4, -3], [4, 18, 1], "tabardo", inflate=0.3)
         if E["capa"]:
             m.cubo("body", [-4.5, 5, 2.6], [9, 18, 1], "capa", inflate=0.2)
-        m.cubo("body", [-2, 13, 2.3], [4, 9, 1], "bainha")                          # bainha das espadas
+        _bainhas_costas(m)
+        _x(m, "body", [-4.6, 10.6, -2.0], [2, 2.5, 3], "bolsa", inflate=0.3)             # bolsa de ervas
+        for k in range(3):
+            _x(m, "body", [1.0 + k * 1.2, 10.8, -3.3], [1, 2, 1], "frasco")              # frascos no cinto
         for osso, x0, sx in (("rightArm", -8, -1), ("leftArm", 4, 1)):
             m.cubo(osso, [x0, 12, -2], [4, 12, 4], "manga", inflate=0.55)
             m.cubo(osso, [x0, 12, -2], [4, 5, 4], "bracadeira", inflate=0.75)
             if E["ombro"]:
                 pes = 1 if E.get("pesada") else 0
                 m.cubo(osso, [x0 - (0.5 if sx < 0 else -0.5) * 1, 20 - pes, -2.5], [4 + pes, 4 + pes, 5], "ombro_" + E["ombro"], inflate=0.5)
+                # segunda placa, mais alta e saliente
+                m.cubo(osso, [x0 - (0.8 if sx < 0 else -0.8), 22.2 - pes, -2.8], [4 + pes, 1, 5.6], "ombro_" + E["ombro"], inflate=0.7)
+            else:
+                _x(m, osso, [x0, 19, -2.5], [4, 4, 5], "faixa_escola", inflate=0.6)     # tecido enrolado no ombro
     elif peca == "calcas":
         m.bone("body", None, [0, 24, 0])
         m.bone("rightLeg", None, [-1.9, 12, 0])
@@ -88,7 +126,10 @@ def construir(peca, esc_id):
             m.cubo("body", [-4, 6, -2.8], [8, 4, 1], "metal", inflate=0.3)           # fraldão
         for osso, x0 in (("rightLeg", -3.9), ("leftLeg", -0.1)):
             m.cubo(osso, [x0, 0, -2], [4, 12, 4], "calca", inflate=0.45)
-            m.cubo(osso, [x0, 5, -2.6], [4, 3, 1], "joelheira", inflate=0.35)
+            m.cubo(osso, [x0, 5, -2.9], [4, 3, 1], "joelheira", inflate=0.5)
+            m.cubo(osso, [x0 + 1, 6, -3.6], [2, 1, 1], "joelheira", inflate=0.2)
+        _x(m, "rightLeg", [-4.9, 7, -1.5], [1, 3, 3], "bolsa", inflate=0.2)
+        _x(m, "rightLeg", [-4.4, 8.5, -2.4], [1, 1, 5], "correia", inflate=0.5)
     else:  # botas
         m.bone("rightLeg", None, [-1.9, 12, 0])
         m.bone("leftLeg", None, [1.9, 12, 0])
@@ -97,6 +138,8 @@ def construir(peca, esc_id):
             m.cubo(osso, [x0, 0, -2], [4, 5, 4], "bota", inflate=0.6)
             m.cubo(osso, [x0, 5, -2], [4, 2, 4], punho, inflate=0.85)
             m.cubo(osso, [x0, 0, -2.9], [4, 2, 1], "bota_bico", inflate=0.4)
+            m.cubo(osso, [x0, 2.2, -2.2], [4, 1, 4], "bota_punho", inflate=0.75)        # tira com fivela
+            _x(m, osso, [x0 + 1.5, 2.2, -3.3], [1, 1, 1], "fivela")
     m.empacotar()
     return m
 
@@ -220,6 +263,9 @@ def gerar(esc_id, cores):
     """Devolve {peca: (modelo, imagem)}."""
     out = {}
     for peca in ("capacete", "peitoral", "calcas", "botas"):
+        import personagens3d
         m = construir(peca, esc_id)
-        out[peca] = (m, pintar(m, esc_id, cores))
+        img = pintar(m, esc_id, cores)
+        personagens3d.pintar_extras(m, img, esc_id, cores, esc_id, seed=len(peca))
+        out[peca] = (m, img)
     return out

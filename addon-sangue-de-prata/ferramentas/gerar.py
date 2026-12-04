@@ -24,6 +24,7 @@ import veiculos  # noqa: E402
 import povo  # noqa: E402
 import armaduras3d  # noqa: E402
 import personagens3d  # noqa: E402
+import espadas3d  # noqa: E402
 from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
 from historia import MUNDO, NACOES, REINOS, CAPITULOS, FINAIS, PERSONAGENS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
@@ -34,7 +35,7 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 4, 2]
+VERSAO = [1, 4, 3]
 MIN_ENGINE = [1, 21, 50]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
@@ -302,9 +303,36 @@ def espada(iid, nome, dano, dur, lamina, guarda, cabo, reparo, forma="espada"):
     }, "equipment", "itemGroup.name.sword")
 
 
+def espada_3d(iid, esc_id, cores):
+    """Modelo 3D da espada na mão (attachable), no lugar do desenho plano."""
+    prata = "prata" in iid
+    g = espadas3d.construir(f"geometry.sp.{iid}", esc_id, prata)
+    escrever(os.path.join(RP, "models", "entity", f"{iid}.geo.json"), g.json())
+    salvar_png(espadas3d.pintar(g, cores, prata), os.path.join(RP, "textures", "models", "espadas", f"{iid}.png"))
+    escrever(os.path.join(RP, "attachables", f"{iid}.json"), {
+        "format_version": "1.10.0",
+        "minecraft:attachable": {"description": {
+            "identifier": f"sp:{iid}",
+            "materials": {"default": "entity_alphatest", "enchanted": "entity_alphatest_glint"},
+            "textures": {"default": f"textures/models/espadas/{iid}", "enchanted": "textures/misc/enchanted_item_glint"},
+            "geometry": {"default": g.ident},
+            "animations": {"primeira": "animation.sp.espada.primeira", "terceira": "animation.sp.espada.terceira",
+                           "ctrl": "controller.animation.sp.espada"},
+            "scripts": {"animate": ["ctrl"]},
+            "render_controllers": ["controller.render.item_default"],
+        }},
+    })
+
+
 def gerar_armas():
+    escrever(os.path.join(RP, "animations", "sp_espada.animation.json"),
+             {"format_version": "1.8.0", "animations": espadas3d.animacoes()})
+    escrever(os.path.join(RP, "animation_controllers", "sp_espada.animation_controllers.json"),
+             {"format_version": "1.10.0", "animation_controllers": espadas3d.controlador()})
     espada("espada_aco", "Espada de Aço do Caçador", 7, 750, "#aeb6c2", "#4a4a52", "#5b3a22", "minecraft:iron_ingot")
     espada("espada_prata", "Espada de Prata do Caçador", 5, 600, "#e6ebf2", "#8a8f99", "#3a2a40", "sp:lingote_prata")
+    espada_3d("espada_aco", "padrao", ("#3a2a1a", "#5b3a22", "#8a8f99"))
+    espada_3d("espada_prata", "padrao", ("#2a1a30", "#3a2a40", "#c9a26b"))
     for esc in ESCOLAS:
         c1, c2, c3 = esc["cores"]
         aco, prata, forma = ESPADAS_ESCOLA[esc["id"]]
@@ -313,6 +341,8 @@ def gerar_armas():
                "minecraft:iron_ingot", forma)
         espada(f"espada_prata_{esc['id']}", f"Espada de Prata {nome_curto}", prata, 1000, "#eef2f8", c3, c2,
                "sp:lingote_prata", forma)
+        espada_3d(f"espada_aco_{esc['id']}", esc["id"], esc["cores"])
+        espada_3d(f"espada_prata_{esc['id']}", esc["id"], esc["cores"])
 
 
 PECAS = [

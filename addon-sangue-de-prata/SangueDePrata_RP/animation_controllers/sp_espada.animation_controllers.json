@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sp.espada": {
+      "initial_state": "primeira",
+      "states": {
+        "primeira": {
+          "animations": [
+            "primeira"
+          ],
+          "transitions": [
+            {
+              "terceira": "!c.is_first_person"
+            }
+          ]
+        },
+        "terceira": {
+          "animations": [
+            "terceira"
+          ],
+          "transitions": [
+            {
+              "primeira": "c.is_first_person"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

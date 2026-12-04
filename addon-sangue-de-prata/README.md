@@ -111,7 +111,13 @@ A armadura é um **modelo 3D vestido sobre o corpo**, e não só uma textura. Ca
 pele de lobo no capuz, máscara de lenço do Gato, elmo com crista do Grifo, capuz de pele com orelhas e
 ombreiras pesadas do Urso, turbante da Mantícora, casaco longo da Garça, capuz pontudo do Lince.
 O capacete mostra os **olhos de mutação** (pupila em fenda na cor da escola).
-Visual: `previews/armaduras/armaduras_3d.png`.
+Por cima vêm as **bainhas das duas espadas cruzadas nas costas** (com os punhos sobre os ombros), correias
+com fivela, bolsa de ervas e frascos no cinto, ombreiras em camadas, joelheiras salientes e o capuz caindo
+sobre os ombros. Visual: `previews/armaduras/armaduras_3d.png`.
+
+As **espadas** também são modelos 3D na mão (no lugar do desenho plano): cada escola tem lâmina e guarda
+próprias, como a guarda em asas do Grifo, a lâmina curva da Mantícora, a guarda de serpente da Víbora e o
+aro da Garça. A prata tem lâmina clara e pomo dourado. Visual: `previews/armaduras/espadas_3d.png`.
 
 Os **personagens** (bruxos, mestres, magas, a arquimaga, reis e rainhas, guardas, Elowen e o mercador) têm
 modelos 3D próprios: armadura da escola e duas espadas cruzadas nas costas dos bruxos, manto com pele nos
