@@ -23,7 +23,7 @@ ESCOLAS = [
                    "Adrenalina: Força e Regeneração com pouca vida",
         "conjunto": "Conjunto completo: +25% de dano contra monstros.",
         "protecao": (2, 7, 5, 2),
-        "fortaleza": {"nome": "Bastião do Uivo Cinzento",
+        "fortaleza": {"nome": "Bastião do Uivo Cinzento", "montanha": True,
                       "parede": ["minecraft:stone_bricks", "minecraft:stonebrick"],
                       "detalhe": ["minecraft:mossy_stone_bricks", "minecraft:mossy_cobblestone"],
                       "piso": ["minecraft:polished_andesite", "minecraft:andesite"],

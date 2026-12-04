@@ -6,6 +6,8 @@ import { nivelRunas } from "./combate.js";
 import { som, particula, dist, contarItem, removerItem, darItem } from "./util.js";
 import { Obra, chao, carregado, gerarAcademia, ACADEMIA_NPCS, placa, rngDe } from "./construcao.js";
 import { posAcademia, entradaAcademia } from "./rede.js";
+import { eventoHistoria, telaHistoria } from "./historia.js";
+import { telaPortal } from "./reinos.js";
 
 const NOME = "Academia da Lua Violeta";
 const CUSTO_RUNA = [40, 80, 140, 220, 320];
@@ -122,6 +124,7 @@ function povoar(dim, info) {
 
 /** @param {import("@minecraft/server").Player} p */
 export async function falarComArquimaga(p) {
+  if (await eventoHistoria(p, "falar", "arquimaga")) return;
   const n = nivelRunas(p);
   const r = await new ActionFormData()
     .title("§l§5Arquimaga Isolde Vaelmar")
@@ -165,8 +168,16 @@ export async function falarComArquimaga(p) {
     return;
   }
   if (r.selection === 3) {
-    const { telaHistoria } = await import("./historia.js").catch(() => ({ telaHistoria: undefined }));
-    if (telaHistoria) return telaHistoria(p, "arquimaga");
+    const r2 = await new ActionFormData()
+      .title("A história e os portais")
+      .body("§o\"O Portal Violeta fica no jardim, cercado por quatro pilares de ametista. Pise no círculo central e ele mostrará os reinos que você pode alcançar.\"")
+      .button("Ver a minha história")
+      .button("Usar o Portal Violeta agora")
+      .button("Voltar")
+      .show(p);
+    if (r2.selection === 0) return telaHistoria(p, "arquimaga");
+    if (r2.selection === 1) return telaPortal(p);
+    return falarComArquimaga(p);
   }
 }
 

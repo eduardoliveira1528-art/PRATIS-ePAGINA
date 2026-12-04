@@ -1020,3 +1020,219 @@ export function* gerarReino(o, reino) {
   for (let x = -R; x <= R; x += 16) o.caixa(x, 44, -R, Math.min(R, x + 15), 44, R, barreira);
   yield;
 }
+
+// ---------------------------------------------------------------------------
+// Fortaleza na montanha (Escola do Lobo): montanha nevada, túnel na base,
+// salão escavado na rocha, escada em espiral por dentro e a fortaleza no cume.
+// ---------------------------------------------------------------------------
+
+export const MONTANHA = { raio: 63, topo: 54, plato: 27, poco: { x: 13, z: -3 } };
+
+/** Altura da montanha (relativa à base) numa coluna; -1 fora dela. */
+export function alturaMontanha(x, z) {
+  const d = Math.hypot(x, z) / MONTANHA.raio;
+  if (d > 1) return -1;
+  const pl = MONTANHA.plato / MONTANHA.raio;
+  if (d <= pl) return MONTANHA.topo - 1;
+  const t = (d - pl) / (1 - pl);
+  // encostas côncavas, cristas que descem do cume e penhascos irregulares
+  const curva = Math.pow(1 - t, 1.55);
+  const ang = Math.atan2(z, x);
+  const cristas = Math.pow(Math.abs(Math.sin(ang * 3.5 + 0.7)), 3) * 7 * Math.sin(Math.PI * Math.min(1, t * 1.2));
+  const ruido = Math.sin(x * 0.23) * 1.8 + Math.cos(z * 0.19) * 2.0 + Math.sin((x - z) * 0.11) * 2.6 + Math.cos((x + z) * 0.31) * 1.2;
+  return Math.max(0, Math.round((MONTANHA.topo - 1) * curva + cristas + ruido * Math.sin(Math.PI * t)));
+}
+
+/** @param {Obra} o @param {Obra} topo */
+export function* gerarMontanha(o, topo, esc) {
+  const { raio: RM, topo: HT, poco } = MONTANHA;
+  const ar = AR();
+  const pedra = perm(["minecraft:stone"]), andesito = perm(["minecraft:andesite", "minecraft:stone"]);
+  const neveB = perm(["minecraft:snow", "minecraft:snow_block"]), camada = perm(["minecraft:snow_layer", "minecraft:snow"]);
+  const grama = perm(["minecraft:grass_block", "minecraft:grass"]), cascalho = perm(["minecraft:gravel"]);
+  const tijolo = perm(["minecraft:stone_bricks", "minecraft:stonebrick"]), musgo = perm(["minecraft:mossy_stone_bricks", "minecraft:mossy_cobblestone"]);
+  const luz = perm(["minecraft:lantern"]), corrente = perm(["minecraft:chain"]);
+  const degrau = perm(["minecraft:polished_andesite", "minecraft:stone_bricks"]);
+  const la = perm([`minecraft:${esc.la}_wool`, "minecraft:wool"]);
+  const rnd = rngDe(4711);
+
+  // 1. o corpo da montanha, coluna a coluna
+  for (let x = -RM; x <= RM; x++) {
+    for (let z = -RM; z <= RM; z++) {
+      const h = alturaMontanha(x, z);
+      if (h < 0) continue;
+      o.caixa(x, -6, z, x, h, z, pedra);
+      if (((x * 73856093) ^ (z * 19349663)) % 7 === 0) o.caixa(x, Math.max(0, h - 4), z, x, h - 1, z, andesito);
+      const ingreme = Math.abs(alturaMontanha(x + 1, z) - alturaMontanha(x - 1, z)) + Math.abs(alturaMontanha(x, z + 1) - alturaMontanha(x, z - 1)) > 5;
+      if (ingreme && h < MONTANHA.topo - 1) {
+        o.bloco(x, h, z, (x + z) % 4 === 0 ? andesito : pedra); // rocha exposta nos penhascos
+      } else if (h >= 30) {
+        o.bloco(x, h, z, neveB);
+        o.bloco(x, h + 1, z, camada);
+      } else if (h >= 14) o.bloco(x, h, z, (x + z) % 3 === 0 ? cascalho : pedra);
+      else o.bloco(x, h, z, grama);
+      if (h < HT - 1) o.caixa(x, h + 2, z, x, HT + 1, z, ar);
+    }
+    if (x % 2 === 0) yield;
+  }
+  // pinheiros nas encostas baixas
+  for (let k = 0; k < 60; k++) {
+    const a = rnd() * Math.PI * 2, d = RM * (0.62 + rnd() * 0.33);
+    const x = Math.round(Math.cos(a) * d), z = Math.round(Math.sin(a) * d);
+    if (Math.abs(x) <= 6 && z < 0) continue; // entrada do túnel
+    const h = alturaMontanha(x, z);
+    if (h < 0 || h > 20) continue;
+    const alt = 5 + Math.floor(rnd() * 4);
+    o.caixa(x, h + 1, z, x, h + alt, z, perm(["minecraft:spruce_log", "minecraft:log"]));
+    for (let y = 2; y <= alt; y++) {
+      const r = Math.max(0, Math.floor((alt - y) / 2));
+      if ((y + k) % 2 === 0 || r === 0) o.caixa(x - r, h + y + 1, z - r, x + r, h + y + 1, z + r, perm(["minecraft:spruce_leaves", "minecraft:leaves"]));
+    }
+    o.bloco(x, h + 1, z, perm(["minecraft:spruce_log", "minecraft:log"]));
+    if (k % 6 === 0) yield;
+  }
+  yield;
+
+  // 2. túnel de entrada (portão na base, lado -z), com arcos de pedra e lanternas
+  for (let z = -RM - 2; z <= -14; z++) {
+    o.caixa(-2, 0, z, 2, 4, z, ar);
+    o.caixa(-2, -1, z, 2, -1, z, z % 5 === 0 ? musgo : degrau);
+    if (alturaMontanha(0, z) >= 6 && z % 6 === 0) {
+      o.caixa(-3, 0, z, -3, 5, z, tijolo);
+      o.caixa(3, 0, z, 3, 5, z, tijolo);
+      o.caixa(-3, 5, z, 3, 5, z, tijolo);
+      o.bloco(-2, 3, z, luz);
+      o.bloco(2, 3, z, luz);
+    }
+  }
+  // portal esculpido na rocha
+  let zp = -RM;
+  while (zp < -14 && alturaMontanha(0, zp) < 7) zp++;
+  o.caixa(-5, 0, zp - 1, 5, 8, zp, tijolo);
+  o.caixa(-2, 0, zp - 1, 2, 4, zp, ar);
+  o.caixa(-1, 5, zp - 1, 1, 5, zp - 1, perm(["minecraft:iron_bars"]));
+  esc.sigilo.forEach((linha, j) => {
+    for (let i = 0; i < 5; i++) if (linha[i] === "X") o.bloco(i - 2, 9 - j + 3, zp - 1, la);
+  });
+  for (const x of [-4, 4]) {
+    o.caixa(x, 1, zp - 2, x, 3, zp - 2, corrente);
+    o.bloco(x, 0, zp - 2, luz);
+  }
+  yield;
+
+  // 3. Salão do Uivo: caverna escavada sob o cume
+  const cx = 2, cz = -6;
+  for (let x = -16; x <= 20; x++) {
+    for (let z = -20; z <= 9; z++) {
+      for (let y = 0; y <= 11; y++) {
+        const e = ((x - cx) / 17) ** 2 + ((z - cz) / 14) ** 2 + ((y - 1) / 11) ** 2;
+        if (e <= 1 + Math.sin(x * 0.7 + z * 0.5) * 0.04) o.bloco(x, y, z, ar);
+      }
+    }
+    yield;
+  }
+  o.caixa(-12, -1, -17, 16, -1, 5, degrau);
+  // colunas, braseiros e estátuas de lobo
+  for (const [x, z] of [[-8, -14], [12, -14], [-8, 2], [12, 2]]) {
+    o.caixa(x, 0, z, x, 9, z, tijolo);
+    o.bloco(x, 4, z - 1, luz);
+    o.bloco(x, 4, z + 1, luz);
+  }
+  for (const sx of [-1, 1]) {
+    const x = cx + sx * 7, z = -16;
+    o.caixa(x - 1, 0, z, x + 1, 0, z + 2, tijolo);
+    o.caixa(x, 1, z, x, 3, z + 2, perm(["minecraft:light_gray_wool", "minecraft:wool"]));
+    o.bloco(x, 4, z, perm(["minecraft:light_gray_wool", "minecraft:wool"]));
+    o.bloco(x, 3, z - 1, perm(["minecraft:gray_wool", "minecraft:wool"]));
+  }
+  o.bloco(cx, 0, -6, perm(["minecraft:campfire"]));
+  for (const [x, z] of [[cx - 2, -6], [cx + 2, -6], [cx, -8], [cx, -4]]) o.bloco(x, 0, z, perm(["minecraft:spruce_log", "minecraft:log"]));
+  o.bloco(-10, 0, -6, perm(["minecraft:anvil"]));
+  o.bloco(-10, 0, -5, perm(["minecraft:smithing_table", "minecraft:crafting_table"]));
+  o.bloco(-10, 0, -7, perm(["minecraft:blast_furnace", "minecraft:furnace"]));
+  o.bloco(-10, 0, -3, perm(["minecraft:grindstone", "minecraft:crafting_table"]));
+  for (const [x, z] of [[-6, -18], [10, -18], [-12, -6], [17, -6], [2, 6]]) o.caixa(x, 7, z, x, 8, z, corrente), o.bloco(x, 6, z, luz);
+  yield;
+
+  // 4. Escada em espiral escavada até o cume
+  const anel = [];
+  for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) {
+    const d = Math.hypot(x, z);
+    if (d > 2.5 && d <= 5.5) anel.push([x, z, Math.atan2(z, x)]);
+  }
+  anel.sort((a, b) => a[2] - b[2]);
+  for (let y = 0; y <= HT; y++) {
+    for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) {
+      const d = Math.hypot(x, z);
+      if (d <= 5.6) o.bloco(poco.x + x, y, poco.z + z, d <= 2.4 ? tijolo : ar);
+    }
+    if (y % 6 === 3) o.bloco(poco.x + 3, y, poco.z, luz);
+    if (y % 2 === 0) yield;
+  }
+  for (let i = 0; ; i++) {
+    const [x, z] = anel[i % anel.length];
+    const y = Math.floor(i / 3);
+    if (y >= HT) break;
+    o.bloco(poco.x + x, y - 1 < 0 ? -1 : y - 1, poco.z + z, degrau);
+    o.bloco(poco.x + x, y, poco.z + z, degrau);
+  }
+  yield;
+
+  // 5. Mirante: galeria lateral até um balcão na encosta leste
+  for (let x = poco.x + 5; x <= RM; x++) {
+    const h = alturaMontanha(x, poco.z);
+    o.caixa(x, 24, poco.z - 1, x, 27, poco.z + 1, ar);
+    o.caixa(x, 23, poco.z - 1, x, 23, poco.z + 1, degrau);
+    if (h < 24) {
+      // balcão ao ar livre
+      o.caixa(x, 23, poco.z - 3, x + 4, 23, poco.z + 3, degrau);
+      o.caixa(x, 24, poco.z - 3, x + 4, 28, poco.z + 3, ar);
+      for (let k = 0; k <= 4; k++) {
+        o.bloco(x + k, 24, poco.z - 3, perm(["minecraft:spruce_fence", "minecraft:fence"]));
+        o.bloco(x + k, 24, poco.z + 3, perm(["minecraft:spruce_fence", "minecraft:fence"]));
+      }
+      o.caixa(x + 4, 24, poco.z - 3, x + 4, 24, poco.z + 3, perm(["minecraft:spruce_fence", "minecraft:fence"]));
+      o.bloco(x + 4, 25, poco.z - 3, luz);
+      o.bloco(x + 4, 25, poco.z + 3, luz);
+      break;
+    }
+  }
+  yield;
+
+  // 6. a fortaleza no cume
+  yield* gerarFortaleza(topo, esc);
+  // a fundação da fortaleza tapou o alto do poço: reabre e refaz os últimos degraus
+  for (let y = HT - 12; y <= HT - 1; y++) {
+    for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) {
+      const d = Math.hypot(x, z);
+      if (d <= 5.6) o.bloco(poco.x + x, y, poco.z + z, d <= 2.4 ? tijolo : ar);
+    }
+  }
+  for (let i = 0; ; i++) {
+    const [x, z] = anel[i % anel.length];
+    const y = Math.floor(i / 3);
+    if (y >= HT) break;
+    if (y >= HT - 13) {
+      o.bloco(poco.x + x, y - 1, poco.z + z, degrau);
+      o.bloco(poco.x + x, y, poco.z + z, degrau);
+    }
+  }
+  // parapeito ao redor da boca do poço, com uma abertura
+  const ultimo = anel[(3 * (HT - 1) + 2) % anel.length];
+  for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) {
+    const d = Math.hypot(x, z);
+    if (d > 4.6 && d <= 5.6 && Math.hypot(x - ultimo[0], z - ultimo[1]) > 2.5) topo.bloco(poco.x + x, 0, poco.z + z, perm(["minecraft:spruce_fence", "minecraft:fence"]));
+  }
+  topo.bloco(poco.x, 1, poco.z, luz);
+  // neve sobre o pátio e as muralhas
+  for (let k = 0; k < 120; k++) {
+    const x = Math.floor(rnd() * 46) - 23, z = Math.floor(rnd() * 46) - 23;
+    for (let y = 22; y >= 0; y--) {
+      const t = topo.tipo(x, y, z);
+      if (t === "minecraft:air") continue;
+      if (!t.includes("lantern") && !t.includes("fence") && !t.includes("snow")) topo.bloco(x, y + 1, z, camada);
+      break;
+    }
+  }
+  yield;
+}

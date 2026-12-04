@@ -19,6 +19,7 @@ export const DADOS = {
    "conjunto": "Conjunto completo: +25% de dano contra monstros.",
    "fortaleza": {
     "nome": "Bastião do Uivo Cinzento",
+    "montanha": true,
     "parede": [
      "minecraft:stone_bricks",
      "minecraft:stonebrick"

@@ -17,6 +17,12 @@ import { telaMeditacao, marcarCombate, esquecerMeditacao } from "./meditacao.js"
 import { abrirLivro } from "./livro.js";
 import { tickEstradas } from "./estradas.js";
 import { usarApito, tickMontarias, aoMorrer } from "./montaria.js";
+import { tickAcademia, falarComArquimaga, falarComMaga } from "./academia.js";
+import { tickCidades, falarComRei, tickFronteiras } from "./cidades.js";
+import { tickPaisagem } from "./paisagem.js";
+import { tickHistoria, eventoHistoria, aoAbaterHistoria, chefeDerrotado, linhaRastreador, falarComElowen, tickElowen } from "./historia.js";
+import { tickReinos, aoRenascerReinos } from "./reinos.js";
+import { abrirAtlas } from "./atlas.js";
 
 // ---------------------------------------------------------------------------
 // Uso de itens
@@ -29,6 +35,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
 
   if (id === "sp:apito") return usarApito(p);
   if (id === "sp:livro_cacador") return abrirComTentativas(p, abrirLivro);
+  if (id === "sp:atlas") return abrirComTentativas(p, abrirAtlas);
   if (id === "sp:diario") return abrirComTentativas(p, p.isSneaking ? telaMeditacao : abrirDiario);
   if (id === "sp:gravura_runas") return p.isSneaking ? trocarRuna(p) : lancarRuna(p);
   if (id.startsWith("sp:oleo_")) return aplicarOleo(p, id);
@@ -119,7 +126,9 @@ world.afterEvents.entityDie.subscribe((ev) => {
   } catch (e) {
     /* sem localização */
   }
+  if (["sp:renegado", "sp:rei_espectro", "sp:dragao_anciao"].includes(tipo) && loc && dim) chefeDerrotado(tipo, loc, dim.id);
   if (killer instanceof Player) {
+    aoAbaterHistoria(killer, tipo);
     const s = st(killer);
     const novo = !s.kills[tipo];
     s.kills[tipo] = (s.kills[tipo] || 0) + 1;
@@ -168,7 +177,15 @@ world.afterEvents.projectileHitEntity.subscribe(aoAcertarProjetil);
 
 world.afterEvents.playerSpawn.subscribe((ev) => {
   const p = ev.player;
+  system.runTimeout(() => aoRenascerReinos(p), 5);
   if (!ev.initialSpawn) return;
+  if (p.getDynamicProperty("sp:recebeu_atlas") !== true) {
+    p.setDynamicProperty("sp:recebeu_atlas", true);
+    system.runTimeout(() => {
+      darItem(p, "sp:atlas", 1);
+      p.sendMessage("§6Novo: §fvocê recebeu o §4Atlas e Crônicas de Ermeria§f, o livro do mundo: nações, reis, cidades e a saga.");
+    }, 100);
+  }
   if (p.getDynamicProperty("sp:recebeu") !== true) {
     p.setDynamicProperty("sp:recebeu", true);
     system.runTimeout(() => {
@@ -207,9 +224,23 @@ world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
   } catch (e) {
     return;
   }
-  if (tipo.startsWith("sp:mestre_")) return abrirComTentativas(p, (j) => falarComMestre(j, tipo.slice(10)));
+  if (tipo.startsWith("sp:mestre_"))
+    return abrirComTentativas(p, async (j) => {
+      if (!(await eventoHistoria(j, "falar", "mestre"))) return falarComMestre(j, tipo.slice(10));
+    });
+  if (tipo === "sp:arquimaga") return abrirComTentativas(p, falarComArquimaga);
+  if (tipo === "sp:maga") return abrirComTentativas(p, (j) => falarComMaga(j, npc));
+  if (tipo === "sp:elowen") return abrirComTentativas(p, falarComElowen);
+  if (tipo.startsWith("sp:rei_")) return abrirComTentativas(p, (j) => falarComRei(j, tipo.slice(7)));
+  if (tipo.startsWith("sp:guarda_")) {
+    const falas = ["Circulando, caçador.", "Sem confusão dentro dos muros.", "Dizem que o rei recebe caçadores no salão do trono.", "Vi luzes estranhas no céu ontem à noite."];
+    return p.sendMessage(`§7Guarda: §o"${falas[Math.floor(Math.random() * falas.length)]}"`);
+  }
   if (tipo.startsWith("sp:bruxo_")) return abrirComTentativas(p, (j) => falarComBruxo(j, npc, tipo.slice(9)));
-  if (tipo === "sp:mercador") return abrirComTentativas(p, telaLoja);
+  if (tipo === "sp:mercador")
+    return abrirComTentativas(p, async (j) => {
+      if (!(await eventoHistoria(j, "falar", "mercador"))) return telaLoja(j);
+    });
 });
 
 // Meditar junto a uma fogueira: agache e use a fogueira com a mão vazia
@@ -351,6 +382,13 @@ system.runInterval(() => {
   if (ciclo % 2 === 1) seguro(tickEstradas);
   if (ciclo % 10 === 7) seguro(tickMontarias);
   if (ciclo % 12 === 3) seguro(tickRegioes);
+  if (ciclo % 10 === 1) seguro(tickAcademia);
+  if (ciclo % 10 === 3) seguro(tickCidades);
+  if (ciclo % 10 === 9) seguro(tickElowen);
+  if (ciclo % 2 === 0) seguro(tickPaisagem);
+  if (ciclo % 2 === 0) seguro(tickHistoria);
+  if (ciclo % 2 === 1) seguro(tickReinos);
+  if (ciclo % 6 === 2) seguro(tickFronteiras);
 
   for (const p of world.getAllPlayers()) {
     try {
@@ -428,6 +466,8 @@ function tickJogador(p) {
       if (runaVisivel) hud += ` §7| §f${DADOS.runas[s.runa].nome}`;
       if (s.oleo) hud += ` §7| §6Óleo ${s.oleoCargas}`;
       hud += alerta;
+      const missao = linhaRastreador(p);
+      if (missao) hud += "\n" + missao;
       p.onScreenDisplay.setActionBar(hud);
     } else if (alerta) {
       p.onScreenDisplay.setActionBar(alerta.trim());

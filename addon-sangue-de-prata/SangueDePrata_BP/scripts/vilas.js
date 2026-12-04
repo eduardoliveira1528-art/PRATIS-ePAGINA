@@ -2,7 +2,7 @@
 import { world, system } from "@minecraft/server";
 import { DADOS } from "./dados.js";
 import { Obra, chao, carregado, gerarVila, temaDoTerreno, rngDe, placa } from "./construcao.js";
-import { CELULA, hash, vilaValida, entradaVila } from "./rede.js";
+import { CELULA, hash, vilaValida, entradaVila, regiaoDe } from "./rede.js";
 import { dist } from "./util.js";
 
 const ocupadas = new Set();
@@ -58,7 +58,9 @@ export function tickVilas() {
 }
 
 function construirVila(dim, c, cx, cz, chave) {
-  const tipo = temaDoTerreno(dim, c);
+  const tema = temaDoTerreno(dim, c);
+  // com as Paisagens de Ermeria ligadas, o povoado segue a região do mod
+  const tipo = tema && world.getDynamicProperty("sp:paisagem") !== false ? regiaoDe(c.x, c.z, world.getDefaultSpawnLocation()) : tema;
   if (!tipo) {
     world.setDynamicProperty(chave, 0);
     ocupadas.delete(chave);
@@ -133,6 +135,7 @@ export function tickRegioes() {
     let tipo;
     try {
       tipo = temaDoTerreno(p.dimension, { x: Math.floor(p.location.x), z: Math.floor(p.location.z) });
+      if (tipo && world.getDynamicProperty("sp:paisagem") !== false) tipo = regiaoDe(p.location.x, p.location.z, world.getDefaultSpawnLocation());
     } catch (e) {
       continue;
     }

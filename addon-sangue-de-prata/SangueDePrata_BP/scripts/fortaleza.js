@@ -5,7 +5,7 @@ import { DADOS } from "./dados.js";
 import { st } from "./estado.js";
 import { darItem, som, equip, dist, efeito, contarItem, removerItem } from "./util.js";
 import { telaContratos } from "./ui.js";
-import { Obra, chao, carregado, gerarFortaleza, FORTALEZA_SPAWN, FORTALEZA_NPCS, rngDe, placa } from "./construcao.js";
+import { Obra, chao, carregado, gerarFortaleza, gerarMontanha, MONTANHA, FORTALEZA_SPAWN, FORTALEZA_NPCS, rngDe, placa } from "./construcao.js";
 import { posFortaleza, entradaFortaleza } from "./rede.js";
 
 const construindo = new Set();
@@ -226,7 +226,16 @@ function esperarConstrucao(p, id, alvo, definirLar, tentativa) {
     }
     efeito(p, "slow_falling", 100, 0, false);
     efeito(p, "resistance", 100, 4, false);
-    if (!construindo.has(id) && carregado(ow(), { x: alvo.x, z: alvo.z }, 24)) {
+    const montanha = !!DADOS.escolas[id].fortaleza.montanha;
+    if (montanha && tentativa === 0) {
+      // mantém carregada toda a área da montanha enquanto ela é erguida
+      try {
+        ow().runCommand(`tickingarea add circle ${alvo.x} 100 ${alvo.z} 4 sp_fort_${id} true`);
+      } catch (e) {
+        /* nada */
+      }
+    }
+    if (!construindo.has(id) && carregado(ow(), { x: alvo.x, z: alvo.z }, montanha ? 44 : 24)) {
       construindo.add(id);
       construirFortaleza(id, alvo);
     }
@@ -255,14 +264,25 @@ function construirFortaleza(id, alvo) {
   const dim = ow();
   const esc = DADOS.escolas[id];
   const y = alturaBase(dim, alvo, esc.fortaleza.agua);
-  const centro = { x: alvo.x, y, z: alvo.z };
+  const base = { x: alvo.x, y, z: alvo.z };
+  const montanha = !!esc.fortaleza.montanha;
+  // na montanha, a fortaleza (e tudo que se refere a ela) fica no cume
+  const centro = montanha ? { x: alvo.x, y: y + MONTANHA.topo, z: alvo.z } : base;
   const obra = new Obra(dim, centro);
   system.runJob(
     (function* () {
-      yield* gerarFortaleza(obra, esc);
+      if (montanha) yield* gerarMontanha(new Obra(dim, base), obra, esc);
+      else yield* gerarFortaleza(obra, esc);
       encherBaus(obra, id);
       salvarFortaleza(id, { x: centro.x, y: centro.y, z: centro.z, pronta: true });
-      const e = entradaFortaleza(centro);
+      if (montanha) {
+        try {
+          dim.runCommand(`tickingarea remove sp_fort_${id}`);
+        } catch (e) {
+          /* nada */
+        }
+      }
+      const e = entradaFortaleza({ ...centro, id });
       placa(dim, { x: e.x + 4, z: e.z }, { x: 0, z: -1 }, `§l${esc.fortaleza.nome}§r\n${esc.nome}`);
       construindo.delete(id);
       system.runTimeout(() => povoarFortaleza(id), 10);
@@ -346,7 +366,8 @@ export function tickNpcs() {
     try {
       const casa = n.getDynamicProperty("sp:casa");
       if (!casa || typeof casa !== "object") continue;
-      const lim = n.typeId.startsWith("sp:mestre_") ? 2 : 10;
+      const t = n.typeId;
+      const lim = t.startsWith("sp:mestre_") || t.startsWith("sp:rei_") || t === "sp:arquimaga" ? 2 : t.startsWith("sp:guarda_") ? 14 : 10;
       if (dist(n.location, casa) > lim) n.teleport(casa);
     } catch (e) {
       /* entidade descarregada */

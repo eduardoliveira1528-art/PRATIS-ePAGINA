@@ -8,6 +8,11 @@ import { telaEscolhaInicial, irParaFortaleza, infoFortaleza } from "./fortaleza.
 import { vilaMaisProxima, listaVilas } from "./vilas.js";
 import { telaMeditacao } from "./meditacao.js";
 import { abrirLivro } from "./livro.js";
+import { linhaAcademia } from "./academia.js";
+import { linhasCapitais } from "./cidades.js";
+import { linhasReinos } from "./reinos.js";
+import { telaHistoria } from "./historia.js";
+import { abrirAtlas } from "./atlas.js";
 
 const nome = (id) => DADOS.nomes[id] || id;
 
@@ -161,12 +166,26 @@ async function telaMapa(p) {
   }
   const v = vilaMaisProxima(p.location);
   const total = listaVilas().length;
+  const paisagem = world.getDynamicProperty("sp:paisagem") !== false;
   const corpo =
-    "§l§6Fortalezas§r\n" + linhas.join("\n") +
+    "§l§6Capitais§r\n" + linhasCapitais(p).join("\n") +
+    "\n\n§l§6Fortalezas§r\n" + linhas.join("\n") +
+    "\n\n§l§5Academia§r\n" + linhaAcademia(p) +
+    "\n\n§l§5Reinos além do véu§r\n" + linhasReinos(p).join("\n") +
     `\n\n§l§6Povoados conhecidos: §r§f${total}\n` +
     (v ? `§7Mais próximo: §f${v.nome} §7(${v.regiao}) — §e${v.x}, ${v.y}, ${v.z} §8(${Math.round(v.d)} blocos)` : "§7Nenhum povoado descoberto. Explore o mundo!") +
-    "\n\n§7Regiões: Pântanos Sombrios, Ilhas Geladas, Areias Ardentes, Campos do Pomar, Costa das Brumas e Bosques Antigos.";
-  await new ActionFormData().title("§lMapa do Caçador").body(corpo).button("Voltar").show(p);
+    "\n\n§7Nações: Valmora ao norte (neve), Tharnvale a leste (bosques e pomares), Solcárdia ao sul (areias) e Brumária a oeste (pântanos e costa). As estradas ligam tudo à Encruzilhada.";
+  const r = await new ActionFormData()
+    .title("§lMapa de Ermeria")
+    .body(corpo)
+    .button("Voltar")
+    .button(paisagem ? "Paisagens de Ermeria: §2ligadas" : "Paisagens de Ermeria: §4desligadas")
+    .show(p);
+  if (r.selection === 1) {
+    world.setDynamicProperty("sp:paisagem", !paisagem);
+    p.sendMessage(paisagem ? "§7O terreno não será mais transformado nas regiões do mod." : "§7O terreno voltará a ser transformado nas regiões do mod conforme você explora.");
+    return telaMapa(p);
+  }
   return abrirDiario(p);
 }
 
@@ -354,12 +373,14 @@ export async function abrirDiario(p) {
     .button("Quadro de Contratos")
     .button("Mercador")
     .button("Meditar")
-    .button("Mapa: Fortalezas e Povoados")
+    .button("Mapa de Ermeria")
     .button("Guia do Caçador")
-    .button("§1Livro do Caçador (manual)");
+    .button("§1Livro do Caçador (manual)")
+    .button("§6História: A Saga do Sangue de Prata")
+    .button("§4Atlas e Crônicas de Ermeria");
   const r = await f.show(p);
   if (r.canceled || r.selection === undefined) return;
-  const telas = [telaStatus, telaEscolha, telaBestiario, telaContratos, telaLoja, telaMeditacao, telaMapa, telaAjuda, abrirLivro];
+  const telas = [telaStatus, telaEscolha, telaBestiario, telaContratos, telaLoja, telaMeditacao, telaMapa, telaAjuda, abrirLivro, telaHistoria, abrirAtlas];
   return telas[r.selection](p);
 }
 

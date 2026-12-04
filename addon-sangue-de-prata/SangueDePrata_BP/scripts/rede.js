@@ -6,8 +6,14 @@ export const CELULA = 288; // um vilarejo possível a cada 288 x 288 blocos
 export const CHANCE_VILA = 0.6;
 export const DIST_SPAWN_MIN = 90;
 export const DIST_FORTALEZA = 650;
-export const MEIO_VILA = 18; // meia largura da área ocupada por um vilarejo
+export const MEIO_VILA = 32; // meia largura da área ocupada por um vilarejo
 export const MEIO_FORT = 24; // meia largura da área ocupada por uma fortaleza
+export const MEIO_MONTANHA = 64; // a fortaleza do Lobo fica numa montanha bem maior
+
+/** Meia largura da área de uma fortaleza (a do Lobo inclui a montanha). */
+export function meioFortaleza(id) {
+  return DADOS.escolas[id] && DADOS.escolas[id].fortaleza.montanha ? MEIO_MONTANHA : MEIO_FORT;
+}
 export const RAIO_PRACA = 5;
 
 export function hash(a, b) {
@@ -43,13 +49,105 @@ export function entradaAcademia(a) {
   return { x: a.x, z: a.z - MEIO_ACADEMIA - 3 };
 }
 
+// ---------------------------------------------------------------------------
+// Nações e capitais
+// ---------------------------------------------------------------------------
+
+export const DIST_CAPITAL = 1500;
+export const MEIO_CIDADE = 46;
+
+function anguloNacao(k) {
+  return 0.4 + (3 * Math.PI) / 8 + (k * Math.PI) / 2;
+}
+
+/** Centro planejado da capital de uma nação. */
+export function posCapital(id, spawn) {
+  const k = DADOS.ordemNacoes.indexOf(id);
+  const ang = anguloNacao(k);
+  return { x: Math.round(spawn.x + Math.cos(ang) * DIST_CAPITAL), z: Math.round(spawn.z + Math.sin(ang) * DIST_CAPITAL) };
+}
+
+export function capitais(spawn) {
+  return DADOS.ordemNacoes.map((id) => ({ id, ...posCapital(id, spawn) }));
+}
+
+/** Os quatro portões da capital (norte, sul, oeste, leste). */
+export function portoesCapital(c) {
+  const d = MEIO_CIDADE + 3;
+  return [{ x: c.x, z: c.z - d }, { x: c.x, z: c.z + d }, { x: c.x - d, z: c.z }, { x: c.x + d, z: c.z }];
+}
+
+/** Portão da capital mais próximo de um ponto. */
+export function entradaCapital(c, de) {
+  let melhor = portoesCapital(c)[0], md = Infinity;
+  for (const p of portoesCapital(c)) {
+    const d = Math.hypot(p.x - de.x, p.z - de.z);
+    if (d < md) {
+      md = d;
+      melhor = p;
+    }
+  }
+  return melhor;
+}
+
+/** Nação a que pertence um ponto do mapa (cada uma ocupa um quarto do mundo). */
+export function nacaoDe(x, z, spawn) {
+  const dx = x - spawn.x, dz = z - spawn.z;
+  if (Math.hypot(dx, dz) < 200) return undefined; // terras livres ao redor da Encruzilhada
+  const a = Math.atan2(dz, dx);
+  let melhor, md = Infinity;
+  DADOS.ordemNacoes.forEach((id, k) => {
+    let d = Math.abs(a - anguloNacao(k)) % (2 * Math.PI);
+    if (d > Math.PI) d = 2 * Math.PI - d;
+    if (d < md) {
+      md = d;
+      melhor = id;
+    }
+  });
+  return melhor;
+}
+
+/**
+ * Região (bioma do mod) de um ponto: cada nação tem as suas paisagens.
+ * Devolve a chave de DADOS.vilas (campo, floresta, gelo, deserto, pantano, costa).
+ */
+export function regiaoDe(x, z, spawn) {
+  const n = nacaoDe(x, z, spawn);
+  const ruido = hash(Math.floor(x / 96), Math.floor(z / 96));
+  if (!n) return "campo";
+  if (n === "valmora") return "gelo";
+  if (n === "solcardia") return "deserto";
+  if (n === "brumaria") return ruido < 0.35 ? "costa" : "pantano";
+  return ruido < 0.6 ? "floresta" : "campo";
+}
+
+// ---------------------------------------------------------------------------
+// Reinos além do véu (áreas isoladas muito distantes)
+// ---------------------------------------------------------------------------
+
+export const MEIO_REINO = 40;
+
+export function posReino(id, spawn) {
+  const [dx, dz] = DADOS.reinos[id].deslocamento;
+  return { x: Math.round(spawn.x + dx), z: Math.round(spawn.z + dz) };
+}
+
+/** Id do reino em que o ponto está (ou undefined). */
+export function reinoEm(x, z, spawn, margem = MEIO_REINO + 4) {
+  for (const id in DADOS.reinos) {
+    const r = posReino(id, spawn);
+    if (Math.abs(x - r.x) <= margem && Math.abs(z - r.z) <= margem) return id;
+  }
+  return undefined;
+}
+
 export function fortalezas(spawn) {
   return DADOS.ordemEscolas.map((id) => ({ id, ...posFortaleza(id, spawn) }));
 }
 
-/** Entrada da fortaleza: diante do portão (lado -z). */
+/** Entrada da fortaleza: diante do portão (lado -z). Passe { x, z, id }. */
 export function entradaFortaleza(f) {
-  return { x: f.x, z: f.z - MEIO_FORT - 3 };
+  return { x: f.x, z: f.z - (f.id ? meioFortaleza(f.id) : MEIO_FORT) - 3 };
 }
 
 /** Entrada do vilarejo: canto nordeste, onde começa o caminho até a praça. */
@@ -58,9 +156,14 @@ export function entradaVila(c) {
 }
 
 function pertoDeAlgumaFortaleza(loc, spawn, margem) {
+  if (reinoEm(loc.x, loc.z, spawn, 500)) return true;
+  if (capitais(spawn).some((c) => Math.abs(c.x - loc.x) < MEIO_CIDADE + MEIO_VILA + 14 && Math.abs(c.z - loc.z) < MEIO_CIDADE + MEIO_VILA + 14)) return true;
   const ac = posAcademia(spawn);
   if (Math.abs(ac.x - loc.x) < margem + 15 && Math.abs(ac.z - loc.z) < margem + 15) return true;
-  return fortalezas(spawn).some((f) => Math.abs(f.x - loc.x) < margem && Math.abs(f.z - loc.z) < margem);
+  return fortalezas(spawn).some((f) => {
+    const m = margem + meioFortaleza(f.id) - MEIO_FORT;
+    return Math.abs(f.x - loc.x) < m && Math.abs(f.z - loc.z) < m;
+  });
 }
 
 const cacheValida = new Map();
@@ -69,7 +172,7 @@ export function vilaValida(cx, cz, spawn) {
   const k = `${cx},${cz},${spawn.x},${spawn.z}`;
   if (cacheValida.has(k)) return cacheValida.get(k);
   let c = candidato(cx, cz);
-  if (c && (Math.hypot(c.x - spawn.x, c.z - spawn.z) < DIST_SPAWN_MIN || pertoDeAlgumaFortaleza(c, spawn, 60))) c = undefined;
+  if (c && (Math.hypot(c.x - spawn.x, c.z - spawn.z) < DIST_SPAWN_MIN || pertoDeAlgumaFortaleza(c, spawn, MEIO_FORT + MEIO_VILA + 14))) c = undefined;
   if (cacheValida.size > 5000) cacheValida.clear();
   cacheValida.set(k, c);
   return c;
@@ -139,7 +242,7 @@ export function ligacoesPerto(cx, cz, spawn) {
     out.push({ chave, pts });
   };
   const qV = (c) => ({ x: c.x, z: c.z, h: MEIO_VILA });
-  const qF = (f) => ({ x: f.x, z: f.z, h: MEIO_FORT });
+  const qF = (f) => ({ x: f.x, z: f.z, h: meioFortaleza(f.id) });
 
   // estradas reais: do início do mundo até o portão de cada fortaleza
   for (const f of fortalezas(spawn)) {
@@ -157,6 +260,29 @@ export function ligacoesPerto(cx, cz, spawn) {
     add(rota({ x: spawn.x + (dx / d) * (RAIO_PRACA + 1), z: spawn.z + (dz / d) * (RAIO_PRACA + 1) }, entradaAcademia(ac), null, qA));
     const v = maisProximas(entradaAcademia(ac), spawn, 1)[0];
     if (v) add(rota(entradaAcademia(ac), entradaVila(v), qA, qV(v)));
+  }
+  // capitais: estrada real desde o início do mundo, até a fortaleza mais próxima e aos 2 vilarejos mais próximos
+  for (const c of capitais(spawn)) {
+    const qC = { x: c.x, z: c.z, h: MEIO_CIDADE };
+    const dx = c.x - spawn.x, dz = c.z - spawn.z, d = Math.hypot(dx, dz) || 1;
+    const saida = { x: spawn.x + (dx / d) * (RAIO_PRACA + 1), z: spawn.z + (dz / d) * (RAIO_PRACA + 1) };
+    add(rota(saida, entradaCapital(c, saida), null, qC));
+    let fm, fd = Infinity;
+    for (const f of fortalezas(spawn)) {
+      const dd = Math.hypot(f.x - c.x, f.z - c.z);
+      if (dd < fd) {
+        fd = dd;
+        fm = f;
+      }
+    }
+    if (fm) {
+      const ef = entradaFortaleza(fm);
+      add(rota(entradaCapital(c, ef), ef, qC, qF(fm)));
+    }
+    for (const v of maisProximas(c, spawn, 2)) {
+      const ev = entradaVila(v);
+      add(rota(entradaCapital(c, ev), ev, qC, qV(v)));
+    }
   }
   // o início do mundo liga-se aos 2 vilarejos mais próximos
   for (const v of maisProximas(spawn, spawn, 2)) {
@@ -191,9 +317,13 @@ function maisProximas(loc, spawn, n) {
 /** Está dentro de uma área reservada (fortaleza, vilarejo ou praça inicial)? */
 export function areaReservada(x, z, spawn) {
   if (Math.abs(x - spawn.x) <= RAIO_PRACA && Math.abs(z - spawn.z) <= RAIO_PRACA) return true;
-  for (const f of fortalezas(spawn)) if (Math.abs(x - f.x) <= MEIO_FORT + 1 && Math.abs(z - f.z) <= MEIO_FORT + 1) return true;
+  for (const f of fortalezas(spawn)) {
+    const m = meioFortaleza(f.id) + 1;
+    if (Math.abs(x - f.x) <= m && Math.abs(z - f.z) <= m) return true;
+  }
   const ac = posAcademia(spawn);
   if (Math.abs(x - ac.x) <= MEIO_ACADEMIA && Math.abs(z - ac.z) <= MEIO_ACADEMIA) return true;
+  for (const c of capitais(spawn)) if (Math.abs(x - c.x) <= MEIO_CIDADE && Math.abs(z - c.z) <= MEIO_CIDADE) return true;
   const { cx, cz } = celulaDe(x, z);
   for (let i = cx - 1; i <= cx + 1; i++) for (let j = cz - 1; j <= cz + 1; j++) {
     const v = vilaValida(i, j, spawn);

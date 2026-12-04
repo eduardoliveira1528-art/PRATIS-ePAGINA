@@ -8,6 +8,12 @@ export const DIST_SPAWN_MIN = 90;
 export const DIST_FORTALEZA = 650;
 export const MEIO_VILA = 32; // meia largura da área ocupada por um vilarejo
 export const MEIO_FORT = 24; // meia largura da área ocupada por uma fortaleza
+export const MEIO_MONTANHA = 64; // a fortaleza do Lobo fica numa montanha bem maior
+
+/** Meia largura da área de uma fortaleza (a do Lobo inclui a montanha). */
+export function meioFortaleza(id) {
+  return DADOS.escolas[id] && DADOS.escolas[id].fortaleza.montanha ? MEIO_MONTANHA : MEIO_FORT;
+}
 export const RAIO_PRACA = 5;
 
 export function hash(a, b) {
@@ -101,6 +107,20 @@ export function nacaoDe(x, z, spawn) {
   return melhor;
 }
 
+/**
+ * Região (bioma do mod) de um ponto: cada nação tem as suas paisagens.
+ * Devolve a chave de DADOS.vilas (campo, floresta, gelo, deserto, pantano, costa).
+ */
+export function regiaoDe(x, z, spawn) {
+  const n = nacaoDe(x, z, spawn);
+  const ruido = hash(Math.floor(x / 96), Math.floor(z / 96));
+  if (!n) return "campo";
+  if (n === "valmora") return "gelo";
+  if (n === "solcardia") return "deserto";
+  if (n === "brumaria") return ruido < 0.35 ? "costa" : "pantano";
+  return ruido < 0.6 ? "floresta" : "campo";
+}
+
 // ---------------------------------------------------------------------------
 // Reinos além do véu (áreas isoladas muito distantes)
 // ---------------------------------------------------------------------------
@@ -125,9 +145,9 @@ export function fortalezas(spawn) {
   return DADOS.ordemEscolas.map((id) => ({ id, ...posFortaleza(id, spawn) }));
 }
 
-/** Entrada da fortaleza: diante do portão (lado -z). */
+/** Entrada da fortaleza: diante do portão (lado -z). Passe { x, z, id }. */
 export function entradaFortaleza(f) {
-  return { x: f.x, z: f.z - MEIO_FORT - 3 };
+  return { x: f.x, z: f.z - (f.id ? meioFortaleza(f.id) : MEIO_FORT) - 3 };
 }
 
 /** Entrada do vilarejo: canto nordeste, onde começa o caminho até a praça. */
@@ -140,7 +160,10 @@ function pertoDeAlgumaFortaleza(loc, spawn, margem) {
   if (capitais(spawn).some((c) => Math.abs(c.x - loc.x) < MEIO_CIDADE + MEIO_VILA + 14 && Math.abs(c.z - loc.z) < MEIO_CIDADE + MEIO_VILA + 14)) return true;
   const ac = posAcademia(spawn);
   if (Math.abs(ac.x - loc.x) < margem + 15 && Math.abs(ac.z - loc.z) < margem + 15) return true;
-  return fortalezas(spawn).some((f) => Math.abs(f.x - loc.x) < margem && Math.abs(f.z - loc.z) < margem);
+  return fortalezas(spawn).some((f) => {
+    const m = margem + meioFortaleza(f.id) - MEIO_FORT;
+    return Math.abs(f.x - loc.x) < m && Math.abs(f.z - loc.z) < m;
+  });
 }
 
 const cacheValida = new Map();
@@ -219,7 +242,7 @@ export function ligacoesPerto(cx, cz, spawn) {
     out.push({ chave, pts });
   };
   const qV = (c) => ({ x: c.x, z: c.z, h: MEIO_VILA });
-  const qF = (f) => ({ x: f.x, z: f.z, h: MEIO_FORT });
+  const qF = (f) => ({ x: f.x, z: f.z, h: meioFortaleza(f.id) });
 
   // estradas reais: do início do mundo até o portão de cada fortaleza
   for (const f of fortalezas(spawn)) {
@@ -294,7 +317,10 @@ function maisProximas(loc, spawn, n) {
 /** Está dentro de uma área reservada (fortaleza, vilarejo ou praça inicial)? */
 export function areaReservada(x, z, spawn) {
   if (Math.abs(x - spawn.x) <= RAIO_PRACA && Math.abs(z - spawn.z) <= RAIO_PRACA) return true;
-  for (const f of fortalezas(spawn)) if (Math.abs(x - f.x) <= MEIO_FORT + 1 && Math.abs(z - f.z) <= MEIO_FORT + 1) return true;
+  for (const f of fortalezas(spawn)) {
+    const m = meioFortaleza(f.id) + 1;
+    if (Math.abs(x - f.x) <= m && Math.abs(z - f.z) <= m) return true;
+  }
   const ac = posAcademia(spawn);
   if (Math.abs(x - ac.x) <= MEIO_ACADEMIA && Math.abs(z - ac.z) <= MEIO_ACADEMIA) return true;
   for (const c of capitais(spawn)) if (Math.abs(x - c.x) <= MEIO_CIDADE && Math.abs(z - c.z) <= MEIO_CIDADE) return true;
