@@ -8,11 +8,11 @@
         "enchanted": "armor_enchanted"
       },
       "textures": {
-        "default": "textures/models/armor/sp_manticora_2",
+        "default": "textures/models/armor/sp3d_manticora_calcas",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.player.armor.leggings"
+        "default": "geometry.sp.arm_manticora_calcas"
       },
       "scripts": {
         "parent_setup": "variable.leg_layer_visible = 0.0;"

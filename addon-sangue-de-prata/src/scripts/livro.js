@@ -107,12 +107,19 @@ const CAPITULOS = [
     paginas: [
       "§l§6★ Fortalezas ★§r\n\nAs 8 fortalezas ficam em um anel a cerca de 650 blocos do início do mundo. Cada uma tem:\n" +
         "§7 • §fmuralhas, torres e portão com o brasão\n§7 • §fsalão com forja, alquimia, livros e baús\n" +
-        "§7 • §f4 bruxos da escola e o §6mestre§f\n\n" +
+        "§7 • §f4 bruxos da escola e o §6mestre§f\n" +
+        "§7 • §fpaisagem própria em volta (dunas, neve, lava, mangue...)\n\n" +
         "§6► Mestre:§f lições, §lArsenal§r§f (compre peças da escola), contratos e \"fazer daqui meu lar\".\n" +
         "§7► Bruxos:§f conversas e conselhos sobre monstros.",
       "§l§6★ Povoados ★§r\n\nAo explorar, povoados surgem pelo mapa. O estilo depende do terreno:\n\n" +
         Object.values(DADOS.vilas).map((v) => `§6◆ §f${v.nome} §7— ${v.regiao}`).join("\n") +
-        "\n\nCada povoado tem §lQuadro de Avisos§r§f (contratos), aldeões e §emercador§f.",
+        "\n\nCada povoado tem §lQuadro de Avisos§r§f (contratos), §emercador§f, carroças e casas mobiliadas.",
+      "§l§6★ Moradores ★§r\n\nCada morador tem nome, ofício, casa e cama.\n\n" +
+        "§7 • §fDe dia vai ao posto de trabalho (forja, forno, tear, altar, cais...)\n" +
+        "§7 • §fConversa com os vizinhos e senta para descansar\n" +
+        "§7 • §fÀ noite volta para casa e dorme\n" +
+        "§7 • §fFoge quando monstros aparecem\n\n" +
+        "§6► Fale com eles:§f boatos, conselhos e a loja do ofício (em florins).",
       "§l§6★ Regiões ★§r\n\nAo entrar em outro tipo de terreno, o nome da região aparece na tela.\n\n" +
         "O §lMapa§r§f do Diário mostra as coordenadas das fortalezas descobertas e do povoado mais próximo.\n\n" +
         "§7Dica: ative \"Mostrar coordenadas\" nas configurações do mundo.",

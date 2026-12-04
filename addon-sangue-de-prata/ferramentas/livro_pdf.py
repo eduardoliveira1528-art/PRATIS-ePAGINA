@@ -358,17 +358,17 @@ def cap_mundo():
 <div class="duas"><div>{mapa_svg()}</div><div>
 <p>As 8 fortalezas ficam em um anel a cerca de <b>650 blocos</b> do início do mundo. Cada uma é construída na primeira vez que
 alguém escolhe a escola. Ela tem muralhas, torres, portão com o brasão, salão com forja, alquimia, livros e baús, pátio de treino,
-<b>4 bruxos</b> e o <b>mestre</b>.</p>
+<b>4 bruxos</b> e o <b>mestre</b>. Cada uma tem paisagem própria em volta.</p>
 <p><b>Mestre:</b> lições, Arsenal (compra de peças da escola com florins), contratos e “fazer daqui meu lar”.<br>
 <b>Bruxos:</b> conversas e conselhos sobre monstros.<br>
 <b>Diário → Minha Escola → Viajar para a Fortaleza</b> leva você de volta (2 minutos entre viagens).</p></div></div>
 <table class="tab"><tr><th></th><th>Escola</th><th>Fortaleza</th><th>Mestre</th></tr>{forts}</table>
 <h2>Povoados e regiões</h2>
 <p>Ao explorar, surgem povoados pelo mapa (cerca de um a cada 300 blocos). O estilo depende do terreno. Cada um tem
-<b>Quadro de Avisos</b>, casas, aldeões, plantação e <b>mercador</b>. Ao entrar em cada tipo de terreno, o nome da região aparece na tela.</p>
+<b>Quadro de Avisos</b>, casas mobiliadas, plantação, <b>mercador</b>, carroças e, no litoral, barcos e estaleiro.
+Os <b>moradores</b> têm nome, ofício, casa e cama: trabalham, conversam, dormem e fogem de monstros. O nome da região aparece ao entrar nela.</p>
 <table class="tab"><tr><th>Região</th><th>Povoado</th><th>Onde aparece</th></tr>{vilas}</table>
-<p class="nota">O Minecraft Bedrock não permite que addons criem biomas novos. As regiões usam os biomas do próprio jogo e o
-addon acrescenta nomes, povoados e monstros para cada uma.</p>
+<p class="nota">O Bedrock não permite biomas novos: as regiões usam os biomas do jogo.</p>
 </section>"""
 
 

@@ -365,6 +365,17 @@ const TROFEUS = {
     garantirEfeito(p, "fire_resistance", 0, 200);
     garantirEfeito(p, "strength", 0, 200);
   },
+  "sp:trofeu_coroa_gelida": (p) => {
+    garantirEfeito(p, "resistance", 0, 200);
+    try {
+      p.removeEffect("slowness");
+    } catch (e) {
+      /* nada */
+    }
+  },
+  "sp:trofeu_medalhao_renegado": (p) => {
+    garantirEfeito(p, "speed", 0, 200);
+  },
   "sp:trofeu_rainha": (p) => {
     try {
       p.removeEffect("slowness");

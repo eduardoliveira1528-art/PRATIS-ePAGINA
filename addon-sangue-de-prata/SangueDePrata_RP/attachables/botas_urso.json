@@ -8,11 +8,11 @@
         "enchanted": "armor_enchanted"
       },
       "textures": {
-        "default": "textures/models/armor/sp_urso_1",
+        "default": "textures/models/armor/sp3d_urso_botas",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.player.armor.boots"
+        "default": "geometry.sp.arm_urso_botas"
       },
       "scripts": {
         "parent_setup": "variable.boot_layer_visible = 0.0;"

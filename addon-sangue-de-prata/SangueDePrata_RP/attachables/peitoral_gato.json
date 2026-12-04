@@ -8,11 +8,11 @@
         "enchanted": "armor_enchanted"
       },
       "textures": {
-        "default": "textures/models/armor/sp_gato_1",
+        "default": "textures/models/armor/sp3d_gato_peitoral",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.player.armor.chestplate"
+        "default": "geometry.sp.arm_gato_peitoral"
       },
       "scripts": {
         "parent_setup": "variable.chest_layer_visible = 0.0;"

@@ -22,6 +22,7 @@ import icones  # noqa: E402
 import npcs  # noqa: E402
 import veiculos  # noqa: E402
 import povo  # noqa: E402
+import armaduras3d  # noqa: E402
 from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
 from historia import MUNDO, NACOES, REINOS, CAPITULOS, FINAIS, PERSONAGENS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
@@ -32,7 +33,7 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 3, 0]
+VERSAO = [1, 4, 0]
 MIN_ENGINE = [1, 21, 50]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
@@ -331,6 +332,11 @@ def gerar_armaduras():
         for camada in (1, 2):
             salvar_png(npcs.sombrio(npcs.camada_armadura(esc["cores"], camada, pesada=esc["id"] == "urso"), 0.6),
                        os.path.join(RP, "textures", "models", "armor", f"sp_{esc['id']}_{camada}.png"))
+        # roupas 3D da escola (casaco, capuz, ombreiras, botas) com o olhar de mutação no capuz
+        pecas3d = armaduras3d.gerar(esc["id"], esc["cores"])
+        for peca3d, (m3, img3) in pecas3d.items():
+            escrever(os.path.join(RP, "models", "entity", f"armadura_{esc['id']}_{peca3d}.geo.json"), m3.geometria_json())
+            salvar_png(img3, os.path.join(RP, "textures", "models", "armor", f"sp3d_{esc['id']}_{peca3d}.png"))
         for peca, nome, slot, ench, geo, setup, idx, camada in PECAS:
             iid = f"{peca}_{esc['id']}"
             img = desenhar(peca, {"1": c2, "2": c1, "3": c3, "4": sombrear(c2, 1.4)})
@@ -352,9 +358,9 @@ def gerar_armaduras():
                     "description": {
                         "identifier": f"{NS}:{iid}",
                         "materials": {"default": "armor", "enchanted": "armor_enchanted"},
-                        "textures": {"default": f"textures/models/armor/sp_{esc['id']}_{camada}",
+                        "textures": {"default": f"textures/models/armor/sp3d_{esc['id']}_{peca}",
                                      "enchanted": "textures/misc/enchanted_item_glint"},
-                        "geometry": {"default": geo},
+                        "geometry": {"default": f"geometry.sp.arm_{esc['id']}_{peca}"},
                         "scripts": {"parent_setup": setup},
                         "render_controllers": ["controller.render.armor"],
                     }

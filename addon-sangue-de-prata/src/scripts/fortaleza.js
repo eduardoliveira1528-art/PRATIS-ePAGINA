@@ -1,5 +1,6 @@
 // Fortalezas das escolas: escolha inicial, viagem, construção e NPCs
 import { world, system, ItemStack, EquipmentSlot } from "@minecraft/server";
+import { gerarEntorno } from "./entorno.js";
 import { ActionFormData, MessageFormData, FormCancelationReason } from "@minecraft/server-ui";
 import { DADOS } from "./dados.js";
 import { st } from "./estado.js";
@@ -227,15 +228,15 @@ function esperarConstrucao(p, id, alvo, definirLar, tentativa) {
     efeito(p, "slow_falling", 100, 0, false);
     efeito(p, "resistance", 100, 4, false);
     const montanha = !!DADOS.escolas[id].fortaleza.montanha;
-    if (montanha && tentativa === 0) {
-      // mantém carregada toda a área da montanha enquanto ela é erguida
+    if (tentativa === 0) {
+      // mantém carregada toda a área (montanha ou paisagem ao redor) enquanto ela é erguida
       try {
         ow().runCommand(`tickingarea add circle ${alvo.x} 100 ${alvo.z} 4 sp_fort_${id} true`);
       } catch (e) {
         /* nada */
       }
     }
-    if (!construindo.has(id) && carregado(ow(), { x: alvo.x, z: alvo.z }, montanha ? 44 : 24)) {
+    if (!construindo.has(id) && carregado(ow(), { x: alvo.x, z: alvo.z }, montanha ? 44 : 40)) {
       construindo.add(id);
       construirFortaleza(id, alvo);
     }
@@ -272,10 +273,13 @@ function construirFortaleza(id, alvo) {
   system.runJob(
     (function* () {
       if (montanha) yield* gerarMontanha(new Obra(dim, base), obra, esc);
-      else yield* gerarFortaleza(obra, esc);
+      else {
+        yield* gerarFortaleza(obra, esc);
+        yield* gerarEntorno(obra, esc);
+      }
       encherBaus(obra, id);
       salvarFortaleza(id, { x: centro.x, y: centro.y, z: centro.z, pronta: true });
-      if (montanha) {
+      {
         try {
           dim.runCommand(`tickingarea remove sp_fort_${id}`);
         } catch (e) {

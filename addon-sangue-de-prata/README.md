@@ -22,6 +22,7 @@ um bestiário que vai sendo preenchido conforme você caça.
 | `SangueDePrata.mcaddon` | O addon. Abra o arquivo para importar no Minecraft. |
 | `SangueDePrata_MundoDeTeste.mcworld` | Mundo de teste já com o addon ativado (sobrevivência, comandos ligados, coordenadas visíveis e inventário mantido ao morrer). |
 | `Livro_do_Cacador.pdf` | Manual ilustrado: escolas, combate, alquimia, todas as receitas com ícones, bestiário, mapa e símbolos da tela. |
+| `Atlas_de_Ermeria.pdf` | Atlas e Crônicas: mapa do continente, nações e brasões, fortalezas com paisagem, povoados e moradores, estradas, carroças e navios, reinos, a crônica e os personagens. |
 
 ## Livro do Caçador (dentro do jogo)
 Você recebe o **Livro do Caçador** ao entrar no mundo. Ele também está no Diário e tem receita própria:
@@ -106,6 +107,12 @@ Ao tocar num ingrediente, o livro abre a receita dele ou mostra onde consegui-lo
 Cada escola tem **capacete, peitoral, calças, botas, espada de aço, espada de prata e colar** próprios,
 com cores, formato de lâmina e brasão diferentes. Para trocar de escola, beba o **Elixir da Mutação**.
 
+A armadura é um **modelo 3D vestido sobre o corpo**, e não só uma textura. Cada escola tem silhueta própria:
+pele de lobo no capuz, máscara de lenço do Gato, elmo com crista do Grifo, capuz de pele com orelhas e
+ombreiras pesadas do Urso, turbante da Mantícora, casaco longo da Garça, capuz pontudo do Lince.
+O capacete mostra os **olhos de mutação** (pupila em fenda na cor da escola).
+Visual: `previews/armaduras/armaduras_3d.png`.
+
 ### Fortalezas
 Cada escola tem uma fortaleza construída na primeira vez que alguém escolhe aquela escola. As 8 ficam em
 um anel a cerca de 650 blocos do ponto de nascimento do mundo. Cada uma tem muralhas e torres no estilo
@@ -128,8 +135,14 @@ suprimentos, Quadro de Avisos, pátio de treino com bonecos, além de **4 bruxos
 - **Bruxos**: falas da escola e conselhos sobre monstros. Eles andam pelo pátio, mas não saem da fortaleza.
 - No Diário, *Minha Escola → Viajar para a Fortaleza* leva você de volta (espera de 2 minutos entre viagens).
 
+Em volta de cada fortaleza o terreno é moldado com uma **paisagem própria**: dunas e oásis com palmeiras
+(Gato), colina de bétulas e rochas brancas (Grifo), neve, pinheiros e lago gelado (Urso), pináculos de
+basalto com lava (Víbora), mesas vermelhas (Mantícora), fosso com mangue e vitórias-régias (Garça) e
+mata fechada de carvalho escuro (Lince). O Lobo fica na montanha.
+
 Visual das 8 fortalezas (gerado a partir do código de construção):
-`previews/construcoes/fortalezas_1.png` e `previews/construcoes/fortalezas_2.png`.
+`previews/construcoes/fortalezas_1.png`, `previews/construcoes/fortalezas_2.png` e
+`previews/construcoes/fortalezas_paisagem.png`.
 
 ### Povoados e regiões
 Enquanto você explora, **povoados** aparecem pelo mapa (aproximadamente um a cada 300 blocos). O estilo de
@@ -146,7 +159,13 @@ cada um depende do terreno onde ele surge:
 
 Visual dos 6 povoados: `previews/construcoes/povoados.png`.
 
-Cada povoado tem praça com **Quadro de Avisos** (contratos), casas, aldeões, plantações e um **mercador**.
+Cada povoado tem praça com **Quadro de Avisos** (contratos), casas mobiliadas, plantações, um **mercador**,
+carroças e, no litoral, barcos e estaleiro.
+
+**Moradores:** cada um tem nome, ofício (camponês, taverneiro, ferreiro, padeiro, herbalista, escriba, tecelã,
+pescador, sacerdote ou criança), aparência própria, casa, cama e posto de trabalho. Trabalham de dia, conversam,
+sentam, dormem à noite e fogem de monstros. Ao falar com um, você ouve boatos e pode comprar o que ele vende.
+Visual: `previews/povo/moradores.png`, `previews/veiculos/carrocas.png`.
 Ao entrar em cada tipo de terreno, o nome da região aparece na tela. O *Mapa* do Diário mostra as
 coordenadas das fortalezas e do povoado conhecido mais próximo.
 
