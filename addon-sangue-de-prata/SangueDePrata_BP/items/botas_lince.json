@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:botas_lince",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_botas_lince"
+        "textures": {
+          "default": "sp_botas_lince"
+        }
       },
       "minecraft:display_name": {
         "value": "Botas da Escola do Lince"

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:oleo_elemental",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_oleo_elemental"
+        "textures": {
+          "default": "sp_oleo_elemental"
+        }
       },
       "minecraft:display_name": {
         "value": "Óleo contra Elementais"

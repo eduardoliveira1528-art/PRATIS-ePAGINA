@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:elixir_carvalho",
@@ -10,7 +10,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_elixir_carvalho"
+        "textures": {
+          "default": "sp_elixir_carvalho"
+        }
       },
       "minecraft:display_name": {
         "value": "Elixir do Carvalho"

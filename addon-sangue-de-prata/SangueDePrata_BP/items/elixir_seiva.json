@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:elixir_seiva",
@@ -10,7 +10,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_elixir_seiva"
+        "textures": {
+          "default": "sp_elixir_seiva"
+        }
       },
       "minecraft:display_name": {
         "value": "Elixir da Seiva"

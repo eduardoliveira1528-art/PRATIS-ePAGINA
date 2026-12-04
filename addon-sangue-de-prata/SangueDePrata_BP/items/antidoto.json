@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:antidoto",
@@ -10,7 +10,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_antidoto"
+        "textures": {
+          "default": "sp_antidoto"
+        }
       },
       "minecraft:display_name": {
         "value": "Antídoto do Caçador"

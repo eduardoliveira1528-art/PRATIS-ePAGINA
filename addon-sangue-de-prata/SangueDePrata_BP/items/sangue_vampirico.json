@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:sangue_vampirico",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_sangue_vampirico"
+        "textures": {
+          "default": "sp_sangue_vampirico"
+        }
       },
       "minecraft:display_name": {
         "value": "Sangue Vampírico"

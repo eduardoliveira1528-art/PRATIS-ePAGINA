@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:peitoral_escorpiao",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_peitoral_escorpiao"
+        "textures": {
+          "default": "sp_peitoral_escorpiao"
+        }
       },
       "minecraft:display_name": {
         "value": "Peitoral da Escola do Escorpião"

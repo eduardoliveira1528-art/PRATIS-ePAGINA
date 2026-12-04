@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:capacete_cervo",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_capacete_cervo"
+        "textures": {
+          "default": "sp_capacete_cervo"
+        }
       },
       "minecraft:display_name": {
         "value": "Capacete da Escola do Cervo"

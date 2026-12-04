@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:ritual_guardiao",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_ritual_guardiao"
+        "textures": {
+          "default": "sp_ritual_guardiao"
+        }
       },
       "minecraft:display_name": {
         "value": "Totem do Bosque Antigo"

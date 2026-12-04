@@ -27,7 +27,7 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 0, 0]
+VERSAO = [1, 0, 1]
 MIN_ENGINE = [1, 21, 50]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
@@ -35,7 +35,7 @@ UUID_BP_SCRIPT = "c745220e-86ff-48d9-b7b1-064b415711d0"
 UUID_RP = "0fae4e91-8419-4643-8cc8-fc0f085249bf"
 UUID_RP_REC = "432f1e0d-d838-4c69-91f0-54a0b7d0bf96"
 
-FMT_ITEM = "1.20.80"
+FMT_ITEM = "1.21.40"
 FMT_ENT = "1.20.80"
 FMT_BLOCO = "1.20.80"
 
@@ -140,7 +140,7 @@ def registrar_item(iid, nome, icone_img, componentes, categoria="items", grupo=N
     ITEM_TEX[chave] = {"textures": f"textures/items/{NS}/{iid}"}
     NOMES_ITENS[f"{NS}:{iid}"] = nome
     comps = {
-        "minecraft:icon": {"texture": chave},
+        "minecraft:icon": {"textures": {"default": chave}},
         "minecraft:display_name": {"value": nome},
     }
     comps.update(componentes)

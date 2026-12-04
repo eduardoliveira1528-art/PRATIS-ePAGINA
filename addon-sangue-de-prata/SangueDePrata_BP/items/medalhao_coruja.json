@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:medalhao_coruja",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_medalhao_coruja"
+        "textures": {
+          "default": "sp_medalhao_coruja"
+        }
       },
       "minecraft:display_name": {
         "value": "Medalhão da Escola da Coruja"

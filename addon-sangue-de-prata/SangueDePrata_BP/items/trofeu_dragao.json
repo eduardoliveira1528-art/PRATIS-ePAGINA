@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:trofeu_dragao",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_trofeu_dragao"
+        "textures": {
+          "default": "sp_trofeu_dragao"
+        }
       },
       "minecraft:display_name": {
         "value": "Troféu: Chifre do Dragão"

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:pena_hibrida",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_pena_hibrida"
+        "textures": {
+          "default": "sp_pena_hibrida"
+        }
       },
       "minecraft:display_name": {
         "value": "Pena de Híbrido"

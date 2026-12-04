@@ -1,5 +1,5 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:item": {
     "description": {
       "identifier": "sp:diario",
@@ -9,7 +9,9 @@
     },
     "components": {
       "minecraft:icon": {
-        "texture": "sp_diario"
+        "textures": {
+          "default": "sp_diario"
+        }
       },
       "minecraft:display_name": {
         "value": "Diário do Caçador"
