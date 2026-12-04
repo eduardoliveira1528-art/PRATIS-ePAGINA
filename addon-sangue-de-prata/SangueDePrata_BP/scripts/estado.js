@@ -116,3 +116,27 @@ export function segurandoPrata(p) {
   const it = itemNaMao(p);
   return !!it && it.typeId.startsWith("sp:espada_prata");
 }
+
+/** Quantas peças de armadura de escola (qualquer escola) o caçador está vestindo. */
+export function pecasDeEscola(p) {
+  const eq = equip(p);
+  if (!eq) return 0;
+  let n = 0;
+  for (const slot of [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet]) {
+    const it = eq.getEquipment(slot);
+    if (it && /^sp:(capacete|peitoral|calcas|botas)_/.test(it.typeId)) n++;
+  }
+  return n;
+}
+
+/**
+ * Proteção extra da armadura de escola, que cresce com o nível do caçador.
+ * Nível 0: 5% • nível 25: 25% • nível 50: 45% (com as 4 peças). Vestir a armadura da SUA escola soma +5%.
+ */
+export function protecaoArmadura(p, s) {
+  const n = pecasDeEscola(p);
+  if (n === 0) return 0;
+  const base = Math.min(0.45, 0.05 + nivel(s) * 0.008);
+  const bonus = setCompleto(p, s) ? 0.05 : 0;
+  return Math.min(0.5, (base * n) / 4 + bonus);
+}

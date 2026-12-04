@@ -2,7 +2,7 @@
 import { world, system } from "@minecraft/server";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { DADOS } from "./dados.js";
-import { st, nivel, totalAbates, vigorMax, toxMax, nomeEscola, setCompleto } from "./estado.js";
+import { st, nivel, totalAbates, vigorMax, toxMax, nomeEscola, setCompleto, protecaoArmadura, pecasDeEscola } from "./estado.js";
 import { darItem, contarItem, removerItem, som, dist } from "./util.js";
 import { telaEscolhaInicial, irParaFortaleza, infoFortaleza } from "./fortaleza.js";
 import { vilaMaisProxima, listaVilas } from "./vilas.js";
@@ -275,6 +275,7 @@ async function telaStatus(p) {
   const corpo =
     `§7Escola: §f${nomeEscola(s)}${setCompleto(p, s) ? " §b(conjunto completo)" : ""}\n` +
     `§7Nível de caçador: §e${nivel(s)}\n` +
+    `§7Armadura de escola: §f${pecasDeEscola(p)}/4 peças §7— proteção extra §b${Math.round(protecaoArmadura(p, s) * 100)}%\n` +
     `§7Monstros abatidos: §f${totalAbates(s)}\n` +
     `§7Vigor: §b${Math.round(s.vigor)}/${vigorMax(s)}\n` +
     `§7Toxicidade: §a${Math.round(s.tox)}/${toxMax(s)}\n` +

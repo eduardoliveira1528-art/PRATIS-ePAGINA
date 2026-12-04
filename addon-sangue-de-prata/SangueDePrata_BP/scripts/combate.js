@@ -126,8 +126,14 @@ function alvosEmCone(p, alcance, cosMin) {
 }
 
 /** @param {import("@minecraft/server").Player} p @param {import("@minecraft/server").Entity} e */
+/** Nível de aprimoramento das runas (0 a 5), comprado com a Arquimaga da Academia. */
+export function nivelRunas(p) {
+  const v = p.getDynamicProperty("sp:runa_nivel");
+  return typeof v === "number" ? v : 0;
+}
+
 function danoRuna(p, s, e, base, runaId) {
-  let d = base;
+  let d = base * (1 + 0.2 * nivelRunas(p));
   if (s.escola === "grifo") d *= 1.5;
   const info = infoMonstro(e);
   if (info && info.runa === runaId) d *= 1.5;

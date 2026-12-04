@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sp:trofeu_medalhao_renegado",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "sp_trofeu_medalhao_renegado"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Troféu: Medalhão do Renegado"
+      },
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "minecraft:allow_off_hand": {
+        "value": true
+      },
+      "minecraft:glint": {
+        "value": true
+      }
+    }
+  }
+}

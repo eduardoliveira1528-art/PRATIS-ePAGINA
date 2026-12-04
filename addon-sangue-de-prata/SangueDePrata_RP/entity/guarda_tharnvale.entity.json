@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:guarda_tharnvale",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "v0": "textures/entity/sp/npc/guarda_tharnvale_0",
+        "v1": "textures/entity/sp/npc/guarda_tharnvale_1"
+      },
+      "geometry": {
+        "default": "geometry.humanoid.custom"
+      },
+      "animations": {
+        "look": "animation.sp.h.look",
+        "walk": "animation.sp.h.walk",
+        "attack": "animation.sp.h.attack",
+        "idle": "animation.sp.h.idle"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.npc2"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "base_color": "#e0c060",
+        "overlay_color": "#2a5a2a"
+      }
+    }
+  }
+}

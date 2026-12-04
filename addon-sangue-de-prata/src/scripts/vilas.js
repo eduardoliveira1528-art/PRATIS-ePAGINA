@@ -1,28 +1,11 @@
 // Vilarejos espalhados pelo mapa e regiões temáticas (inspiradas no terreno de cada bioma)
 import { world, system } from "@minecraft/server";
 import { DADOS } from "./dados.js";
-import { Obra, chao, carregado, gerarVila, temaDoTerreno, rngDe } from "./construcao.js";
-import { pertoDeFortaleza } from "./fortaleza.js";
+import { Obra, chao, carregado, gerarVila, temaDoTerreno, rngDe, placa } from "./construcao.js";
+import { CELULA, hash, vilaValida, entradaVila } from "./rede.js";
 import { dist } from "./util.js";
 
-const CELULA = 288; // um vilarejo possível a cada 288 x 288 blocos
-const CHANCE = 0.6;
-const DIST_SPAWN_MIN = 90;
 const ocupadas = new Set();
-
-function hash(a, b) {
-  let h = (a * 374761393 + b * 668265263) ^ 0x5bd1e995;
-  h = (h ^ (h >>> 13)) * 1274126177;
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
-}
-
-/** Centro do vilarejo candidato de uma célula da grade (ou undefined se a célula não tem vilarejo). */
-function candidato(cx, cz) {
-  if (hash(cx, cz) > CHANCE) return undefined;
-  const ox = Math.floor(hash(cx + 101, cz - 37) * (CELULA - 120)) + 60;
-  const oz = Math.floor(hash(cx - 53, cz + 211) * (CELULA - 120)) + 60;
-  return { x: cx * CELULA + ox, z: cz * CELULA + oz };
-}
 
 function chaveVila(cx, cz) {
   return `sp:v_${cx}_${cz}`;
@@ -58,17 +41,13 @@ export function tickVilas() {
         const cx = pcx + dx, cz = pcz + dz;
         const chave = chaveVila(cx, cz);
         if (ocupadas.has(chave) || world.getDynamicProperty(chave) !== undefined) continue;
-        const c = candidato(cx, cz);
+        const c = vilaValida(cx, cz, spawn);
         if (!c) {
           world.setDynamicProperty(chave, 0);
           continue;
         }
         const dxz = Math.hypot(c.x - p.location.x, c.z - p.location.z);
         if (dxz > 96) continue;
-        if (Math.hypot(c.x - spawn.x, c.z - spawn.z) < DIST_SPAWN_MIN || pertoDeFortaleza(c, 60)) {
-          world.setDynamicProperty(chave, 0);
-          continue;
-        }
         if (!carregado(dim, c, 22)) continue;
         ocupadas.add(chave);
         construirVila(dim, c, cx, cz, chave);
@@ -102,6 +81,8 @@ function construirVila(dim, c, cx, cz, chave) {
       world.setDynamicProperty(chave, 1);
       ocupadas.delete(chave);
       registrarVila({ nome: v.nome, regiao: v.regiao, x: c.x, y, z: c.z, tipo });
+      const e = entradaVila(c);
+      placa(dim, { x: e.x + 2, z: e.z + 2 }, { x: 1, z: -1 }, `§l${v.nome}§r\n${v.regiao}`);
       system.runTimeout(() => povoarVila(dim, obra, v, saida, semente), 5);
     })(),
   );

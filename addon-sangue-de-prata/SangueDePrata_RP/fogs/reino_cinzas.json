@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sp:reino_cinzas"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 8,
+        "fog_end": 48,
+        "fog_color": "#8a3010",
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_start": 8,
+        "fog_end": 38.400000000000006,
+        "fog_color": "#8a3010",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

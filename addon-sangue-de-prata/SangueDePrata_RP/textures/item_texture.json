@@ -134,6 +134,12 @@
     "sp_trofeu_rainha": {
       "textures": "textures/items/sp/trofeu_rainha"
     },
+    "sp_trofeu_coroa_gelida": {
+      "textures": "textures/items/sp/trofeu_coroa_gelida"
+    },
+    "sp_trofeu_medalhao_renegado": {
+      "textures": "textures/items/sp/trofeu_medalhao_renegado"
+    },
     "sp_ritual_guardiao": {
       "textures": "textures/items/sp/ritual_guardiao"
     },
@@ -152,8 +158,29 @@
     "sp_livro_cacador": {
       "textures": "textures/items/sp/livro_cacador"
     },
+    "sp_apito": {
+      "textures": "textures/items/sp/apito"
+    },
     "sp_gravura_runas": {
       "textures": "textures/items/sp/gravura_runas"
+    },
+    "sp_atlas": {
+      "textures": "textures/items/sp/atlas"
+    },
+    "sp_selo_solcardia": {
+      "textures": "textures/items/sp/selo_solcardia"
+    },
+    "sp_selo_brumaria": {
+      "textures": "textures/items/sp/selo_brumaria"
+    },
+    "sp_selo_valmora": {
+      "textures": "textures/items/sp/selo_valmora"
+    },
+    "sp_selo_tharnvale": {
+      "textures": "textures/items/sp/selo_tharnvale"
+    },
+    "sp_coracao_brasas": {
+      "textures": "textures/items/sp/coracao_brasas"
     },
     "sp_colar_lobo": {
       "textures": "textures/items/sp/colar_lobo"

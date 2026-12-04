@@ -2,7 +2,7 @@
 // Ponto de entrada do script: eventos e laço principal.
 import { world, system, Player, ItemStack } from "@minecraft/server";
 import { DADOS } from "./dados.js";
-import { st, salvar, esquecer, vigorMax, toxMax, setCompleto, nivel } from "./estado.js";
+import { st, salvar, esquecer, vigorMax, toxMax, setCompleto, nivel, protecaoArmadura } from "./estado.js";
 import {
   processando, particula, som, vivo, garantirEfeito, efeito, barra, temItemPrefixo, itemSecundario, itemNaMao, darItem, somar, dist,
 } from "./util.js";
@@ -15,6 +15,8 @@ import { telaEscolhaInicial, tickNpcs, falarComMestre, falarComBruxo } from "./f
 import { tickVilas, tickRegioes, esquecerRegiao } from "./vilas.js";
 import { telaMeditacao, marcarCombate, esquecerMeditacao } from "./meditacao.js";
 import { abrirLivro } from "./livro.js";
+import { tickEstradas } from "./estradas.js";
+import { usarApito, tickMontarias, aoMorrer } from "./montaria.js";
 
 // ---------------------------------------------------------------------------
 // Uso de itens
@@ -25,6 +27,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
   const id = ev.itemStack.typeId;
   if (!id.startsWith("sp:")) return;
 
+  if (id === "sp:apito") return usarApito(p);
   if (id === "sp:livro_cacador") return abrirComTentativas(p, abrirLivro);
   if (id === "sp:diario") return abrirComTentativas(p, p.isSneaking ? telaMeditacao : abrirDiario);
   if (id === "sp:gravura_runas") return p.isSneaking ? trocarRuna(p) : lancarRuna(p);
@@ -52,6 +55,7 @@ world.afterEvents.entityHurt.subscribe((ev) => {
   if (atk instanceof Player) marcarCombate(atk);
   try {
     if (alvo instanceof Player && fonte.cause === "entityAttack" && esquivaGato(alvo, ev.damage)) return;
+    if (alvo instanceof Player) absorverComArmadura(alvo, ev.damage);
     if (atk instanceof Player && fonte.cause === "entityAttack") {
       golpeJogador(atk, alvo, ev.damage);
     } else if (DADOS.monstros[atk.typeId] && (fonte.cause === "entityAttack" || fonte.cause === "projectile")) {
@@ -80,6 +84,22 @@ function esquivaGato(p, dano) {
   som(p.dimension, "mob.cat.hiss", p.location, 0.5, 1.4);
   return true;
 }
+
+/** A armadura de escola devolve parte do dano recebido; a parte cresce com o nível do caçador. */
+function absorverComArmadura(p, dano) {
+  const red = protecaoArmadura(p, st(p));
+  if (red <= 0 || dano <= 0) return;
+  try {
+    /** @type {any} */
+    const h = p.getComponent("minecraft:health");
+    if (h.currentValue <= 0) return;
+    h.setCurrentValue(Math.min(h.effectiveMax, h.currentValue + dano * red));
+  } catch (e) {
+    /* nada */
+  }
+}
+
+world.afterEvents.entityDie.subscribe(aoMorrer);
 
 world.afterEvents.entityDie.subscribe((ev) => {
   const morto = ev.deadEntity;
@@ -157,6 +177,14 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
       p.sendMessage("§7§l=== Sangue de Prata ===");
       p.sendMessage("§fVocê recebeu o §6Diário do Caçador§f (bestiário, contratos, mapa) e o §bLivro do Caçador§f, o manual com receitas e símbolos.");
     }, 40);
+  }
+  // Caçadores de versões anteriores recebem o apito do cavalo uma vez
+  if (st(p).escola && p.getDynamicProperty("sp:recebeu_apito") !== true) {
+    p.setDynamicProperty("sp:recebeu_apito", true);
+    system.runTimeout(() => {
+      darItem(p, "sp:apito", 1);
+      p.sendMessage("§6Novo: §fvocê recebeu o §6Apito do Caçador§f. Use para chamar seu cavalo!");
+    }, 80);
   }
   // Sem escola: a Prova das Mutações aparece logo que o jogador entra
   if (!st(p).escola) {
@@ -320,6 +348,8 @@ system.runInterval(() => {
   if (ciclo % 2 === 0) tickHabilidades();
   if (ciclo % 4 === 0) seguro(tickNpcs);
   if (ciclo % 10 === 5) seguro(tickVilas);
+  if (ciclo % 2 === 1) seguro(tickEstradas);
+  if (ciclo % 10 === 7) seguro(tickMontarias);
   if (ciclo % 12 === 3) seguro(tickRegioes);
 
   for (const p of world.getAllPlayers()) {

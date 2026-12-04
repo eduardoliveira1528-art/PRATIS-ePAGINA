@@ -5,9 +5,9 @@ import { DADOS } from "./dados.js";
 import { st } from "./estado.js";
 import { darItem, som, equip, dist, efeito, contarItem, removerItem } from "./util.js";
 import { telaContratos } from "./ui.js";
-import { Obra, chao, carregado, gerarFortaleza, FORTALEZA_SPAWN, FORTALEZA_NPCS, rngDe } from "./construcao.js";
+import { Obra, chao, carregado, gerarFortaleza, FORTALEZA_SPAWN, FORTALEZA_NPCS, rngDe, placa } from "./construcao.js";
+import { posFortaleza, entradaFortaleza } from "./rede.js";
 
-const DIST_FORTALEZA = 650;
 const construindo = new Set();
 const escolhendo = new Set();
 
@@ -32,10 +32,7 @@ function salvarFortaleza(id, info) {
 
 /** Posição planejada de cada fortaleza: um anel ao redor do ponto de nascimento do mundo. */
 function posPlanejada(id) {
-  const i = DADOS.ordemEscolas.indexOf(id);
-  const base = world.getDefaultSpawnLocation();
-  const ang = (i / DADOS.ordemEscolas.length) * Math.PI * 2 + 0.4;
-  return { x: Math.round(base.x + Math.cos(ang) * DIST_FORTALEZA), z: Math.round(base.z + Math.sin(ang) * DIST_FORTALEZA) };
+  return posFortaleza(id, world.getDefaultSpawnLocation());
 }
 
 export function centroFortaleza(id) {
@@ -140,6 +137,7 @@ export function entrarNaEscola(p, id) {
   s.escola = id;
   s.sujo = true;
   darItem(p, "sp:colar_" + id, 1);
+  p.setDynamicProperty("sp:recebeu_apito", true);
   if (!s.kit) {
     s.kit = true;
     darKit(p, id);
@@ -171,7 +169,7 @@ function darKit(p, id) {
   }
   /** @type {[string, number][]} */
   const kit = [
-    [`sp:espada_aco_${id}`, 1], [`sp:espada_prata_${id}`, 1], ["sp:gravura_runas", 1], ["sp:elixir_seiva", 2],
+    [`sp:espada_aco_${id}`, 1], [`sp:espada_prata_${id}`, 1], ["sp:gravura_runas", 1], ["sp:apito", 1], ["sp:elixir_seiva", 2],
     ["sp:oleo_necrofago", 1], ["sp:bomba_prata", 2], ["sp:florim", 15],
   ];
   for (const [it, q] of kit) darItem(p, it, q);
@@ -264,6 +262,8 @@ function construirFortaleza(id, alvo) {
       yield* gerarFortaleza(obra, esc);
       encherBaus(obra, id);
       salvarFortaleza(id, { x: centro.x, y: centro.y, z: centro.z, pronta: true });
+      const e = entradaFortaleza(centro);
+      placa(dim, { x: e.x + 4, z: e.z }, { x: 0, z: -1 }, `§l${esc.fortaleza.nome}§r\n${esc.nome}`);
       construindo.delete(id);
       system.runTimeout(() => povoarFortaleza(id), 10);
     })(),

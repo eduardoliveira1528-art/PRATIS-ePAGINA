@@ -59,7 +59,7 @@ def skin_bruxo(cores, seed, cabelo, mestre=False, barba=False, cicatriz=False, m
     # ---- cabeça
     P.caixa(0, 0, 8, 8, 8, pele, 0.05, 0.0)
     F = faces(0, 0, 8, 8, 8)
-    fx, fy = F["frente"][0], F["frente"][1]
+    fx, fy = F["frente"][:2][0], F["frente"][1]
     # cabelo: topo, trás e laterais
     P.ret(*F["topo"], cab, 0.12)
     P.ret(*F["tras"], cab, 0.12)
@@ -121,7 +121,7 @@ def skin_bruxo(cores, seed, cabelo, mestre=False, barba=False, cicatriz=False, m
     roupa = c2 if not mercador else (88, 70, 44)
     P.caixa(16, 16, 8, 12, 4, roupa, 0.09, 0.15)
     B = faces(16, 16, 8, 12, 4)
-    bx, by = B["frente"][0], B["frente"][1]
+    bx, by = B["frente"][:2][0], B["frente"][1]
     couro = mul(c1, 0.9) if not mercador else (60, 40, 25)
     if not mercador:
         for k in range(12):  # correia diagonal
@@ -220,7 +220,7 @@ def camada_armadura(cores, camada, pesada=False):
         # peitoral
         P.caixa(16, 16, 8, 12, 4, c2, 0.1, 0.15)
         B = faces(16, 16, 8, 12, 4)
-        bx, by = B["frente"][0], B["frente"][1]
+        bx, by = B["frente"][:2][0], B["frente"][1]
         for j in range(12):
             for i in range(8):
                 if (i in (0, 7)) or j in (0, 6):
@@ -298,4 +298,171 @@ def sombrio(img, forca=1.0, seed=1):
             px[x, y] = (int(max(0, min(255, (r2 - sombra * 0.5) * 255))),
                         int(max(0, min(255, (g2 - sombra * 0.2) * 255))),
                         int(max(0, min(255, (b2 + sombra) * 255))), a)
+    return img
+
+
+# ----------------------------------------------------------------------------
+# Magas da Academia (manto longo, cabelo comprido, tiara e olhos humanos)
+# ----------------------------------------------------------------------------
+
+def skin_maga(cores, seed, cabelo, olho=(120, 80, 190), arquimaga=False):
+    c1, c2, c3 = (hex_rgb(c) for c in cores)
+    rng = random.Random(seed)
+    pele = hex_rgb(PELES[seed % len(PELES)])
+    cab = hex_rgb(cabelo)
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    P = Pintor(img, seed)
+    ouro = (214, 178, 90)
+    # cabeça
+    P.caixa(0, 0, 8, 8, 8, pele, 0.04, 0.0)
+    F = faces(0, 0, 8, 8, 8)
+    fx, fy = F["frente"][:2]
+    P.ret(*F["topo"], cab, 0.1)
+    P.ret(*F["tras"], cab, 0.1)
+    for lado in ("dir", "esq"):
+        x, y, w, h = F[lado]
+        P.ret(x, y, w, 8, cab, 0.1)
+    P.ret(fx, fy, 8, 2, cab, 0.1)
+    for j in range(2, 8):
+        P.pt(fx, fy + j, mul(cab, 0.95))
+        P.pt(fx + 7, fy + j, mul(cab, 0.95))
+    for x in range(1, 7):  # tiara
+        P.pt(fx + x, fy + 1, ouro if x not in (3, 4) else c3)
+    for x in (1, 2, 5, 6):
+        P.pt(fx + x, fy + 2, mul(cab, 0.6))
+    for x0 in (1, 5):
+        P.pt(fx + x0, fy + 3, (240, 236, 228))
+        P.pt(fx + x0 + 1, fy + 3, olho)
+    P.pt(fx + 3, fy + 4, mul(pele, 0.85))
+    P.pt(fx + 4, fy + 4, mul(pele, 0.85))
+    for x in (3, 4):
+        P.pt(fx + x, fy + 6, (150, 60, 70))
+    # cabelo comprido na camada externa (cai sobre os ombros)
+    H = faces(32, 0, 8, 8, 8)
+    for nome in ("tras", "dir", "esq"):
+        x, y, w, h = H[nome]
+        P.ret(x, y, w, h, cab, 0.12)
+    if arquimaga:
+        x, y, w, h = H["topo"]
+        P.ret(x, y, w, h, mul(c1, 1.1), 0.08)
+        for nome in ("frente", "tras", "dir", "esq"):
+            x, y, w, h = H[nome]
+            P.ret(x, y, w, 2, mul(c1, 1.1), 0.08)
+            for i in range(w):
+                P.pt(x + i, y + 2, ouro)
+    # corpo: vestido com bordado dourado e estrelas
+    P.caixa(16, 16, 8, 12, 4, c2, 0.08, 0.12)
+    B = faces(16, 16, 8, 12, 4)
+    bx, by = B["frente"][:2]
+    for j in range(12):
+        P.pt(bx + 3, by + j, ouro)
+        P.pt(bx + 4, by + j, mul(ouro, 0.85))
+    for i in range(8):
+        P.pt(bx + i, by, ouro)
+        P.pt(bx + i, by + 7, mul(c1, 0.8))
+    for _ in range(10):
+        nome = rng.choice(["frente", "tras", "dir", "esq"])
+        x, y, w, h = B[nome]
+        P.pt(x + rng.randrange(w), y + rng.randrange(h), mul(c3, 1.2))
+    # cabelo descendo pelas costas (camada externa do corpo)
+    J = faces(16, 32, 8, 12, 4)
+    x, y, w, h = J["tras"]
+    P.ret(x, y, w, 7, cab, 0.12)
+    # braços: mangas largas
+    for (u, v) in ((40, 16), (32, 48)):
+        P.caixa(u, v, 4, 12, 4, c2, 0.08, 0.1)
+        A = faces(u, v, 4, 12, 4)
+        for nome in ("frente", "tras", "dir", "esq"):
+            x, y, w, h = A[nome]
+            P.ret(x, y + 8, w, 3, mul(c1, 1.1), 0.08)
+            for i in range(w):
+                P.pt(x + i, y + 8, ouro)
+            P.ret(x, y + 11, w, 1, pele, 0.04)
+        P.ret(*A["baixo"], pele, 0.04)
+    # pernas: saia longa do manto
+    for (u, v) in ((0, 16), (16, 48)):
+        P.caixa(u, v, 4, 12, 4, mul(c1, 1.05), 0.08, 0.1)
+        L = faces(u, v, 4, 12, 4)
+        for nome in ("frente", "tras", "dir", "esq"):
+            x, y, w, h = L[nome]
+            for i in range(w):
+                P.pt(x + i, y + 11, ouro)
+        P.ret(*L["baixo"], (30, 22, 30), 0.05)
+    return img
+
+
+# ----------------------------------------------------------------------------
+# Nobreza e guardas das nações (sobreposições na camada externa da skin)
+# ----------------------------------------------------------------------------
+
+def coroar(img, gema, ouro=(222, 184, 80), seed=1):
+    """Coroa de ouro na camada externa da cabeça."""
+    P = Pintor(img, seed)
+    H = faces(32, 0, 8, 8, 8)
+    for nome in ("frente", "tras", "dir", "esq"):
+        x, y, w, h = H[nome]
+        for i in range(w):
+            P.pt(x + i, y + 1, mul(ouro, 0.9 + 0.1 * (i % 2)))
+            if i % 2 == 0:
+                P.pt(x + i, y, ouro)
+        if nome == "frente":
+            P.pt(x + w // 2 - 1, y + 1, gema)
+            P.pt(x + w // 2, y + 1, gema)
+    return img
+
+
+def manto(img, cor, arminho=True, seed=2):
+    """Manto real caindo pelas costas e ombros (camada externa do corpo e braços)."""
+    P = Pintor(img, seed)
+    c = hex_rgb(cor) if isinstance(cor, str) else cor
+    J = faces(16, 32, 8, 12, 4)
+    for nome in ("tras", "dir", "esq"):
+        x, y, w, h = J[nome]
+        P.ret(x, y, w, h, c, 0.08, 0.15)
+    x, y, w, h = J["topo"]
+    P.ret(x, y, w, h, (236, 232, 224) if arminho else c, 0.05)
+    if arminho:
+        for nome in ("tras",):
+            x, y, w, h = J[nome]
+            for i in range(w):
+                P.pt(x + i, y, (236, 232, 224))
+                if i % 3 == 1:
+                    P.pt(x + i, y + 1, (20, 20, 24))
+    return img
+
+
+def elmo(img, cor=(150, 156, 166), pluma=None, seed=3):
+    """Elmo simples de guarda na camada externa da cabeça (rosto livre)."""
+    P = Pintor(img, seed)
+    H = faces(32, 0, 8, 8, 8)
+    P.ret(*H["topo"], cor, 0.06)
+    for nome in ("tras", "dir", "esq"):
+        x, y, w, h = H[nome]
+        P.ret(x, y, w, 6, cor, 0.06, 0.1)
+    x, y, w, h = H["frente"]
+    P.ret(x, y, w, 2, cor, 0.06)
+    P.pt(x + 3, y + 2, mul(cor, 0.8))
+    P.pt(x + 4, y + 2, mul(cor, 0.8))
+    if pluma:
+        x, y, w, h = H["topo"]
+        for j in range(h):
+            P.pt(x + 3, y + j, pluma)
+            P.pt(x + 4, y + j, mul(pluma, 0.85))
+    return img
+
+
+def tabardo(img, cor, detalhe, seed=4):
+    """Tabardo com as cores da nação sobre o peito (camada externa do corpo)."""
+    P = Pintor(img, seed)
+    c = hex_rgb(cor) if isinstance(cor, str) else cor
+    d = hex_rgb(detalhe) if isinstance(detalhe, str) else detalhe
+    J = faces(16, 32, 8, 12, 4)
+    for nome in ("frente", "tras"):
+        x, y, w, h = J[nome]
+        P.ret(x + 1, y, w - 2, 10, c, 0.06, 0.1)
+        for j in range(3, 7):
+            P.pt(x + 3, y + j, d)
+            P.pt(x + 4, y + j, d)
+        for i in range(2, 6):
+            P.pt(x + i, y + 4, d)
     return img

@@ -473,8 +473,222 @@ export function* gerarVila(o, tipo, v, semente, saida) {
   }
   if (tipo === "costa" || tipo === "pantano") {
     const madeira = perm(v.madeira);
-    o.caixa(7, -1, -9, 9, -1, -4, madeira);
+    o.caixa(5, -1, 6, 7, -1, 11, madeira);
+  }
+  // caminho da praça até a entrada nordeste, onde chegam as estradas
+  const poste = perm(["minecraft:oak_fence", "minecraft:fence"]), luz = perm(["minecraft:lantern"]);
+  for (let k = 5; k <= 21; k++) {
+    for (const w of [-1, 0, 1]) {
+      const x = k + w, z = -k;
+      o.caixa(x, -4, z, x, -2, z, chaoP);
+      o.bloco(x, -1, z, chaoP);
+      o.caixa(x, 0, z, x, 3, z, ar);
+    }
+    yield;
+  }
+  for (const [x, z] of [[19, -22], [22, -19]]) {
+    o.caixa(x, -3, z, x, -1, z, chaoP);
+    o.bloco(x, 0, z, poste);
+    o.bloco(x, 1, z, poste);
+    o.bloco(x, 2, z, luz);
   }
   saida.moradores = [{ x: 2, y: 0, z: -2 }, { x: -2, y: 0, z: 2 }, { x: 3, y: 0, z: 3 }];
   saida.mercador = { x: -2, y: 0, z: -2 };
+}
+
+// ---------------------------------------------------------------------------
+// Placas
+// ---------------------------------------------------------------------------
+
+/** Rotação (0-15) de uma placa em pé virada para a direção (fx, fz). */
+export function rotacaoPlaca(fx, fz) {
+  return ((Math.round(Math.atan2(-fx, fz) / (Math.PI / 8)) % 16) + 16) % 16;
+}
+
+/**
+ * Coloca uma placa em pé sobre o chão em (x, z), virada para "frente", com o texto dado.
+ * @param {import("@minecraft/server").Dimension} dim
+ */
+export function placa(dim, pos, frente, texto, yFixo) {
+  try {
+    let y = yFixo;
+    if (y === undefined) {
+      const g = chao(dim, pos.x, pos.z);
+      if (!g) return false;
+      y = g.y + 1;
+    }
+    const b = dim.getBlock({ x: pos.x, y, z: pos.z });
+    if (!b) return false;
+    const rot = rotacaoPlaca(frente.x, frente.z);
+    let ok = false;
+    for (const id of ["minecraft:standing_sign", "minecraft:oak_standing_sign", "minecraft:spruce_standing_sign"]) {
+      try {
+        b.setPermutation(BlockPermutation.resolve(id, { ground_sign_direction: rot }));
+        ok = true;
+        break;
+      } catch (e) {
+        /* tenta o próximo nome */
+      }
+    }
+    if (!ok) return false;
+    /** @type {any} */
+    const sinal = b.getComponent("minecraft:sign");
+    sinal?.setText(texto);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Academia da Lua Violeta (torre das magas)
+// ---------------------------------------------------------------------------
+
+export const ACADEMIA_NPCS = {
+  arquimaga: { x: 0, y: 0, z: 2 },
+  magas: [{ x: -9, y: 0, z: -9 }, { x: 10, y: 0, z: -7 }, { x: -2, y: 8, z: 1 }, { x: 1, y: 16, z: -1 }],
+  baus: [{ x: -2, y: 32, z: 2 }, { x: 2, y: 32, z: -2 }],
+};
+
+/** @param {Obra} o */
+export function* gerarAcademia(o) {
+  const ar = AR();
+  const branco = perm(["minecraft:calcite", "minecraft:quartz_block"]);
+  const base = perm(["minecraft:deepslate_tiles", "minecraft:stone_bricks"]);
+  const roxo = perm(["minecraft:amethyst_block", "minecraft:purpur_block"]);
+  const vidro = perm(["minecraft:purple_stained_glass", "minecraft:glass"]);
+  const telhado = perm(["minecraft:purple_terracotta", "minecraft:purpur_block"]);
+  const piso = perm(["minecraft:polished_deepslate", "minecraft:stone_bricks"]);
+  const madeira = perm(["minecraft:dark_oak_planks", "minecraft:planks"]);
+  const luz = perm(["minecraft:soul_lantern", "minecraft:lantern"]);
+  const tapete = perm(["minecraft:purple_carpet", "minecraft:carpet"]);
+  const grama = perm(["minecraft:grass_block", "minecraft:grass"]);
+  const caminho = perm(["minecraft:polished_deepslate", "minecraft:stone_bricks"]);
+  const rnd = rngDe(4242);
+  const d2 = (x, z) => Math.sqrt(x * x + z * z);
+  const R = 26, TOPO = 40;
+
+  // fundação e limpeza
+  for (let y = -8; y <= -1; y++) {
+    for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) {
+      if (d2(x, z) <= R) o.bloco(x, y, z, y === -1 ? grama : base);
+    }
+    yield;
+  }
+  for (let y = 0; y <= 56; y++) {
+    o.caixa(-R, y, -R, R, y, R, ar);
+    if (y % 4 === 0) yield;
+  }
+  // muro circular do jardim
+  for (let x = -24; x <= 24; x++) for (let z = -24; z <= 24; z++) {
+    const d = d2(x, z);
+    if (d > 21.5 && d <= 23 && !(z < 0 && Math.abs(x) <= 2)) {
+      o.caixa(x, 0, z, x, 2, z, branco);
+      if ((x + z) % 4 === 0) o.bloco(x, 3, z, roxo);
+    }
+  }
+  for (const x of [-3, 3]) {
+    o.caixa(x, 0, -23, x, 4, -23, roxo);
+    o.bloco(x, 5, -23, luz);
+  }
+  yield;
+  // caminho do portão até a porta da torre
+  o.caixa(-1, -1, -23, 1, -1, -7, caminho);
+  // jardim: flores, aglomerados de ametista e fonte
+  const flores = ["minecraft:allium", "minecraft:lilac", "minecraft:blue_orchid", "minecraft:azure_bluet", "minecraft:lily_of_the_valley"];
+  for (let k = 0; k < 110; k++) {
+    const x = Math.floor(rnd() * 40) - 20, z = Math.floor(rnd() * 40) - 20;
+    const d = d2(x, z);
+    if (d < 9 || d > 20 || (Math.abs(x) <= 2 && z < 0)) continue;
+    o.bloco(x, 0, z, perm(k % 9 === 0 ? ["minecraft:amethyst_cluster", "minecraft:amethyst_block"] : [flores[k % flores.length], "minecraft:poppy"]));
+  }
+  for (let x = 9; x <= 13; x++) for (let z = 7; z <= 11; z++) {
+    const borda = x === 9 || x === 13 || z === 7 || z === 11;
+    o.bloco(x, -1, z, borda ? branco : perm(["minecraft:water"]));
+    if (borda) o.bloco(x, 0, z, branco);
+  }
+  o.caixa(11, 0, 9, 11, 2, 9, roxo);
+  o.bloco(11, 3, 9, luz);
+  for (const [x, z] of [[-12, 8], [-12, 10], [-14, 9]]) o.bloco(x, 0, z, madeira);
+  yield;
+
+  // torre: parede circular
+  for (let y = 0; y <= TOPO; y++) {
+    for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) {
+      const d = d2(x, z);
+      if (d > 6.5 && d <= 7.6) {
+        const faixa = y % 8 === 0;
+        const ang = Math.atan2(z, x);
+        const janela = (y % 8 === 3 || y % 8 === 4) && Math.abs(Math.sin(ang * 3)) < 0.18;
+        o.bloco(x, y, z, faixa ? roxo : janela ? vidro : y < 3 ? base : branco);
+      }
+    }
+    if (y % 3 === 0) yield;
+  }
+  // porta
+  o.caixa(-1, 0, -8, 1, 3, -6, ar);
+  o.caixa(-2, 4, -8, 2, 4, -7, roxo);
+  o.bloco(-2, 2, -9, luz);
+  o.bloco(2, 2, -9, luz);
+  // pisos (deixam livre o anel da escada)
+  for (const y of [-1, 8, 16, 24, 32]) {
+    for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) if (d2(x, z) <= 3.6) o.bloco(x, y, z, y === -1 ? piso : madeira);
+  }
+  o.caixa(-6, -1, -6, 6, -1, 6, piso);
+  // escada em espiral no anel interno (sobe 1 bloco a cada 4 passos)
+  const anel = [];
+  for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) {
+    const d = d2(x, z);
+    if (d > 4.3 && d <= 5.8) anel.push([x, z, Math.atan2(z, x)]);
+  }
+  anel.sort((a, b) => a[2] - b[2]);
+  let i = 0;
+  for (let y = 0; y < TOPO; ) {
+    const [x, z] = anel[i % anel.length];
+    const yy = Math.floor(i / 3);
+    if (yy >= TOPO) break;
+    o.bloco(x, yy, z, piso);
+    y = yy;
+    i++;
+  }
+  yield;
+  // observatório no topo, com cobertura cônica e agulha
+  for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) {
+    const d = d2(x, z);
+    if (d <= 7.6) o.bloco(x, TOPO, z, d > 6.5 ? roxo : piso);
+    if (d > 6.6 && d <= 7.6) o.bloco(x, TOPO + 1, z, branco);
+  }
+  for (const [x, z] of [[0, 7], [0, -7], [7, 0], [-7, 0]]) o.caixa(x, TOPO + 1, z, x, TOPO + 4, z, branco);
+  for (let k = 0; k <= 9; k++) {
+    const r = 8 - k * 0.85;
+    for (let x = -9; x <= 9; x++) for (let z = -9; z <= 9; z++) {
+      const d = d2(x, z);
+      if (d <= r && d > r - 1.3) o.bloco(x, TOPO + 5 + k, z, telhado);
+    }
+  }
+  o.caixa(0, TOPO + 15, 0, 0, TOPO + 18, 0, roxo);
+  o.bloco(0, TOPO + 19, 0, perm(["minecraft:end_rod", "minecraft:soul_lantern"]));
+  // um buraco no piso do observatório para a escada chegar
+  for (const [x, z] of anel.slice(0, 6)) o.bloco(x, TOPO, z, ar);
+  yield;
+
+  // mobília de cada andar
+  o.caixa(-1, 0, -5, 1, 0, 3, tapete);
+  o.bloco(0, 0, 3, perm(["minecraft:lectern", "minecraft:bookshelf"]));
+  for (const [x, z] of [[-3, 0], [3, 0]]) o.bloco(x, 0, z, luz);
+  // biblioteca
+  for (const [x, z] of [[-3, -1], [-3, 0], [-3, 1], [3, -1], [3, 0], [3, 1], [-1, 3], [0, 3], [1, 3]]) o.caixa(x, 9, z, x, 10, z, perm(["minecraft:bookshelf"]));
+  o.bloco(0, 9, 0, perm(["minecraft:lectern", "minecraft:bookshelf"]));
+  // alquimia
+  for (const [x, z] of [[-2, -2], [2, 2]]) o.bloco(x, 17, z, perm(["minecraft:brewing_stand"]));
+  for (const [x, z] of [[2, -2], [-2, 2]]) o.bloco(x, 17, z, perm(["minecraft:cauldron"]));
+  o.bloco(0, 17, 0, perm(["sp:bancada_alquimia", "minecraft:crafting_table"]));
+  // sala de encantamentos
+  o.bloco(0, 25, 0, perm(["minecraft:enchanting_table"]));
+  for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) o.bloco(x, 25, z, perm(["minecraft:bookshelf"]));
+  // aposentos e depósito
+  for (const b of ACADEMIA_NPCS.baus) o.bloco(b.x, b.y + 1, b.z, perm(["minecraft:chest"]));
+  o.bloco(0, 33, 0, perm(["minecraft:barrel"]));
+  for (const y of [7, 15, 23, 31, 39]) o.bloco(0, y, 0, luz);
+  yield;
 }

@@ -21,6 +21,7 @@ import modelos  # noqa: E402
 import icones  # noqa: E402
 import npcs  # noqa: E402
 from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
+from historia import MUNDO, NACOES, REINOS, CAPITULOS, FINAIS, PERSONAGENS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
 
 RAIZ = os.path.dirname(AQUI)
@@ -66,9 +67,16 @@ def salvar_png(img, caminho):
 
 
 def limpar():
-    for p in (BP, RP, DIST, PREV):
+    for p in (BP, RP):
         if os.path.exists(p):
             shutil.rmtree(p)
+    # dist e previews guardam também o livro, o mundo de teste e as imagens das construções
+    for pasta in (DIST, PREV):
+        os.makedirs(pasta, exist_ok=True)
+        for nome in os.listdir(pasta):
+            alvo = os.path.join(pasta, nome)
+            if os.path.isfile(alvo) and (nome.endswith(".mcpack") or nome.endswith(".mcaddon") or pasta == PREV):
+                os.remove(alvo)
 
 
 # ---------------------------------------------------------------------------
@@ -242,8 +250,22 @@ def gerar_itens():
     item_simples("livro_cacador", "Livro do Caçador", desenhar("livro", {"1": "#2a2f3a", "2": "#14171e", "3": "#c9ced6",
                                                                         "4": "#d8cfb8", "5": "#9fb3c8"}),
                  stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
+    item_simples("apito", "Apito do Caçador", desenhar("apito", {"1": "#c9ced6", "2": "#4a4f5a", "3": "#7a5232",
+                                                                  "4": "#1a1c22"}), stack=1, cat="equipment")
     item_simples("gravura_runas", "Gravura de Runas", desenhar("runa", {"1": "#6a6d74", "2": "#3d3f45", "3": "#4fe3ff"}),
                  stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
+    # itens do modo história
+    item_simples("atlas", "Atlas e Crônicas de Ermeria", desenhar("atlas", {"1": "#5a2a1a", "2": "#2a140c", "3": "#c9a26b",
+                                                                           "4": "#e8dcc0", "5": "#6a8a4a"}),
+                 stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
+    for n in NACOES:
+        c1, c2 = n["cores"]
+        item_simples(f"selo_{n['id']}", f"Selo de {n['nome'].split(' de ', 1)[-1]}",
+                     desenhar("selo", {"1": c1, "2": c2, "3": "#ffffff", "4": "#3a1010", "5": "#d8cfb8"}), stack=1,
+                     cat="items", extra={"minecraft:glint": {"value": True}})
+    item_simples("coracao_brasas", "Coração de Brasas", desenhar("coracao", {"1": "#e04010", "2": "#3a0a04", "3": "#ffd040",
+                                                                           "4": "#ffffff"}),
+                 stack=1, cat="items", extra={"minecraft:glint": {"value": True}})
     for esc in ESCOLAS:
         c1, c2, c3 = esc["cores"]
         img = desenhar("colar", {"1": c3, "2": "#9aa3b2", "3": c2, "4": "#e8eef6", "5": "#c9ced6"})
@@ -479,6 +501,7 @@ def gerar_receitas():
                    "sp:bancada_alquimia")
     RECEITAS_TXT.append(("Bancada de Alquimia", "Garrafa + Suporte de Poções + Garrafa / 3 Tábuas / Tábua _ Tábua"))
     receita_shapeless("diario", ["minecraft:book", "minecraft:feather", "minecraft:ink_sac"], "sp:diario")
+    receita_shapeless("apito", ["minecraft:iron_nugget", "minecraft:iron_nugget", "minecraft:string"], "sp:apito")
     receita_shapeless("livro_cacador", ["minecraft:book", "minecraft:iron_nugget"], "sp:livro_cacador")
     RECEITAS_TXT.append(("Diário do Caçador", "Livro + Pena + Bolsa de Tinta"))
     receita_shaped("gravura_runas", [" A ", "ASA", " A "], {"A": "minecraft:amethyst_shard", "S": "sp:lingote_prata"},
@@ -914,6 +937,8 @@ def gerar_monstros():
 
 def habitat(mon):
     sp = mon.get("spawn")
+    if mon.get("local"):
+        return mon["local"]
     if not sp:
         return "Invocado por ritual (" + NOMES_ITENS.get("sp:" + mon.get("ritual", ""), "?") + ")"
     nomes = [BIOMAS_PT.get(b, b) for b in sp["biomas"]]
@@ -934,6 +959,11 @@ def habitat(mon):
 # ---------------------------------------------------------------------------
 # NPCs: bruxos, mestres das escolas e mercador
 # ---------------------------------------------------------------------------
+
+def mul_hex(c, f):
+    r, g, b = modelos.hex_rgb(c)
+    return "#%02x%02x%02x" % tuple(max(0, min(255, int(v * f))) for v in (r, g, b))
+
 
 def _npc_bp(eid, familias, vida, guerreiro, variantes, espada, parado=False):
     c = {
@@ -1064,6 +1094,49 @@ def gerar_npcs():
     LANG.append("entity.sp:mercador.name=Mercador Ambulante")
     LANG.append("item.spawn_egg.entity.sp:mercador.name=Invocar Mercador")
 
+    # Academia da Lua Violeta: magas e arquimaga
+    magas = [npcs.skin_maga(("#2a1a3a", "#4a2a6a", "#b48cff"), 120 + v, c, o)
+             for v, (c, o) in enumerate([("#c83a2a", (90, 160, 90)), ("#1a1a1a", (120, 80, 190)), ("#e8d8a8", (70, 120, 200))])]
+    _npc_bp("maga", ["sp_maga", "sp_academia"], 80, False, 3, None)
+    _npc_rp("maga", magas, ("#4a2a6a", "#b48cff"))
+    LANG.append("entity.sp:maga.name=Maga da Academia")
+    LANG.append("item.spawn_egg.entity.sp:maga.name=Invocar Maga da Academia")
+    arq = [npcs.skin_maga(("#1a1028", "#2e1a44", "#e0c060"), 140, "#d8d8e0", (160, 120, 255), arquimaga=True)]
+    _npc_bp("arquimaga", ["sp_arquimaga", "sp_academia"], 120, False, 1, None, parado=True)
+    _npc_rp("arquimaga", arq, ("#2e1a44", "#e0c060"))
+    LANG.append("entity.sp:arquimaga.name=Arquimaga Isolde Vaelmar")
+    LANG.append("item.spawn_egg.entity.sp:arquimaga.name=Invocar Arquimaga")
+    # Nações: governantes (um por nação) e guardas da capital
+    cab_gov = {"solcardia": "#1a1410", "brumaria": "#5a4a3a", "valmora": "#c8c8c4", "tharnvale": "#b05a2a"}
+    for k, n in enumerate(NACOES):
+        c1, c2 = n["cores"]
+        cores = (c1, mul_hex(c1, 1.3), c2)
+        if n["titulo"] in ("Rainha", "Imperatriz"):
+            img = npcs.skin_maga((c1, mul_hex(c1, 1.25), c2), 200 + k, cab_gov[n["id"]], (80, 120, 90))
+        else:
+            img = npcs.skin_bruxo(cores, 200 + k, cab_gov[n["id"]], mestre=True, barba=True)
+        npcs.manto(img, c1, seed=k)
+        npcs.coroar(img, modelos.hex_rgb(c2) if n["id"] != "solcardia" else (200, 30, 30), seed=k)
+        _npc_bp(f"rei_{n['id']}", ["sp_rei", f"sp_nacao_{n['id']}"], 200, False, 1, None, parado=True)
+        _npc_rp(f"rei_{n['id']}", [img], (c1, c2))
+        LANG.append(f"entity.sp:rei_{n['id']}.name={n['governante']}")
+        LANG.append(f"item.spawn_egg.entity.sp:rei_{n['id']}.name=Invocar {n['governante']}")
+        guardas = []
+        for v in range(2):
+            g = npcs.skin_bruxo(cores, 220 + k * 3 + v, ["#3a2a1a", "#8a6a3a"][v], barba=(v == 1), cicatriz=(v == 0))
+            npcs.tabardo(g, c1, c2, seed=v)
+            npcs.elmo(g, (150, 156, 166), modelos.hex_rgb(c2), seed=v)
+            guardas.append(g)
+        _npc_bp(f"guarda_{n['id']}", ["sp_guarda", f"sp_nacao_{n['id']}"], 80, True, 2, "minecraft:iron_sword")
+        _npc_rp(f"guarda_{n['id']}", guardas, (c2, c1))
+        LANG.append(f"entity.sp:guarda_{n['id']}.name=Guarda de {n['capital']}")
+        LANG.append(f"item.spawn_egg.entity.sp:guarda_{n['id']}.name=Invocar Guarda de {n['capital']}")
+    # Elowen, a menina do Sangue da Aurora
+    elo = [npcs.skin_maga(("#2a3a2a", "#4a5a44", "#9ad08a"), 260, "#b8b8bc", (70, 170, 90))]
+    _npc_bp("elowen", ["sp_elowen", "sp_historia"], 100, False, 1, None)
+    _npc_rp("elowen", elo, ("#4a5a44", "#b8b8bc"))
+    LANG.append("entity.sp:elowen.name=Elowen de Brumária")
+    LANG.append("item.spawn_egg.entity.sp:elowen.name=Invocar Elowen")
     # Quadro de avisos (contratos) — bloco interativo
     salvar_png(icones.bloco_quadro(), os.path.join(RP, "textures", "blocks", NS, "quadro_avisos.png"))
     TERRAIN_TEX["sp_quadro_avisos"] = {"textures": "textures/blocks/sp/quadro_avisos"}
@@ -1149,10 +1222,31 @@ def dados_script():
         "receitas": receitas_para_livro(),
         "icones": icones_para_livro(),
         "vanilla": {k: v[0] for k, v in VANILLA.items()},
+        "nacoes": {n["id"]: {k: v for k, v in n.items() if k != "materiais"} | {"materiais": n["materiais"]} for n in NACOES},
+        "ordemNacoes": [n["id"] for n in NACOES],
+        "reinos": {r["id"]: r for r in REINOS},
+        "historia": {"mundo": MUNDO, "capitulos": CAPITULOS, "finais": FINAIS, "personagens": PERSONAGENS},
     }
     js = ("// Arquivo gerado automaticamente por ferramentas/gerar.py — não edite à mão.\n"
           "export const DADOS = " + json.dumps(dados, ensure_ascii=False, indent=1) + ";\n")
     escrever(os.path.join(BP, "scripts", "dados.js"), js)
+
+
+def gerar_nevoas():
+    """Névoa de cada reino além do véu (aplicada com /fog pelo script)."""
+    for r in REINOS:
+        escrever(os.path.join(RP, "fogs", f"reino_{r['id']}.json"), {
+            "format_version": "1.16.100",
+            "minecraft:fog_settings": {
+                "description": {"identifier": f"sp:reino_{r['id']}"},
+                "distance": {
+                    "air": {"fog_start": r["inicio"], "fog_end": r["fim"], "fog_color": r["nevoa"],
+                            "render_distance_type": "fixed"},
+                    "weather": {"fog_start": r["inicio"], "fog_end": r["fim"] * 0.8, "fog_color": r["nevoa"],
+                                "render_distance_type": "fixed"},
+                },
+            },
+        })
 
 
 def copiar_scripts():
@@ -1233,6 +1327,7 @@ def main():
     gerar_receitas()
     gerar_monstros()
     gerar_npcs()
+    gerar_nevoas()
     dados_script()
     copiar_scripts()
     textos()

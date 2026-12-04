@@ -552,6 +552,28 @@ MONSTROS = [
          ritual="ritual_rainha", trofeu="trofeu_rainha",
          lore="Mãe de todas as aranhas das criptas. Cospe teias que imobilizam e convoca suas "
               "crias para defendê-la."),
+
+    # ---------------- Inimigos do modo história ----------------
+    dict(id="cavaleiro_gelido", nome="Cavaleiro Gélido", cat="espectro", rig="biped", local="Gelo Eterno e ataques da Hoste Gélida (modo história)",
+         P=dict(leg_h=14, leg_w=3, body=(8, 12, 5), arm=(3, 14), head=(7, 8, 7), horns=True, capa=True),
+         cores=("#b8c8dc", "#1c2433", "#6aa0d8", "#9fe8ff"), padrao="nobre",
+         vida=45, dano=7, vel=0.30, caixa=(0.7, 2.3), som="evoker", florins=12, kb=0.4,
+         lore="Guerreiro da Hoste Gélida, com armadura coberta de geada e um elmo de chifres. "
+              "Seu toque congela. Teme fogo e a Runa da Brasa."),
+    dict(id="rei_espectro", nome="Kaldrith, o Rei-Espectro", cat="espectro", rig="biped", chefe=True, habilidade=True,
+         local="Gelo Eterno (modo história)", trofeu="trofeu_coroa_gelida",
+         P=dict(leg_h=18, leg_w=4, body=(10, 16, 6), arm=(4, 18), head=(8, 9, 8), horns=True, capa=True),
+         cores=("#d8e4f0", "#141a26", "#4a8ad0", "#bff4ff"), padrao="nobre",
+         vida=420, dano=14, vel=0.29, caixa=(1.0, 3.2), som="evoker", florins=350, kb=1.0,
+         lore="Senhor da Hoste Gélida. Seu mundo morre na Grande Geada e ele caça o Sangue da Aurora "
+              "para fugir dela. Convoca cavaleiros, congela o chão e some numa nevasca."),
+    dict(id="renegado", nome="Draven, o Regicida", cat="amaldicoado", rig="biped", chefe=True, habilidade=True,
+         local="Castelgrís, Valmora (modo história)", trofeu="trofeu_medalhao_renegado",
+         P=dict(leg_h=12, leg_w=4, body=(8, 12, 4), arm=(4, 12), head=(8, 8, 8), capa=True),
+         cores=("#c8a888", "#2a2420", "#6a1a1a", "#ffcc33"), padrao="nobre",
+         vida=260, dano=11, vel=0.33, caixa=(0.7, 1.9), som="vindicator", florins=200, kb=0.6,
+         lore="Caçador renegado, sem escola e sem medalhão próprio, que vende a espada a quem pagar "
+              "mais. Esquiva, investe e lança bombas como um caçador de verdade."),
 ]
 
 # Efeitos especiais quando o MONSTRO acerta alguém (aplicados pelo script)
@@ -632,6 +654,8 @@ TROFEUS = {
     "trofeu_vampiro": dict(nome="Troféu: Presas do Ancestral", cor="#a01025", desc="Na mão secundária: Visão Noturna e roubo de vida de 10%."),
     "trofeu_dragao": dict(nome="Troféu: Chifre do Dragão", cor="#e0b040", desc="Na mão secundária: Resistência ao Fogo e Força I."),
     "trofeu_rainha": dict(nome="Troféu: Coroa da Rainha", cor="#c04cff", desc="Na mão secundária: imunidade a veneno e lentidão."),
+    "trofeu_coroa_gelida": dict(nome="Troféu: Coroa Gélida", cor="#6aa0d8", desc="Na mão secundária: Resistência I e imunidade a lentidão."),
+    "trofeu_medalhao_renegado": dict(nome="Troféu: Medalhão do Renegado", cor="#6a1a1a", desc="Na mão secundária: Velocidade I."),
 }
 
 RITUAIS = {
