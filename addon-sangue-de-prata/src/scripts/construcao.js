@@ -1,5 +1,6 @@
 // Construção procedural: fortalezas das escolas e vilarejos temáticos
 import { BlockPermutation, BlockVolume } from "@minecraft/server";
+import { casaMedieval } from "./casas.js";
 
 const cache = new Map();
 
@@ -370,58 +371,6 @@ export function temaDoTerreno(dim, c) {
   return "campo";
 }
 
-/** @param {Obra} o */
-function* casa(o, x0, z0, yBase, v, rnd, porta, grande) {
-  const madeira = perm(v.madeira), tronco = perm(v.tronco), telhado = perm(v.telhado);
-  const ar = AR();
-  const w = grande ? 6 : 4, d = grande ? 5 : 4, h = 4;
-  const y0 = yBase + (v.palafita ? 3 : 0);
-  // limpar e fundação
-  o.caixa(x0 - w - 1, y0, z0 - d - 1, x0 + w + 1, y0 + h + 6, z0 + d + 1, ar);
-  if (v.palafita) {
-    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-      o.caixa(x0 + sx * w, yBase - 4, z0 + sz * d, x0 + sx * w, y0 - 1, z0 + sz * d, tronco);
-    }
-  } else {
-    o.caixa(x0 - w, yBase - 4, z0 - d, x0 + w, yBase - 1, z0 + d, perm(v.chao));
-  }
-  o.caixa(x0 - w, y0 - 1, z0 - d, x0 + w, y0 - 1, z0 + d, madeira);
-  o.oca(x0 - w, y0, z0 - d, x0 + w, y0 + h - 1, z0 + d, madeira);
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) o.caixa(x0 + sx * w, y0, z0 + sz * d, x0 + sx * w, y0 + h - 1, z0 + sz * d, tronco);
-  yield;
-  // janelas
-  const vidro = perm(["minecraft:glass_pane", "minecraft:glass"]);
-  o.bloco(x0 - w, y0 + 1, z0, vidro);
-  o.bloco(x0 + w, y0 + 1, z0, vidro);
-  o.bloco(x0, y0 + 1, z0 + (porta.z < 0 ? d : -d), vidro);
-  // porta voltada para a praça
-  const px = porta.x !== 0 ? x0 + porta.x * w : x0;
-  const pz = porta.z !== 0 ? z0 + porta.z * d : z0;
-  o.caixa(px, y0, pz, px, y0 + 1, pz, ar);
-  if (v.palafita) {
-    const fx = porta.x, fz = porta.z;
-    for (let k = 1; k <= 3; k++) o.bloco(px + fx * k, y0 - k, pz + fz * k, madeira);
-    for (let k = 1; k <= 3; k++) o.caixa(px + fx * k, y0 - k + 1, pz + fz * k, px + fx * k, y0 + 1, pz + fz * k, ar);
-  }
-  // telhado em degraus
-  for (let k = 0; k <= Math.max(w, d) + 1; k++) {
-    const x1 = x0 - w - 1 + k, x2 = x0 + w + 1 - k;
-    if (x1 > x2) break;
-    o.caixa(x1, y0 + h + k, z0 - d - 1, x2, y0 + h + k, z0 + d + 1, telhado);
-  }
-  // interior
-  o.bloco(x0 - w + 1, y0, z0 - d + 1, perm(["minecraft:crafting_table"]));
-  o.bloco(x0 + w - 1, y0, z0 - d + 1, perm(["minecraft:barrel", "minecraft:chest"]));
-  o.bloco(x0, y0 + h - 1, z0, perm(["minecraft:lantern"]));
-  if (grande) {
-    o.caixa(x0 - 2, y0, z0 + 1, x0 + 2, y0, z0 + 1, madeira);
-    o.bloco(x0 + w - 1, y0, z0 + d - 1, perm(["minecraft:barrel"]));
-  }
-  if (rnd() < 0.5) o.bloco(x0 - w + 1, y0, z0 + d - 1, perm(["minecraft:composter", "minecraft:cauldron"]));
-  yield;
-  return y0;
-}
-
 /**
  * Gera um vilarejo; devolve as posições (relativas) onde os moradores devem surgir.
  * @param {Obra} o
@@ -456,30 +405,45 @@ export function* gerarVila(o, tipo, v, semente, saida) {
     }
     if (x % 6 === 0) yield;
   }
-  const casas = [
-    // anel interno, portas para a praça
-    { x: 0, z: 12, porta: { x: 0, z: -1 } }, { x: -12, z: 0, porta: { x: 1, z: 0 } }, { x: 12, z: 0, porta: { x: -1, z: 0 } },
-    { x: 0, z: -12, porta: { x: 0, z: 1 } }, { x: -11, z: -11, porta: { x: 1, z: 0 } }, { x: 11, z: 11, porta: { x: -1, z: 0 } },
-    { x: -11, z: 11, porta: { x: 1, z: 0 } },
-    // anel externo, portas para a rua circular
-    { x: -26, z: -7, porta: { x: 1, z: 0 } }, { x: -26, z: 8, porta: { x: 1, z: 0 } }, { x: -8, z: 26, porta: { x: 0, z: -1 } },
-    { x: 8, z: 26, porta: { x: 0, z: -1 } }, { x: 26, z: 9, porta: { x: -1, z: 0 } }, { x: -7, z: -26, porta: { x: 0, z: 1 } },
-    { x: 26, z: -4, porta: { x: -1, z: 0 } }, { x: -20, z: -20, porta: { x: 1, z: 0 } }, { x: 20, z: 20, porta: { x: -1, z: 0 } },
-    { x: -20, z: 20, porta: { x: 1, z: 0 } },
+  // lotes: posição, porta voltada para a rua, meia-largura máxima e o papel de cada casa
+  const lotes = [
+    { x: 0, z: 12, porta: { x: 0, z: -1 }, lim: 6, papel: "taverna" },
+    { x: -12, z: 0, porta: { x: 1, z: 0 }, lim: 5, papel: "ferraria" },
+    { x: 12, z: 0, porta: { x: -1, z: 0 }, lim: 5, papel: "padaria" },
+    { x: 0, z: -12, porta: { x: 0, z: 1 }, lim: 5, papel: "herbanaria" },
+    { x: -11, z: -11, porta: { x: 1, z: 0 }, lim: 4, papel: "casa" },
+    { x: 11, z: 11, porta: { x: -1, z: 0 }, lim: 4, papel: "casa" },
+    { x: -11, z: 11, porta: { x: 1, z: 0 }, lim: 4, papel: "escriba" },
+    { x: -28, z: -7, porta: { x: 1, z: 0 }, lim: 7, papel: "capela" },
+    { x: -26, z: 8, porta: { x: 1, z: 0 }, lim: 5, papel: "casa" },
+    { x: -8, z: 26, porta: { x: 0, z: -1 }, lim: 5, papel: "tecela" },
+    { x: 8, z: 26, porta: { x: 0, z: -1 }, lim: 5, papel: "casa" },
+    { x: 26, z: 9, porta: { x: -1, z: 0 }, lim: 6, papel: "celeiro" },
+    { x: -7, z: -26, porta: { x: 0, z: 1 }, lim: 5, papel: "casa" },
+    { x: 26, z: -4, porta: { x: -1, z: 0 }, lim: 5, papel: "casa" },
+    { x: -20, z: -20, porta: { x: 1, z: 0 }, lim: 5, papel: "casa" },
+    { x: 20, z: 20, porta: { x: -1, z: 0 }, lim: 4, papel: "casa" },
+    { x: -20, z: 20, porta: { x: 1, z: 0 }, lim: 5, papel: "casa" },
   ];
   const n = 11 + Math.floor(rnd() * 5);
-  for (let i = 0; i < n; i++) {
-    const c = casas[i];
+  const usados = [];
+  for (let i = 0; i < lotes.length && usados.length < n; i++) {
+    const c = lotes[i];
+    // no deserto não há celeiro; nos pântanos e na costa, a capela dá lugar a uma casa
+    let papel = c.papel;
+    if (papel === "celeiro" && (tipo === "deserto" || tipo === "costa")) papel = "casa";
     const g = chao(o.dim, o.o.x + c.x, o.o.z + c.z);
     let yb = g ? g.y + 1 - o.o.y : 0;
     yb = Math.max(-3, Math.min(4, yb));
-    const grande = i === 0 || i === 7 || i === 11;
-    yield* casa(o, c.x, c.z, yb, v, rnd, c.porta, grande);
-    // trilha da porta até a rua mais próxima
-    const px = c.x + c.porta.x * (grande ? 7 : 5), pz = c.z + c.porta.z * (grande ? 6 : 5);
-    for (let k = 0; k < 4; k++) o.bloco(px + c.porta.x * k, -1, pz + c.porta.z * k, chaoP);
+    const info = yield* casaMedieval(o, { x: c.x, y: yb, z: c.z, porta: c.porta }, tipo, papel, rnd, c.lim, 2);
+    usados.push(info);
+    // trilha da porta até a rua
+    const ini = v.palafita ? 5 : 1;
+    for (let k = ini; k < ini + 4; k++) o.bloco(info.porta.x + c.porta.x * k, -1, info.porta.z + c.porta.z * k, chaoP);
+    if (info.placa && info.nome) placa(o.dim, o.abs(info.placa.pos.x, 0, info.placa.pos.z), info.placa.frente, `§l${info.nome}`);
     yield;
   }
+  saida.casas = usados;
   // poço e barracas de mercado ao redor da praça
   const pedra = perm(["minecraft:cobblestone"]), agua = perm(["minecraft:water"]);
   const cerca = perm(["minecraft:oak_fence", "minecraft:fence"]);
@@ -762,6 +726,10 @@ export const CIDADE_NPCS = {
 };
 
 /** @param {Obra} o */
+const escolherDe = (rnd, l) => l[Math.floor(rnd() * l.length)];
+/** casas da última capital erguida (para os moradores) */
+export const CIDADE_CASAS = [];
+
 export function* gerarCidade(o, nacao, semente) {
   const m = nacao.materiais;
   const rnd = rngDe(semente);
@@ -873,18 +841,24 @@ export function* gerarCidade(o, nacao, semente) {
   for (const [x, z] of [[11, 11], [11, -11], [-11, -11]]) o.bloco(x, 0, z, perm(["minecraft:oak_leaves", "minecraft:azalea_leaves", "minecraft:leaves"]));
   yield;
   // bairros: casas dos quatro quadrantes e das laterais
-  const v = { madeira: m.madeira, tronco: m.tronco, telhado: m.telhado, chao: m.chao, palafita: false };
   const lotes = [];
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     for (const [a, b] of [[22, 22], [32, 22], [22, 32], [32, 32]]) lotes.push({ x: sx * a, z: sz * b, porta: { x: 0, z: -sz } });
     for (const a of [23, 33]) lotes.push({ x: sx * a, z: sz * 8, porta: { x: 0, z: -sz } });
     for (const b of [23, 33]) lotes.push({ x: sx * 8, z: sz * b, porta: { x: -sx, z: 0 } });
   }
-  for (const c of lotes) {
+  const papeis = ["casa", "casa", "casa", "taverna", "ferraria", "padaria", "herbanaria", "escriba", "tecela", "casa", "casa"];
+  const casasCidade = [];
+  for (const [k, c] of lotes.entries()) {
     if (c.x === 8 && c.z < 0) continue; // espaço do mercado
-    yield* casa(o, c.x, c.z, 0, v, rnd, c.porta, false);
+    const papel = k < 7 ? papeis[3 + k] || "casa" : escolherDe(rnd, papeis);
+    const info = yield* casaMedieval(o, { x: c.x, y: 0, z: c.z, porta: c.porta }, nacao.id, papel, rnd, 4, 3);
+    if (info.placa && info.nome) placa(o.dim, o.abs(info.placa.pos.x, 0, info.placa.pos.z), info.placa.frente, `§l${info.nome}`);
+    casasCidade.push(info);
     yield;
   }
+  CIDADE_CASAS.length = 0;
+  CIDADE_CASAS.push(...casasCidade);
   // mercado na avenida norte
   const cores = ["minecraft:red_wool", "minecraft:yellow_wool", "minecraft:white_wool", "minecraft:light_blue_wool"];
   for (const [k, z] of [-22, -28, -34].entries()) {

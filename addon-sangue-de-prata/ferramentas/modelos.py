@@ -119,6 +119,8 @@ class Modelo:
             cj = {"origin": c["origin"], "size": c["size"], "uv": c["uv"]}
             if c["inflate"]:
                 cj["inflate"] = c["inflate"]
+            if c.get("extra"):
+                cj.update(c["extra"])
             idx[c["bone"]]["cubes"].append(cj)
             o, s = c["origin"], c["size"]
             minx, miny, minz = min(minx, o[0]), min(miny, o[1]), min(minz, o[2])
