@@ -259,10 +259,10 @@ export function* gerarEntorno(o, esc) {
         }
       }
     }
-    if (x % 2 === 0) yield;
+    yield;
   }
   for (const [nome, x, y, z] of enfeitar) {
     ENFEITE[nome](o, x, y, z, rnd);
-    if (Math.random() < 0.2) yield;
+    yield;
   }
 }

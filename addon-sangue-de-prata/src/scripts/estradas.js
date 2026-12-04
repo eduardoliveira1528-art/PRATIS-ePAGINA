@@ -3,7 +3,7 @@
 import { world, system } from "@minecraft/server";
 import { DADOS } from "./dados.js";
 import { perm, chao, placa } from "./construcao.js";
-import { ligacoesPerto, rasterizar, celulaDe, fortalezas, posAcademia, RAIO_PRACA } from "./rede.js";
+import { ligacoesPerto, rasterizarAos, celulaDe, fortalezas, posAcademia, RAIO_PRACA } from "./rede.js";
 
 const RAIO_CHUNKS = 3;
 const MAX_TRABALHOS = 2;
@@ -11,6 +11,7 @@ const feitos = new Set(); // chunks já pavimentados nesta sessão
 const cacheTracado = new Map(); // chave da ligação -> Map(chunk -> colunas)
 const cacheLigacoes = new Map(); // célula -> ligações
 let trabalhos = 0;
+let preparando = false; // traçados sendo calculados aos poucos (um cálculo grande de uma vez trava o jogo)
 
 const NATURAL_TERRA = ["grass_block", "dirt", "coarse_dirt", "podzol", "mycelium", "rooted_dirt", "moss_block", "grass_path", "dirt_with_roots"];
 const NATURAL_AREIA = ["sand", "red_sand"];
@@ -90,25 +91,38 @@ function pavimentar(dim, x, z, tipo) {
   limparAcima(dim, x, g.y, z);
 }
 
+/** Ligações da célula, já com todos os traçados prontos; undefined enquanto são calculados em segundo plano. */
 function ligacoesDaCelula(cx, cz, spawn) {
   const k = `${cx},${cz}`;
-  let l = cacheLigacoes.get(k);
-  if (!l) {
-    l = ligacoesPerto(cx, cz, spawn);
-    if (cacheLigacoes.size > 60) cacheLigacoes.clear();
-    cacheLigacoes.set(k, l);
-  }
-  return l;
-}
-
-function tracado(lig, spawn) {
-  let t = cacheTracado.get(lig.chave);
-  if (!t) {
-    t = rasterizar(lig.pts, spawn);
-    if (cacheTracado.size > 300) cacheTracado.clear();
-    cacheTracado.set(lig.chave, t);
-  }
-  return t;
+  const l = cacheLigacoes.get(k);
+  if (l && l.every((x) => cacheTracado.has(x.chave))) return l;
+  if (preparando) return undefined;
+  preparando = true;
+  system.runJob(
+    (function* () {
+      try {
+        let ligs = cacheLigacoes.get(k);
+        if (!ligs) {
+          yield;
+          ligs = ligacoesPerto(cx, cz, spawn);
+          if (cacheLigacoes.size > 60) cacheLigacoes.clear();
+          cacheLigacoes.set(k, ligs);
+          yield;
+        }
+        const faltam = ligs.filter((x) => !cacheTracado.has(x.chave));
+        if (cacheTracado.size + faltam.length > 300) cacheTracado.clear();
+        for (const lig of ligs) {
+          if (cacheTracado.has(lig.chave)) continue;
+          const t = yield* rasterizarAos(lig.pts, spawn);
+          cacheTracado.set(lig.chave, t);
+          yield;
+        }
+      } finally {
+        preparando = false;
+      }
+    })(),
+  );
+  return undefined;
 }
 
 function chunkCarregado(dim, ckx, ckz) {
@@ -128,6 +142,7 @@ export function tickEstradas() {
     if (p.dimension.id !== dim.id) continue;
     const { cx, cz } = celulaDe(p.location.x, p.location.z);
     const ligs = ligacoesDaCelula(cx, cz, spawn);
+    if (!ligs) continue;
     const pkx = Math.floor(p.location.x / 16), pkz = Math.floor(p.location.z / 16);
     for (let r = 0; r <= RAIO_CHUNKS; r++) {
       for (let dx = -r; dx <= r; dx++) {
@@ -140,7 +155,7 @@ export function tickEstradas() {
           feitos.add(ck);
           const colunas = [];
           for (const lig of ligs) {
-            const c = tracado(lig, spawn).get(ck);
+            const c = cacheTracado.get(lig.chave)?.get(ck);
             if (c) colunas.push(...c);
           }
           if (colunas.length === 0) continue;

@@ -67,8 +67,16 @@ export function posCapital(id, spawn) {
   return { x: Math.round(spawn.x + Math.cos(ang) * DIST_CAPITAL), z: Math.round(spawn.z + Math.sin(ang) * DIST_CAPITAL) };
 }
 
+const cacheCapitais = new Map();
 export function capitais(spawn) {
-  return DADOS.ordemNacoes.map((id) => ({ id, ...posCapital(id, spawn) }));
+  const k = `${spawn.x},${spawn.z}`;
+  let l = cacheCapitais.get(k);
+  if (!l) {
+    l = DADOS.ordemNacoes.map((id) => ({ id, ...posCapital(id, spawn) }));
+    if (cacheCapitais.size > 8) cacheCapitais.clear();
+    cacheCapitais.set(k, l);
+  }
+  return l;
 }
 
 /** Os quatro portões da capital (norte, sul, oeste, leste). */
@@ -141,8 +149,16 @@ export function reinoEm(x, z, spawn, margem = MEIO_REINO + 4) {
   return undefined;
 }
 
+const cacheFortalezas = new Map();
 export function fortalezas(spawn) {
-  return DADOS.ordemEscolas.map((id) => ({ id, ...posFortaleza(id, spawn) }));
+  const k = `${spawn.x},${spawn.z}`;
+  let l = cacheFortalezas.get(k);
+  if (!l) {
+    l = DADOS.ordemEscolas.map((id) => ({ id, ...posFortaleza(id, spawn) }));
+    if (cacheFortalezas.size > 8) cacheFortalezas.clear();
+    cacheFortalezas.set(k, l);
+  }
+  return l;
 }
 
 /** Entrada da fortaleza: diante do portão (lado -z). Passe { x, z, id }. */
@@ -337,14 +353,29 @@ export function areaReservada(x, z, spawn) {
  * Devolve um Map: "chunkX,chunkZ" -> lista de [x, z, tipo] (tipo "r" = estrada, "p" = poste).
  */
 export function rasterizar(pts, spawn) {
-  /** @type {Map<string, Map<string, [number, number, string]>>} */
+  const g = rasterizarAos(pts, spawn);
+  let r = g.next();
+  while (!r.done) r = g.next();
+  return r.value;
+}
+
+/** Igual a rasterizar, mas como gerador: entrega o controle de tempos em tempos (para system.runJob). */
+export function* rasterizarAos(pts, spawn) {
+  /** @type {Map<string, Map<number, [number, number, string]>>} */
   const porChunk = new Map();
+  /** @type {Map<number, boolean>} colunas já testadas contra as áreas reservadas */
+  const reservado = new Map();
   const por = (x, z, t) => {
-    if (areaReservada(x, z, spawn)) return;
+    const k = (x + 1048576) * 2097152 + (z + 1048576);
+    let res = reservado.get(k);
+    if (res === undefined) {
+      res = areaReservada(x, z, spawn);
+      reservado.set(k, res);
+    }
+    if (res) return;
     const ck = `${Math.floor(x / 16)},${Math.floor(z / 16)}`;
     let m = porChunk.get(ck);
     if (!m) porChunk.set(ck, (m = new Map()));
-    const k = `${x},${z}`;
     const atual = m.get(k);
     if (atual && atual[2] === "r") return;
     m.set(k, [x, z, t]);
@@ -369,14 +400,16 @@ export function rasterizar(pts, spawn) {
       const off = suave * (amp1 * Math.sin((2 * Math.PI * s) / lam1 + f1) + amp2 * Math.sin((2 * Math.PI * s) / lam2 + f2));
       return [a.x + ux * s + nx * off, a.z + uz * s + nz * off];
     };
-    for (let s = 0; s <= L; s += 0.4) {
+    let passos = 0;
+    for (let s = 0; s <= L; s += 0.6) {
+      if (++passos % 40 === 0) yield;
       const [px, pz] = ponto(s);
       const [qx, qz] = ponto(Math.min(L, s + 0.3)), [rx, rz] = ponto(Math.max(0, s - 0.3));
       const tl = Math.hypot(qx - rx, qz - rz) || 1;
       const cnx = -(qz - rz) / tl, cnz = (qx - rx) / tl;
       for (const w of [-1.2, -0.6, 0, 0.6, 1.2]) por(Math.floor(px + cnx * w), Math.floor(pz + cnz * w), "r");
       const sg = sTotal + s;
-      if (Math.floor(sg / 30) !== Math.floor((sg - 0.4) / 30) && sg > 10) {
+      if (Math.floor(sg / 30) !== Math.floor((sg - 0.6) / 30) && sg > 10) {
         lado = -lado;
         por(Math.floor(px + cnx * 2.7 * lado), Math.floor(pz + cnz * 2.7 * lado), "p");
       }
