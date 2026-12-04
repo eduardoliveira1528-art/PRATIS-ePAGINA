@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:escorpiao_gigante",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/escorpiao_gigante"
+      },
+      "geometry": {
+        "default": "geometry.sp.escorpiao_gigante"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.arach.walk",
+        "attack": "animation.sp.quad.attack",
+        "tail": "animation.sp.tail"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "tail"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#b9864a",
+        "overlay_color": "#ff4400"
+      }
+    }
+  }
+}

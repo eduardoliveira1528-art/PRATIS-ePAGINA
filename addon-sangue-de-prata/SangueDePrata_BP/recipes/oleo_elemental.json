@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:oleo_elemental"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "sp:nucleo_elemental"
+      },
+      {
+        "item": "minecraft:bone_meal"
+      }
+    ],
+    "result": {
+      "item": "sp:oleo_elemental",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:bone_meal"
+      }
+    ]
+  }
+}

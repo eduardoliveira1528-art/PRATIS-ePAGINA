@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:ciclope",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/ciclope"
+      },
+      "geometry": {
+        "default": "geometry.sp.ciclope"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.biped.walk",
+        "attack": "animation.sp.biped.attack",
+        "idle": "animation.sp.biped.idle"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#b58b6a",
+        "overlay_color": "#ffe23a"
+      }
+    }
+  }
+}

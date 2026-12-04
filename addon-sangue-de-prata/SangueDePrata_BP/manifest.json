@@ -1,0 +1,64 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sangue de Prata — Caçadores de Monstros (Comportamento)",
+    "description": "Caçadores de monstros mutantes, 6 escolas, 27 monstros (4 chefes), runas, elixires, óleos, bombas, contratos e chefes.",
+    "uuid": "8a036640-e27a-4f4a-8b6b-53c90d22d468",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7f1f4a2a-5e61-4cb9-b869-f080381affb4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "c745220e-86ff-48d9-b7b1-064b415711d0",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0fae4e91-8419-4643-8cc8-fc0f085249bf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.16.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.3.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Sangue de Prata"
+    ],
+    "product_type": "addon"
+  }
+}

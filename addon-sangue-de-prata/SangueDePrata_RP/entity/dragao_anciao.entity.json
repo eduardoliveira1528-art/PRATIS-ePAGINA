@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:dragao_anciao",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/dragao_anciao"
+      },
+      "geometry": {
+        "default": "geometry.sp.dragao_anciao"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.quad.walk",
+        "attack": "animation.sp.quad.attack",
+        "wings": "animation.sp.wings.h",
+        "tail": "animation.sp.tail"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "wings",
+          "tail"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#7a1f1f",
+        "overlay_color": "#ffd000"
+      }
+    }
+  }
+}

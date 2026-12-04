@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:morcego_vampiro",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/morcego_vampiro"
+      },
+      "geometry": {
+        "default": "geometry.sp.morcego_vampiro"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.quad.walk",
+        "attack": "animation.sp.quad.attack",
+        "wings": "animation.sp.wings.h"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "wings"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#3a2630",
+        "overlay_color": "#ff2030"
+      }
+    }
+  }
+}

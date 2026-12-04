@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:elixir_carvalho"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "minecraft:golden_apple"
+      },
+      {
+        "item": "sp:garra_fera"
+      }
+    ],
+    "result": {
+      "item": "sp:elixir_carvalho",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "sp:garra_fera"
+      }
+    ]
+  }
+}

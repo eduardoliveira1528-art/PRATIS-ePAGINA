@@ -1,0 +1,223 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.sp.elemental_gelo",
+        "texture_width": 64,
+        "texture_height": 128,
+        "visible_bounds_width": 4.4,
+        "visible_bounds_height": 5.2,
+        "visible_bounds_offset": [
+          0,
+          1.09,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0.0,
+            13.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6.0,
+                13.0,
+                -4.0
+              ],
+              "size": [
+                12,
+                14,
+                8
+              ],
+              "uv": [
+                0,
+                23
+              ]
+            }
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0.0,
+            27.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.0,
+                27.0,
+                -4.0
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "uv": [
+                20,
+                45
+              ]
+            }
+          ],
+          "parent": "body"
+        },
+        {
+          "name": "arm_r",
+          "pivot": [
+            -8.5,
+            25.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -11.0,
+                9.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                18,
+                5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -11.0,
+                8.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                1,
+                1
+              ],
+              "uv": [
+                52,
+                45
+              ]
+            }
+          ],
+          "parent": "body"
+        },
+        {
+          "name": "arm_l",
+          "pivot": [
+            8.5,
+            25.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                6.0,
+                9.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                18,
+                5
+              ],
+              "uv": [
+                20,
+                0
+              ]
+            },
+            {
+              "origin": [
+                6.0,
+                8.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                1,
+                1
+              ],
+              "uv": [
+                0,
+                63
+              ]
+            }
+          ],
+          "parent": "body"
+        },
+        {
+          "name": "leg_r",
+          "pivot": [
+            -3.0,
+            13.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                0.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                13,
+                5
+              ],
+              "uv": [
+                40,
+                23
+              ]
+            }
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "leg_l",
+          "pivot": [
+            3.0,
+            13.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.5,
+                0.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                13,
+                5
+              ],
+              "uv": [
+                0,
+                45
+              ]
+            }
+          ],
+          "parent": "root"
+        }
+      ]
+    }
+  ]
+}

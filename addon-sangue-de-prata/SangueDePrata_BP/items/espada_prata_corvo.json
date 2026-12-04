@@ -1,0 +1,56 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sp:espada_prata_corvo",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "sp_espada_prata_corvo"
+      },
+      "minecraft:display_name": {
+        "value": "Espada de Prata — Escola do Corvo"
+      },
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "minecraft:hand_equipped": {
+        "value": true
+      },
+      "minecraft:damage": {
+        "value": 6
+      },
+      "minecraft:durability": {
+        "max_durability": 1000
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 14
+      },
+      "minecraft:can_destroy_in_creative": {
+        "value": false
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "sp:lingote_prata"
+            ],
+            "repair_amount": "context.other->query.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "sp:espada",
+          "sp:prata"
+        ]
+      }
+    }
+  }
+}

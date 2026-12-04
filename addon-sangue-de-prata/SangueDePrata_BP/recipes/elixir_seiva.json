@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:elixir_seiva"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "minecraft:glistering_melon_slice"
+      },
+      {
+        "item": "minecraft:sweet_berries"
+      }
+    ],
+    "result": {
+      "item": "sp:elixir_seiva",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:sweet_berries"
+      }
+    ]
+  }
+}

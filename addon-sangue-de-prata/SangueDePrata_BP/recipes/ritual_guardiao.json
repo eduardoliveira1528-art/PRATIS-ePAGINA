@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:ritual_guardiao"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "sp:garra_fera"
+      },
+      {
+        "item": "sp:garra_fera"
+      },
+      {
+        "item": "minecraft:moss_block"
+      },
+      {
+        "item": "minecraft:bone"
+      },
+      {
+        "item": "minecraft:oak_sapling"
+      }
+    ],
+    "result": {
+      "item": "sp:ritual_guardiao",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:oak_sapling"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sp:trofeu_rainha",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "sp_trofeu_rainha"
+      },
+      "minecraft:display_name": {
+        "value": "Troféu: Coroa da Rainha"
+      },
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "minecraft:allow_off_hand": {
+        "value": true
+      },
+      "minecraft:glint": {
+        "value": true
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sangue de Prata — Caçadores de Monstros (Recursos)",
+    "description": "Caçadores de monstros mutantes, 6 escolas, 27 monstros (4 chefes), runas, elixires, óleos, bombas, contratos e chefes.",
+    "uuid": "0fae4e91-8419-4643-8cc8-fc0f085249bf",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "432f1e0d-d838-4c69-91f0-54a0b7d0bf96",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8a036640-e27a-4f4a-8b6b-53c90d22d468",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Sangue de Prata"
+    ],
+    "product_type": "addon"
+  }
+}

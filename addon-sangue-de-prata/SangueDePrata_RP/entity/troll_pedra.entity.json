@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:troll_pedra",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/troll_pedra"
+      },
+      "geometry": {
+        "default": "geometry.sp.troll_pedra"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.biped.walk",
+        "attack": "animation.sp.biped.attack",
+        "idle": "animation.sp.biped.idle"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#7d7f86",
+        "overlay_color": "#ffb000"
+      }
+    }
+  }
+}

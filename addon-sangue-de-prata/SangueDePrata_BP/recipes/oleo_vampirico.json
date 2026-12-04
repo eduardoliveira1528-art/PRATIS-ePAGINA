@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:oleo_vampirico"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "sp:sangue_vampirico"
+      },
+      {
+        "item": "minecraft:bone_meal"
+      }
+    ],
+    "result": {
+      "item": "sp:oleo_vampirico",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:bone_meal"
+      }
+    ]
+  }
+}

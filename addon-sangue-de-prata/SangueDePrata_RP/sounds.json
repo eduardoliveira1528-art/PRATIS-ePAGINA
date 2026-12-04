@@ -1,0 +1,398 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "sp:carnical": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.zombie.say",
+          "hurt": "mob.zombie.hurt",
+          "death": "mob.zombie.death",
+          "step": {
+            "sound": "mob.zombie.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:afogador": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.drowned.say",
+          "hurt": "mob.drowned.hurt",
+          "death": "mob.drowned.death",
+          "step": {
+            "sound": "mob.drowned.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:devorador_tumulos": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.witch.ambient",
+          "hurt": "mob.witch.hurt",
+          "death": "mob.witch.death"
+        }
+      },
+      "sp:espectro": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.vex.ambient",
+          "hurt": "mob.vex.hurt",
+          "death": "mob.vex.death"
+        }
+      },
+      "sp:dama_meio_dia": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.vex.ambient",
+          "hurt": "mob.vex.hurt",
+          "death": "mob.vex.death"
+        }
+      },
+      "sp:banshee": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.ghast.moan",
+          "hurt": "mob.ghast.scream",
+          "death": "mob.ghast.death"
+        }
+      },
+      "sp:lobisomem": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.wolf.growl",
+          "hurt": "mob.wolf.hurt",
+          "death": "mob.wolf.death",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:grifo": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.phantom.idle",
+          "hurt": "mob.phantom.hurt",
+          "death": "mob.phantom.death"
+        }
+      },
+      "sp:harpia": {
+        "volume": 1.0,
+        "pitch": [
+          1.2,
+          1.4
+        ],
+        "events": {
+          "ambient": "mob.parrot.idle",
+          "hurt": "mob.parrot.hurt",
+          "death": "mob.parrot.death"
+        }
+      },
+      "sp:sereia": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.drowned.say",
+          "hurt": "mob.drowned.hurt",
+          "death": "mob.drowned.death",
+          "step": {
+            "sound": "mob.drowned.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:serpe": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.phantom.idle",
+          "hurt": "mob.phantom.hurt",
+          "death": "mob.phantom.death"
+        }
+      },
+      "sp:basilisco": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.hoglin.ambient",
+          "hurt": "mob.hoglin.hurt",
+          "death": "mob.hoglin.death",
+          "step": {
+            "sound": "mob.hoglin.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:aranha_cripta": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.spider.say",
+          "hurt": "mob.spider.say",
+          "death": "mob.spider.death",
+          "step": {
+            "sound": "mob.spider.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:escorpiao_gigante": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.spider.say",
+          "hurt": "mob.spider.say",
+          "death": "mob.spider.death",
+          "step": {
+            "sound": "mob.spider.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:goblin_toca": {
+        "volume": 1.0,
+        "pitch": [
+          1.2,
+          1.4
+        ],
+        "events": {
+          "ambient": "mob.vindicator.idle",
+          "hurt": "mob.vindicator.hurt",
+          "death": "mob.vindicator.death"
+        }
+      },
+      "sp:troll_pedra": {
+        "volume": 1.0,
+        "pitch": [
+          0.6,
+          0.75
+        ],
+        "events": {
+          "ambient": "mob.ravager.ambient",
+          "hurt": "mob.ravager.hurt",
+          "death": "mob.ravager.death",
+          "step": {
+            "sound": "mob.ravager.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:ciclope": {
+        "volume": 1.0,
+        "pitch": [
+          0.6,
+          0.75
+        ],
+        "events": {
+          "ambient": "mob.ravager.ambient",
+          "hurt": "mob.ravager.hurt",
+          "death": "mob.ravager.death",
+          "step": {
+            "sound": "mob.ravager.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:golem_runas": {
+        "volume": 1.0,
+        "pitch": [
+          0.6,
+          0.75
+        ],
+        "events": {
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.irongolem.death",
+          "step": {
+            "sound": "mob.irongolem.walk",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:elemental_fogo": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.blaze.breathe",
+          "hurt": "mob.blaze.hit",
+          "death": "mob.blaze.death"
+        }
+      },
+      "sp:elemental_gelo": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "hurt": "mob.irongolem.hit",
+          "death": "mob.irongolem.death",
+          "step": {
+            "sound": "mob.irongolem.walk",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:morcego_vampiro": {
+        "volume": 1.0,
+        "pitch": [
+          1.2,
+          1.4
+        ],
+        "events": {
+          "ambient": "mob.bat.idle",
+          "hurt": "mob.bat.hurt",
+          "death": "mob.bat.death"
+        }
+      },
+      "sp:vampiro": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.evocation_illager.ambient",
+          "hurt": "mob.evocation_illager.hurt",
+          "death": "mob.evocation_illager.death"
+        }
+      },
+      "sp:lobo_sombrio": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.wolf.growl",
+          "hurt": "mob.wolf.hurt",
+          "death": "mob.wolf.death",
+          "step": {
+            "sound": "mob.wolf.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:guardiao_bosque": {
+        "volume": 1.0,
+        "pitch": [
+          0.6,
+          0.75
+        ],
+        "events": {
+          "ambient": "mob.ravager.ambient",
+          "hurt": "mob.ravager.hurt",
+          "death": "mob.ravager.death",
+          "step": {
+            "sound": "mob.ravager.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      },
+      "sp:vampiro_ancestral": {
+        "volume": 1.0,
+        "pitch": [
+          0.6,
+          0.75
+        ],
+        "events": {
+          "ambient": "mob.evocation_illager.ambient",
+          "hurt": "mob.evocation_illager.hurt",
+          "death": "mob.evocation_illager.death"
+        }
+      },
+      "sp:dragao_anciao": {
+        "volume": 1.0,
+        "pitch": [
+          0.6,
+          0.75
+        ],
+        "events": {
+          "ambient": "mob.enderdragon.growl",
+          "hurt": "mob.enderdragon.hit",
+          "death": "mob.enderdragon.death"
+        }
+      },
+      "sp:rainha_cripta": {
+        "volume": 1.0,
+        "pitch": [
+          0.6,
+          0.75
+        ],
+        "events": {
+          "ambient": "mob.spider.say",
+          "hurt": "mob.spider.say",
+          "death": "mob.spider.death",
+          "step": {
+            "sound": "mob.spider.step",
+            "volume": 0.4,
+            "pitch": 1.0
+          }
+        }
+      }
+    }
+  }
+}

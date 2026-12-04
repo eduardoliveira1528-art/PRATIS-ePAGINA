@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:oleo_amaldicoado"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "sp:pelo_amaldicoado"
+      },
+      {
+        "item": "minecraft:bone_meal"
+      }
+    ],
+    "result": {
+      "item": "sp:oleo_amaldicoado",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:bone_meal"
+      }
+    ]
+  }
+}

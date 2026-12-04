@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:banshee",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/sp/banshee"
+      },
+      "geometry": {
+        "default": "geometry.sp.banshee"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "float": "animation.sp.float",
+        "attack": "animation.sp.biped.attack"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "float",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#a6b5c4",
+        "overlay_color": "#c0ffff"
+      }
+    }
+  }
+}

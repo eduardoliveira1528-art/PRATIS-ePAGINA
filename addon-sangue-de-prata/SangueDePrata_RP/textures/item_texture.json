@@ -1,0 +1,288 @@
+{
+  "resource_pack_name": "sangue_de_prata",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "sp_prata_bruta": {
+      "textures": "textures/items/sp/prata_bruta"
+    },
+    "sp_lingote_prata": {
+      "textures": "textures/items/sp/lingote_prata"
+    },
+    "sp_florim": {
+      "textures": "textures/items/sp/florim"
+    },
+    "sp_mutageno": {
+      "textures": "textures/items/sp/mutageno"
+    },
+    "sp_presa_necrofago": {
+      "textures": "textures/items/sp/presa_necrofago"
+    },
+    "sp_essencia_espectral": {
+      "textures": "textures/items/sp/essencia_espectral"
+    },
+    "sp_pelo_amaldicoado": {
+      "textures": "textures/items/sp/pelo_amaldicoado"
+    },
+    "sp_pena_hibrida": {
+      "textures": "textures/items/sp/pena_hibrida"
+    },
+    "sp_escama_draconica": {
+      "textures": "textures/items/sp/escama_draconica"
+    },
+    "sp_quitina": {
+      "textures": "textures/items/sp/quitina"
+    },
+    "sp_couro_ogroide": {
+      "textures": "textures/items/sp/couro_ogroide"
+    },
+    "sp_nucleo_elemental": {
+      "textures": "textures/items/sp/nucleo_elemental"
+    },
+    "sp_sangue_vampirico": {
+      "textures": "textures/items/sp/sangue_vampirico"
+    },
+    "sp_garra_fera": {
+      "textures": "textures/items/sp/garra_fera"
+    },
+    "sp_elixir_seiva": {
+      "textures": "textures/items/sp/elixir_seiva"
+    },
+    "sp_elixir_olho_coruja": {
+      "textures": "textures/items/sp/elixir_olho_coruja"
+    },
+    "sp_elixir_furia": {
+      "textures": "textures/items/sp/elixir_furia"
+    },
+    "sp_elixir_pele_pedra": {
+      "textures": "textures/items/sp/elixir_pele_pedra"
+    },
+    "sp_elixir_vento": {
+      "textures": "textures/items/sp/elixir_vento"
+    },
+    "sp_elixir_carvalho": {
+      "textures": "textures/items/sp/elixir_carvalho"
+    },
+    "sp_elixir_sombra": {
+      "textures": "textures/items/sp/elixir_sombra"
+    },
+    "sp_elixir_sangue": {
+      "textures": "textures/items/sp/elixir_sangue"
+    },
+    "sp_elixir_mare": {
+      "textures": "textures/items/sp/elixir_mare"
+    },
+    "sp_elixir_salamandra": {
+      "textures": "textures/items/sp/elixir_salamandra"
+    },
+    "sp_antidoto": {
+      "textures": "textures/items/sp/antidoto"
+    },
+    "sp_elixir_mutacao": {
+      "textures": "textures/items/sp/elixir_mutacao"
+    },
+    "sp_oleo_necrofago": {
+      "textures": "textures/items/sp/oleo_necrofago"
+    },
+    "sp_oleo_espectro": {
+      "textures": "textures/items/sp/oleo_espectro"
+    },
+    "sp_oleo_amaldicoado": {
+      "textures": "textures/items/sp/oleo_amaldicoado"
+    },
+    "sp_oleo_hibrido": {
+      "textures": "textures/items/sp/oleo_hibrido"
+    },
+    "sp_oleo_draconico": {
+      "textures": "textures/items/sp/oleo_draconico"
+    },
+    "sp_oleo_insetoide": {
+      "textures": "textures/items/sp/oleo_insetoide"
+    },
+    "sp_oleo_ogroide": {
+      "textures": "textures/items/sp/oleo_ogroide"
+    },
+    "sp_oleo_elemental": {
+      "textures": "textures/items/sp/oleo_elemental"
+    },
+    "sp_oleo_vampirico": {
+      "textures": "textures/items/sp/oleo_vampirico"
+    },
+    "sp_oleo_fera": {
+      "textures": "textures/items/sp/oleo_fera"
+    },
+    "sp_bomba_prata": {
+      "textures": "textures/items/sp/bomba_prata"
+    },
+    "sp_bomba_fogo": {
+      "textures": "textures/items/sp/bomba_fogo"
+    },
+    "sp_bomba_gelo": {
+      "textures": "textures/items/sp/bomba_gelo"
+    },
+    "sp_bomba_estilhaco": {
+      "textures": "textures/items/sp/bomba_estilhaco"
+    },
+    "sp_trofeu_guardiao": {
+      "textures": "textures/items/sp/trofeu_guardiao"
+    },
+    "sp_trofeu_vampiro": {
+      "textures": "textures/items/sp/trofeu_vampiro"
+    },
+    "sp_trofeu_dragao": {
+      "textures": "textures/items/sp/trofeu_dragao"
+    },
+    "sp_trofeu_rainha": {
+      "textures": "textures/items/sp/trofeu_rainha"
+    },
+    "sp_ritual_guardiao": {
+      "textures": "textures/items/sp/ritual_guardiao"
+    },
+    "sp_ritual_vampiro": {
+      "textures": "textures/items/sp/ritual_vampiro"
+    },
+    "sp_ritual_dragao": {
+      "textures": "textures/items/sp/ritual_dragao"
+    },
+    "sp_ritual_rainha": {
+      "textures": "textures/items/sp/ritual_rainha"
+    },
+    "sp_diario": {
+      "textures": "textures/items/sp/diario"
+    },
+    "sp_gravura_runas": {
+      "textures": "textures/items/sp/gravura_runas"
+    },
+    "sp_medalhao_corvo": {
+      "textures": "textures/items/sp/medalhao_corvo"
+    },
+    "sp_medalhao_javali": {
+      "textures": "textures/items/sp/medalhao_javali"
+    },
+    "sp_medalhao_lince": {
+      "textures": "textures/items/sp/medalhao_lince"
+    },
+    "sp_medalhao_escorpiao": {
+      "textures": "textures/items/sp/medalhao_escorpiao"
+    },
+    "sp_medalhao_coruja": {
+      "textures": "textures/items/sp/medalhao_coruja"
+    },
+    "sp_medalhao_cervo": {
+      "textures": "textures/items/sp/medalhao_cervo"
+    },
+    "sp_espada_aco": {
+      "textures": "textures/items/sp/espada_aco"
+    },
+    "sp_espada_prata": {
+      "textures": "textures/items/sp/espada_prata"
+    },
+    "sp_espada_aco_corvo": {
+      "textures": "textures/items/sp/espada_aco_corvo"
+    },
+    "sp_espada_prata_corvo": {
+      "textures": "textures/items/sp/espada_prata_corvo"
+    },
+    "sp_espada_aco_javali": {
+      "textures": "textures/items/sp/espada_aco_javali"
+    },
+    "sp_espada_prata_javali": {
+      "textures": "textures/items/sp/espada_prata_javali"
+    },
+    "sp_espada_aco_lince": {
+      "textures": "textures/items/sp/espada_aco_lince"
+    },
+    "sp_espada_prata_lince": {
+      "textures": "textures/items/sp/espada_prata_lince"
+    },
+    "sp_espada_aco_escorpiao": {
+      "textures": "textures/items/sp/espada_aco_escorpiao"
+    },
+    "sp_espada_prata_escorpiao": {
+      "textures": "textures/items/sp/espada_prata_escorpiao"
+    },
+    "sp_espada_aco_coruja": {
+      "textures": "textures/items/sp/espada_aco_coruja"
+    },
+    "sp_espada_prata_coruja": {
+      "textures": "textures/items/sp/espada_prata_coruja"
+    },
+    "sp_espada_aco_cervo": {
+      "textures": "textures/items/sp/espada_aco_cervo"
+    },
+    "sp_espada_prata_cervo": {
+      "textures": "textures/items/sp/espada_prata_cervo"
+    },
+    "sp_capacete_corvo": {
+      "textures": "textures/items/sp/capacete_corvo"
+    },
+    "sp_peitoral_corvo": {
+      "textures": "textures/items/sp/peitoral_corvo"
+    },
+    "sp_calcas_corvo": {
+      "textures": "textures/items/sp/calcas_corvo"
+    },
+    "sp_botas_corvo": {
+      "textures": "textures/items/sp/botas_corvo"
+    },
+    "sp_capacete_javali": {
+      "textures": "textures/items/sp/capacete_javali"
+    },
+    "sp_peitoral_javali": {
+      "textures": "textures/items/sp/peitoral_javali"
+    },
+    "sp_calcas_javali": {
+      "textures": "textures/items/sp/calcas_javali"
+    },
+    "sp_botas_javali": {
+      "textures": "textures/items/sp/botas_javali"
+    },
+    "sp_capacete_lince": {
+      "textures": "textures/items/sp/capacete_lince"
+    },
+    "sp_peitoral_lince": {
+      "textures": "textures/items/sp/peitoral_lince"
+    },
+    "sp_calcas_lince": {
+      "textures": "textures/items/sp/calcas_lince"
+    },
+    "sp_botas_lince": {
+      "textures": "textures/items/sp/botas_lince"
+    },
+    "sp_capacete_escorpiao": {
+      "textures": "textures/items/sp/capacete_escorpiao"
+    },
+    "sp_peitoral_escorpiao": {
+      "textures": "textures/items/sp/peitoral_escorpiao"
+    },
+    "sp_calcas_escorpiao": {
+      "textures": "textures/items/sp/calcas_escorpiao"
+    },
+    "sp_botas_escorpiao": {
+      "textures": "textures/items/sp/botas_escorpiao"
+    },
+    "sp_capacete_coruja": {
+      "textures": "textures/items/sp/capacete_coruja"
+    },
+    "sp_peitoral_coruja": {
+      "textures": "textures/items/sp/peitoral_coruja"
+    },
+    "sp_calcas_coruja": {
+      "textures": "textures/items/sp/calcas_coruja"
+    },
+    "sp_botas_coruja": {
+      "textures": "textures/items/sp/botas_coruja"
+    },
+    "sp_capacete_cervo": {
+      "textures": "textures/items/sp/capacete_cervo"
+    },
+    "sp_peitoral_cervo": {
+      "textures": "textures/items/sp/peitoral_cervo"
+    },
+    "sp_calcas_cervo": {
+      "textures": "textures/items/sp/calcas_cervo"
+    },
+    "sp_botas_cervo": {
+      "textures": "textures/items/sp/botas_cervo"
+    }
+  }
+}

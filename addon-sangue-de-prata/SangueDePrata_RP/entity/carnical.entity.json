@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:carnical",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/carnical"
+      },
+      "geometry": {
+        "default": "geometry.sp.carnical"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.quad.walk",
+        "attack": "animation.sp.quad.attack"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#8a8f7a",
+        "overlay_color": "#ffdd55"
+      }
+    }
+  }
+}

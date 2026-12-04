@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:bomba_gelo"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:gunpowder"
+      },
+      {
+        "item": "minecraft:snowball"
+      },
+      {
+        "item": "minecraft:ice"
+      }
+    ],
+    "result": {
+      "item": "sp:bomba_gelo",
+      "count": 2
+    },
+    "unlock": [
+      {
+        "item": "minecraft:ice"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:lobo_sombrio",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/lobo_sombrio"
+      },
+      "geometry": {
+        "default": "geometry.sp.lobo_sombrio"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.quad.walk",
+        "attack": "animation.sp.quad.attack",
+        "tail": "animation.sp.tail"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "tail"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#3a3d48",
+        "overlay_color": "#7fd4ff"
+      }
+    }
+  }
+}

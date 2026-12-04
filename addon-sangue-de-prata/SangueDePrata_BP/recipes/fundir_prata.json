@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "sp:fundir_prata"
+    },
+    "tags": [
+      "furnace",
+      "blast_furnace"
+    ],
+    "input": "sp:prata_bruta",
+    "output": "sp:lingote_prata"
+  }
+}

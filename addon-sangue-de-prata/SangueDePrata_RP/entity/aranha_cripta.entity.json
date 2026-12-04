@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:aranha_cripta",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/aranha_cripta"
+      },
+      "geometry": {
+        "default": "geometry.sp.aranha_cripta"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.arach.walk",
+        "attack": "animation.sp.quad.attack"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#3b2f3f",
+        "overlay_color": "#ff2020"
+      }
+    }
+  }
+}

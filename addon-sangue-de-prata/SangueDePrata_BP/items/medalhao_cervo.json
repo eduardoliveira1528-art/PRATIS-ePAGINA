@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "sp:medalhao_cervo",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "sp_medalhao_cervo"
+      },
+      "minecraft:display_name": {
+        "value": "Medalhão da Escola do Cervo"
+      },
+      "minecraft:max_stack_size": {
+        "value": 1
+      },
+      "minecraft:allow_off_hand": {
+        "value": true
+      }
+    }
+  }
+}

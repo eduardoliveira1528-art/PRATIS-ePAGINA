@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:bancada_alquimia"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GBG",
+      "PPP",
+      "P P"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glass_bottle"
+      },
+      "B": {
+        "item": "minecraft:brewing_stand"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "result": {
+      "item": "sp:bancada_alquimia",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:glass_bottle"
+      }
+    ]
+  }
+}

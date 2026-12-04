@@ -1,0 +1,35 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:capacete_escorpiao"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "IEI",
+      "L L"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "E": {
+        "item": "minecraft:spider_eye"
+      }
+    },
+    "result": {
+      "item": "sp:capacete_escorpiao",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ]
+  }
+}

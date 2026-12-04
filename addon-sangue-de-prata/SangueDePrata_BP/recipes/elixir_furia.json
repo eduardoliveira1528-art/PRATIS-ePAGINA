@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:elixir_furia"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "minecraft:blaze_powder"
+      },
+      {
+        "item": "sp:pelo_amaldicoado"
+      }
+    ],
+    "result": {
+      "item": "sp:elixir_furia",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "sp:pelo_amaldicoado"
+      }
+    ]
+  }
+}

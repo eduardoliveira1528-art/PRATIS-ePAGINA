@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sp:bancada_alquimia",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Bancada de Alquimia",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:crafting_table": {
+        "crafting_tags": [
+          "sp_alquimia"
+        ],
+        "table_name": "Bancada de Alquimia"
+      },
+      "minecraft:map_color": "#6b4a2a",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sp_bancada_lado",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "sp_bancada_topo",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

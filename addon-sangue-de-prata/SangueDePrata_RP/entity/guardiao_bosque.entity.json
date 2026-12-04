@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:guardiao_bosque",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/guardiao_bosque"
+      },
+      "geometry": {
+        "default": "geometry.sp.guardiao_bosque"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.biped.walk",
+        "attack": "animation.sp.biped.attack",
+        "idle": "animation.sp.biped.idle"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#5a4630",
+        "overlay_color": "#b6ff4d"
+      }
+    }
+  }
+}

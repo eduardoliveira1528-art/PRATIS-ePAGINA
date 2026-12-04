@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:dama_meio_dia",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/sp/dama_meio_dia"
+      },
+      "geometry": {
+        "default": "geometry.sp.dama_meio_dia"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "float": "animation.sp.float",
+        "attack": "animation.sp.biped.attack"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "float",
+          "attack"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#e8dcc0",
+        "overlay_color": "#ff3020"
+      }
+    }
+  }
+}

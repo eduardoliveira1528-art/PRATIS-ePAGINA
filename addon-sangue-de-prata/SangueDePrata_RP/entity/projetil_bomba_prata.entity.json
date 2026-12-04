@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:projetil_bomba_prata",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/projetil_bomba_prata"
+      },
+      "geometry": {
+        "default": "geometry.sp.bomba"
+      },
+      "animations": {
+        "gira": "animation.sp.bomba.gira"
+      },
+      "scripts": {
+        "animate": [
+          "gira"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ]
+    }
+  }
+}

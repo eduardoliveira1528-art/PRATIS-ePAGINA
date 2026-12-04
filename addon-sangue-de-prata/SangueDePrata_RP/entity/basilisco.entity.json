@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:basilisco",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/basilisco"
+      },
+      "geometry": {
+        "default": "geometry.sp.basilisco"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.quad.walk",
+        "attack": "animation.sp.quad.attack",
+        "tail": "animation.sp.tail"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "tail"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#6e7a3a",
+        "overlay_color": "#ff2a2a"
+      }
+    }
+  }
+}

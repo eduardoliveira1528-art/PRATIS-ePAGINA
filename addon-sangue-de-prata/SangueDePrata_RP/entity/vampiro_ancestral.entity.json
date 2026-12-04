@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:vampiro_ancestral",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/vampiro_ancestral"
+      },
+      "geometry": {
+        "default": "geometry.sp.vampiro_ancestral"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.biped.walk",
+        "attack": "animation.sp.biped.attack",
+        "idle": "animation.sp.biped.idle",
+        "wings": "animation.sp.wings.v"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "idle",
+          "wings"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#b9a9b2",
+        "overlay_color": "#ff0000"
+      }
+    }
+  }
+}

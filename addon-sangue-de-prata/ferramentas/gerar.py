@@ -1,0 +1,1035 @@
+# -*- coding: utf-8 -*-
+"""Gera os pacotes do addon "Sangue de Prata — Caçadores de Monstros".
+
+Uso:  python3 ferramentas/gerar.py
+Saída: SangueDePrata_BP/, SangueDePrata_RP/, dist/*.mcpack e dist/SangueDePrata.mcaddon
+"""
+import json
+import os
+import shutil
+import sys
+import zipfile
+
+from PIL import Image
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+
+from dados import (NS, ESCOLAS, CATEGORIAS, RUNAS, MONSTROS, AO_ACERTAR, ROUBO_VIDA,  # noqa: E402
+                   ELIXIRES, BOMBAS, TROFEUS, RITUAIS, LOJA)
+import modelos  # noqa: E402
+import icones  # noqa: E402
+from icones import desenhar, sombrear  # noqa: E402
+
+RAIZ = os.path.dirname(AQUI)
+BP = os.path.join(RAIZ, "SangueDePrata_BP")
+RP = os.path.join(RAIZ, "SangueDePrata_RP")
+DIST = os.path.join(RAIZ, "dist")
+PREV = os.path.join(RAIZ, "previews")
+
+VERSAO = [1, 0, 0]
+MIN_ENGINE = [1, 21, 50]
+UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
+UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
+UUID_BP_SCRIPT = "c745220e-86ff-48d9-b7b1-064b415711d0"
+UUID_RP = "0fae4e91-8419-4643-8cc8-fc0f085249bf"
+UUID_RP_REC = "432f1e0d-d838-4c69-91f0-54a0b7d0bf96"
+
+FMT_ITEM = "1.20.80"
+FMT_ENT = "1.20.80"
+FMT_BLOCO = "1.20.80"
+
+LANG = []          # linhas do arquivo .lang
+ITEM_TEX = {}      # item_texture.json
+TERRAIN_TEX = {}   # terrain_texture.json
+NOMES_ITENS = {}   # id -> nome (para o script)
+
+
+# ---------------------------------------------------------------------------
+# utilidades
+# ---------------------------------------------------------------------------
+
+def escrever(caminho, dados):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    with open(caminho, "w", encoding="utf-8") as f:
+        if isinstance(dados, (dict, list)):
+            json.dump(dados, f, ensure_ascii=False, indent=2)
+        else:
+            f.write(dados)
+
+
+def salvar_png(img, caminho):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    img.save(caminho)
+
+
+def limpar():
+    for p in (BP, RP, DIST, PREV):
+        if os.path.exists(p):
+            shutil.rmtree(p)
+
+
+# ---------------------------------------------------------------------------
+# Manifestos
+# ---------------------------------------------------------------------------
+
+def manifestos():
+    desc = ("Caçadores de monstros mutantes, 6 escolas, 27 monstros (4 chefes), runas, elixires, "
+            "óleos, bombas, contratos e chefes.")
+    escrever(os.path.join(BP, "manifest.json"), {
+        "format_version": 2,
+        "header": {
+            "name": "Sangue de Prata — Caçadores de Monstros (Comportamento)",
+            "description": desc,
+            "uuid": UUID_BP, "version": VERSAO, "min_engine_version": MIN_ENGINE,
+        },
+        "modules": [
+            {"type": "data", "uuid": UUID_BP_DADOS, "version": VERSAO},
+            {"type": "script", "language": "javascript", "uuid": UUID_BP_SCRIPT,
+             "entry": "scripts/main.js", "version": VERSAO},
+        ],
+        "dependencies": [
+            {"uuid": UUID_RP, "version": VERSAO},
+            {"module_name": "@minecraft/server", "version": "1.16.0"},
+            {"module_name": "@minecraft/server-ui", "version": "1.3.0"},
+        ],
+        "metadata": {"authors": ["Sangue de Prata"], "product_type": "addon"},
+    })
+    escrever(os.path.join(RP, "manifest.json"), {
+        "format_version": 2,
+        "header": {
+            "name": "Sangue de Prata — Caçadores de Monstros (Recursos)",
+            "description": desc,
+            "uuid": UUID_RP, "version": VERSAO, "min_engine_version": MIN_ENGINE,
+        },
+        "modules": [{"type": "resources", "uuid": UUID_RP_REC, "version": VERSAO}],
+        "dependencies": [{"uuid": UUID_BP, "version": VERSAO}],
+        "metadata": {"authors": ["Sangue de Prata"], "product_type": "addon"},
+    })
+
+
+def icone_pacote():
+    img = Image.new("RGBA", (128, 128), (18, 20, 28, 255))
+    px = img.load()
+    for y in range(128):
+        for x in range(128):
+            d = ((x - 64) ** 2 + (y - 64) ** 2) ** 0.5
+            if d < 60:
+                f = 1.0 - d / 90
+                px[x, y] = (int(40 * f + 18), int(44 * f + 20), int(70 * f + 28), 255)
+            if 57 < d < 61:
+                px[x, y] = (190, 196, 210, 255)
+    esp = desenhar("espada", {"1": "#e6ebf2", "2": "#9aa3b2", "3": "#6b7280", "4": "#ffffff", "5": "#7a1f1f"})
+    esp = esp.resize((88, 88), Image.NEAREST)
+    img.alpha_composite(esp, (20, 20))
+    for ex in (40, 80):
+        for dx in range(6):
+            for dy in range(3):
+                px[ex + dx - 3, 100 + dy] = (255, 200, 40, 255)
+    salvar_png(img, os.path.join(BP, "pack_icon.png"))
+    salvar_png(img, os.path.join(RP, "pack_icon.png"))
+
+
+# ---------------------------------------------------------------------------
+# Itens
+# ---------------------------------------------------------------------------
+
+def registrar_item(iid, nome, icone_img, componentes, categoria="items", grupo=None, desc=None):
+    chave = f"{NS}_{iid}"
+    salvar_png(icone_img, os.path.join(RP, "textures", "items", NS, iid + ".png"))
+    ITEM_TEX[chave] = {"textures": f"textures/items/{NS}/{iid}"}
+    NOMES_ITENS[f"{NS}:{iid}"] = nome
+    comps = {
+        "minecraft:icon": {"texture": chave},
+        "minecraft:display_name": {"value": nome},
+    }
+    comps.update(componentes)
+    descricao = {"identifier": f"{NS}:{iid}", "menu_category": {"category": categoria}}
+    if grupo:
+        descricao["menu_category"]["group"] = grupo
+    escrever(os.path.join(BP, "items", f"{iid}.json"), {
+        "format_version": FMT_ITEM,
+        "minecraft:item": {"description": descricao, "components": comps},
+    })
+
+
+def item_simples(iid, nome, img, stack=64, cat="items", extra=None, grupo=None):
+    comps = {"minecraft:max_stack_size": {"value": stack}}
+    if extra:
+        comps.update(extra)
+    registrar_item(iid, nome, img, comps, cat, grupo)
+
+
+CORES_CAT = {
+    "necrofago": "#c9bc9a", "espectro": "#8fb3ff", "amaldicoado": "#6b4f3a", "hibrido": "#e0a82e",
+    "draconico": "#5f8f2e", "insetoide": "#7a4f9c", "ogroide": "#8a6a4a", "elemental": "#ff8a2a",
+    "vampirico": "#a01025", "fera": "#d9d4c8",
+}
+MASCARA_CAT = {
+    "necrofago": "presa", "espectro": "orbe", "amaldicoado": "pelo", "hibrido": "pena",
+    "draconico": "escama", "insetoide": "quitina", "ogroide": "couro", "elemental": "orbe",
+    "vampirico": "gota", "fera": "garra",
+}
+
+
+def cores_de(base, extra=None):
+    d = {"1": base, "2": sombrear(base, 0.75), "3": sombrear(base, 0.55), "4": sombrear(base, 1.35),
+         "5": sombrear(base, 0.6)}
+    if extra:
+        d.update(extra)
+    return d
+
+
+def gerar_itens():
+    # materiais
+    item_simples("prata_bruta", "Prata Bruta", desenhar("bruto", cores_de("#b9c0cc", {"2": "#6f6a62", "4": "#ffffff"})),
+                 cat="items")
+    item_simples("lingote_prata", "Lingote de Prata", desenhar("lingote", cores_de("#d8dee8", {"4": "#ffffff", "2": "#9aa3b2"})))
+    item_simples("florim", "Florim", desenhar("moeda", cores_de("#e8c24a", {"2": "#9a7420", "3": "#b88a1e", "4": "#fff0a0"})))
+    item_simples("mutageno", "Mutágeno Ancestral", desenhar("mutageno", cores_de("#9b4dff", {"3": "#ffffff", "4": "#e0c0ff"})),
+                 extra={"minecraft:glint": {"value": True}})
+
+    # partes de monstros
+    for cid, cat in CATEGORIAS.items():
+        item_simples(cat["parte"], cat["parte_nome"], desenhar(MASCARA_CAT[cid], cores_de(CORES_CAT[cid])))
+
+    # elixires (bebíveis)
+    for e in ELIXIRES:
+        img = desenhar("frasco", {"1": e["cor"], "2": "#c9e4ee", "3": sombrear(e["cor"], 0.6),
+                                  "4": "#e8f6fb", "5": "#7a5230"})
+        registrar_item(e["id"], e["nome"], img, {
+            "minecraft:max_stack_size": {"value": 16},
+            "minecraft:food": {"can_always_eat": True, "nutrition": 0, "saturation_modifier": 0,
+                               "using_converts_to": "minecraft:glass_bottle"},
+            "minecraft:use_animation": "drink",
+            "minecraft:use_modifiers": {"use_duration": 1.2, "movement_modifier": 0.35},
+            "minecraft:glint": {"value": e["id"] in ("elixir_mutacao",)},
+        }, "items", "itemGroup.name.potion")
+
+    # óleos de lâmina
+    for cid, cat in CATEGORIAS.items():
+        nome = f"Óleo contra {cat['nome']}"
+        img = desenhar("oleo", {"1": CORES_CAT[cid], "2": sombrear(CORES_CAT[cid], 0.8), "3": sombrear(CORES_CAT[cid], 0.5),
+                                "4": "#d8e2e8", "5": "#6b4a2a"})
+        item_simples(f"oleo_{cid}", nome, img, stack=16)
+
+    # bombas arremessáveis
+    for b in BOMBAS:
+        img = desenhar("bomba", {"1": b["cor"], "2": "#8a6a3a", "3": sombrear(b["cor"], 0.6), "4": sombrear(b["cor"], 1.4),
+                                 "5": "#ffcc33"})
+        registrar_item(b["id"], b["nome"], img, {
+            "minecraft:max_stack_size": {"value": 16},
+            "minecraft:throwable": {"do_swing_animation": True, "launch_power_scale": 1.0, "max_launch_power": 1.0},
+            "minecraft:projectile": {"projectile_entity": f"{NS}:projetil_{b['id']}", "minimum_critical_power": 1.0},
+        }, "equipment")
+
+    # troféus (mão secundária)
+    for tid, t in TROFEUS.items():
+        img = desenhar("trofeu", cores_de(t["cor"], {"2": "#6b4a2a", "3": "#3d2a18", "4": "#c9a26b", "5": "#ffffff"}))
+        item_simples(tid, t["nome"], img, stack=1, extra={"minecraft:allow_off_hand": {"value": True}, "minecraft:glint": {"value": True}})
+
+    # rituais de invocação de chefes
+    for rid, r in RITUAIS.items():
+        img = desenhar("ritual", cores_de(r["cor"], {"2": "#5a4630", "3": "#33261a", "4": "#ffffff"}))
+        item_simples(rid, r["nome"], img, stack=1, extra={"minecraft:glint": {"value": True}})
+
+    # ferramentas do caçador
+    item_simples("diario", "Diário do Caçador", desenhar("livro", {"1": "#6b3f22", "2": "#3b2213", "3": "#d8dee8",
+                                                                   "4": "#e8dcc0", "5": "#c9a26b"}),
+                 stack=1, cat="equipment")
+    item_simples("gravura_runas", "Gravura de Runas", desenhar("runa", {"1": "#6a6d74", "2": "#3d3f45", "3": "#4fe3ff"}),
+                 stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
+    for esc in ESCOLAS:
+        c1, c2, c3 = esc["cores"]
+        img = desenhar("medalhao", {"1": c2, "2": "#9aa3b2", "3": c3, "4": "#d8dee8", "5": "#c9ced6"})
+        item_simples(f"medalhao_{esc['id']}", f"Medalhão da {esc['nome']}", img, stack=1, cat="equipment",
+                     extra={"minecraft:allow_off_hand": {"value": True}})
+
+    gerar_armas()
+    gerar_armaduras()
+
+
+def espada(iid, nome, dano, dur, lamina, guarda, cabo, reparo):
+    img = desenhar("espada", {"1": lamina, "2": sombrear(lamina, 0.7), "3": guarda, "4": sombrear(lamina, 1.25),
+                              "5": cabo})
+    registrar_item(iid, nome, img, {
+        "minecraft:max_stack_size": {"value": 1},
+        "minecraft:hand_equipped": {"value": True},
+        "minecraft:damage": {"value": dano},
+        "minecraft:durability": {"max_durability": dur},
+        "minecraft:enchantable": {"slot": "sword", "value": 14},
+        "minecraft:can_destroy_in_creative": {"value": False},
+        "minecraft:repairable": {"repair_items": [{"items": [reparo], "repair_amount": "context.other->query.max_durability * 0.25"}]},
+        "minecraft:tags": {"tags": ["minecraft:is_sword", "sp:espada"] + (["sp:prata"] if "prata" in iid else [])},
+    }, "equipment", "itemGroup.name.sword")
+
+
+def gerar_armas():
+    espada("espada_aco", "Espada de Aço do Caçador", 7, 750, "#aeb6c2", "#4a4a52", "#5b3a22", "minecraft:iron_ingot")
+    espada("espada_prata", "Espada de Prata do Caçador", 5, 600, "#e6ebf2", "#8a8f99", "#3a2a40", "sp:lingote_prata")
+    for esc in ESCOLAS:
+        c1, c2, c3 = esc["cores"]
+        espada(f"espada_aco_{esc['id']}", f"Espada de Aço — {esc['nome']}", 8, 1200, "#b8c0cc", c3, c1, "minecraft:iron_ingot")
+        espada(f"espada_prata_{esc['id']}", f"Espada de Prata — {esc['nome']}", 6, 1000, "#f0f4fa", c3, c1, "sp:lingote_prata")
+
+
+PECAS = [
+    ("capacete", "Capacete", "slot.armor.head", "armor_head", "geometry.player.armor.helmet",
+     "variable.helmet_layer_visible = 0.0;", 0, 1),
+    ("peitoral", "Peitoral", "slot.armor.chest", "armor_torso", "geometry.player.armor.chestplate",
+     "variable.chest_layer_visible = 0.0;", 1, 1),
+    ("calcas", "Calças", "slot.armor.legs", "armor_legs", "geometry.player.armor.leggings",
+     "variable.leg_layer_visible = 0.0;", 2, 2),
+    ("botas", "Botas", "slot.armor.feet", "armor_feet", "geometry.player.armor.boots",
+     "variable.boot_layer_visible = 0.0;", 3, 1),
+]
+
+
+def gerar_armaduras():
+    for esc in ESCOLAS:
+        c1, c2, c3 = esc["cores"]
+        for camada in (1, 2):
+            salvar_png(icones.camada_armadura(esc["cores"], camada),
+                       os.path.join(RP, "textures", "models", "armor", f"sp_{esc['id']}_{camada}.png"))
+        for peca, nome, slot, ench, geo, setup, idx, camada in PECAS:
+            iid = f"{peca}_{esc['id']}"
+            img = desenhar(peca, {"1": c2, "2": c1, "3": c3, "4": sombrear(c2, 1.4)})
+            dur = {"capacete": 300, "peitoral": 440, "calcas": 410, "botas": 360}[peca]
+            if esc["id"] == "javali":
+                dur = int(dur * 1.3)
+            registrar_item(iid, f"{nome} da {esc['nome']}", img, {
+                "minecraft:max_stack_size": {"value": 1},
+                "minecraft:wearable": {"slot": slot, "protection": esc["protecao"][idx]},
+                "minecraft:durability": {"max_durability": dur},
+                "minecraft:enchantable": {"slot": ench, "value": 12},
+                "minecraft:repairable": {"repair_items": [{"items": ["minecraft:iron_ingot", "minecraft:leather"],
+                                                           "repair_amount": "context.other->query.max_durability * 0.25"}]},
+                "minecraft:tags": {"tags": ["minecraft:is_armor", f"sp:armadura_{esc['id']}"]},
+            }, "equipment")
+            escrever(os.path.join(RP, "attachables", f"{iid}.json"), {
+                "format_version": "1.10.0",
+                "minecraft:attachable": {
+                    "description": {
+                        "identifier": f"{NS}:{iid}",
+                        "materials": {"default": "armor", "enchanted": "armor_enchanted"},
+                        "textures": {"default": f"textures/models/armor/sp_{esc['id']}_{camada}",
+                                     "enchanted": "textures/misc/enchanted_item_glint"},
+                        "geometry": {"default": geo},
+                        "scripts": {"parent_setup": setup},
+                        "render_controllers": ["controller.render.armor"],
+                    }
+                },
+            })
+
+
+# ---------------------------------------------------------------------------
+# Blocos
+# ---------------------------------------------------------------------------
+
+def gerar_blocos():
+    salvar_png(icones.bloco_minerio(), os.path.join(RP, "textures", "blocks", NS, "minerio_prata.png"))
+    salvar_png(icones.bloco_bancada("topo"), os.path.join(RP, "textures", "blocks", NS, "bancada_topo.png"))
+    salvar_png(icones.bloco_bancada("lado"), os.path.join(RP, "textures", "blocks", NS, "bancada_lado.png"))
+    TERRAIN_TEX["sp_minerio_prata"] = {"textures": "textures/blocks/sp/minerio_prata"}
+    TERRAIN_TEX["sp_bancada_topo"] = {"textures": "textures/blocks/sp/bancada_topo"}
+    TERRAIN_TEX["sp_bancada_lado"] = {"textures": "textures/blocks/sp/bancada_lado"}
+
+    escrever(os.path.join(BP, "blocks", "minerio_prata.json"), {
+        "format_version": FMT_BLOCO,
+        "minecraft:block": {
+            "description": {"identifier": "sp:minerio_prata",
+                            "menu_category": {"category": "nature", "group": "itemGroup.name.ore"}},
+            "components": {
+                "minecraft:display_name": "Minério de Prata",
+                "minecraft:destructible_by_mining": {"seconds_to_destroy": 3.0},
+                "minecraft:destructible_by_explosion": {"explosion_resistance": 3},
+                "minecraft:loot": "loot_tables/blocks/minerio_prata.json",
+                "minecraft:map_color": "#9aa3b2",
+                "minecraft:material_instances": {"*": {"texture": "sp_minerio_prata", "render_method": "opaque"}},
+            },
+        },
+    })
+    escrever(os.path.join(BP, "blocks", "bancada_alquimia.json"), {
+        "format_version": FMT_BLOCO,
+        "minecraft:block": {
+            "description": {"identifier": "sp:bancada_alquimia",
+                            "menu_category": {"category": "items"}},
+            "components": {
+                "minecraft:display_name": "Bancada de Alquimia",
+                "minecraft:destructible_by_mining": {"seconds_to_destroy": 2.0},
+                "minecraft:destructible_by_explosion": {"explosion_resistance": 3},
+                "minecraft:crafting_table": {"crafting_tags": ["sp_alquimia"], "table_name": "Bancada de Alquimia"},
+                "minecraft:map_color": "#6b4a2a",
+                "minecraft:material_instances": {
+                    "*": {"texture": "sp_bancada_lado", "render_method": "opaque"},
+                    "up": {"texture": "sp_bancada_topo", "render_method": "opaque"},
+                },
+            },
+        },
+    })
+    escrever(os.path.join(BP, "loot_tables", "blocks", "minerio_prata.json"), {
+        "pools": [{"rolls": 1, "entries": [{"type": "item", "name": "sp:prata_bruta", "weight": 1,
+                                            "functions": [{"function": "set_count", "count": {"min": 1, "max": 2}}]}]}]
+    })
+    escrever(os.path.join(RP, "blocks.json"), {
+        "format_version": [1, 1, 0],
+        "sp:minerio_prata": {"sound": "stone"},
+        "sp:bancada_alquimia": {"sound": "wood"},
+    })
+    # geração do minério no mundo
+    escrever(os.path.join(BP, "features", "minerio_prata_feature.json"), {
+        "format_version": "1.13.0",
+        "minecraft:ore_feature": {
+            "description": {"identifier": "sp:minerio_prata_feature"},
+            "count": 6,
+            "replace_rules": [{"places_block": "sp:minerio_prata",
+                               "may_replace": ["minecraft:stone", "minecraft:granite", "minecraft:diorite",
+                                               "minecraft:andesite", "minecraft:deepslate", "minecraft:tuff"]}],
+        },
+    })
+    escrever(os.path.join(BP, "feature_rules", "minerio_prata_regra.json"), {
+        "format_version": "1.13.0",
+        "minecraft:feature_rules": {
+            "description": {"identifier": "sp:minerio_prata_regra", "places_feature": "sp:minerio_prata_feature"},
+            "conditions": {
+                "placement_pass": "underground_pass",
+                "minecraft:biome_filter": [{"test": "has_biome_tag", "operator": "==", "value": "overworld"}],
+            },
+            "distribution": {
+                "iterations": 8,
+                "coordinate_eval_order": "zyx",
+                "x": {"distribution": "uniform", "extent": [0, 16]},
+                "y": {"distribution": "uniform", "extent": [-48, 48]},
+                "z": {"distribution": "uniform", "extent": [0, 16]},
+            },
+        },
+    })
+
+
+# ---------------------------------------------------------------------------
+# Receitas
+# ---------------------------------------------------------------------------
+
+def _k(item):
+    if item.startswith("tag:"):
+        return {"tag": item[4:]}
+    return {"item": item}
+
+
+def receita_shaped(rid, padrao, chave, resultado, qtd=1, tags=("crafting_table",)):
+    escrever(os.path.join(BP, "recipes", f"{rid}.json"), {
+        "format_version": "1.20.30",
+        "minecraft:recipe_shaped": {
+            "description": {"identifier": f"sp:{rid}"},
+            "tags": list(tags),
+            "pattern": padrao,
+            "key": {k: _k(v) for k, v in chave.items()},
+            "result": {"item": resultado, "count": qtd},
+            "unlock": [_k(list(chave.values())[0])],
+        },
+    })
+
+
+def receita_shapeless(rid, ingredientes, resultado, qtd=1, tags=("crafting_table",)):
+    escrever(os.path.join(BP, "recipes", f"{rid}.json"), {
+        "format_version": "1.20.30",
+        "minecraft:recipe_shapeless": {
+            "description": {"identifier": f"sp:{rid}"},
+            "tags": list(tags),
+            "ingredients": [_k(i) for i in ingredientes],
+            "result": {"item": resultado, "count": qtd},
+            "unlock": [_k(ingredientes[-1])],
+        },
+    })
+
+
+RECEITAS_TXT = []  # para o README
+
+
+def gerar_receitas():
+    ALQ = ("sp_alquimia",)
+    escrever(os.path.join(BP, "recipes", "fundir_prata.json"), {
+        "format_version": "1.20.10",
+        "minecraft:recipe_furnace": {
+            "description": {"identifier": "sp:fundir_prata"},
+            "tags": ["furnace", "blast_furnace"],
+            "input": "sp:prata_bruta",
+            "output": "sp:lingote_prata",
+        },
+    })
+    RECEITAS_TXT.append(("Lingote de Prata", "Fornalha: Prata Bruta"))
+    receita_shaped("bancada_alquimia", ["GBG", "PPP", "P P"],
+                   {"G": "minecraft:glass_bottle", "B": "minecraft:brewing_stand", "P": "tag:minecraft:planks"},
+                   "sp:bancada_alquimia")
+    RECEITAS_TXT.append(("Bancada de Alquimia", "Garrafa + Suporte de Poções + Garrafa / 3 Tábuas / Tábua _ Tábua"))
+    receita_shapeless("diario", ["minecraft:book", "minecraft:feather", "minecraft:ink_sac"], "sp:diario")
+    RECEITAS_TXT.append(("Diário do Caçador", "Livro + Pena + Bolsa de Tinta"))
+    receita_shaped("gravura_runas", [" A ", "ASA", " A "], {"A": "minecraft:amethyst_shard", "S": "sp:lingote_prata"},
+                   "sp:gravura_runas")
+    RECEITAS_TXT.append(("Gravura de Runas", "Lingote de Prata cercado por 4 Fragmentos de Ametista (em cruz)"))
+    receita_shaped("espada_aco", ["  I", " I ", "S  "], {"I": "minecraft:iron_ingot", "S": "minecraft:stick"},
+                   "sp:espada_aco")
+    receita_shaped("espada_prata", ["  I", " I ", "S  "], {"I": "sp:lingote_prata", "S": "minecraft:stick"},
+                   "sp:espada_prata")
+    RECEITAS_TXT.append(("Espadas do Caçador", "Diagonal: 2 Lingotes (Ferro ou Prata) + Graveto"))
+
+    for esc in ESCOLAS:
+        e = esc["emblema"]
+        i = esc["id"]
+        receita_shapeless(f"espada_aco_{i}", ["sp:espada_aco", e, e, "minecraft:diamond"], f"sp:espada_aco_{i}")
+        receita_shapeless(f"espada_prata_{i}", ["sp:espada_prata", e, e, "sp:lingote_prata", "sp:lingote_prata"],
+                          f"sp:espada_prata_{i}")
+        chave = {"I": "minecraft:iron_ingot", "L": "minecraft:leather", "E": e}
+        receita_shaped(f"capacete_{i}", ["IEI", "L L"], chave, f"sp:capacete_{i}")
+        receita_shaped(f"peitoral_{i}", ["L L", "IEI", "ILI"], chave, f"sp:peitoral_{i}")
+        receita_shaped(f"calcas_{i}", ["IEI", "L L", "L L"], chave, f"sp:calcas_{i}")
+        receita_shaped(f"botas_{i}", ["I I", "E E"], {"I": "minecraft:iron_ingot", "E": e}, f"sp:botas_{i}")
+        receita_shaped(f"medalhao_{i}", [" C ", "SES", " S "],
+                       {"C": "minecraft:chain", "S": "sp:lingote_prata", "E": e}, f"sp:medalhao_{i}")
+    RECEITAS_TXT.append(("Equipamento de escola", "Usa o emblema da escola (ver tabela das escolas) + ferro/couro"))
+
+    for el in ELIXIRES:
+        receita_shapeless(el["id"], ["minecraft:glass_bottle"] + el["receita"], f"sp:{el['id']}", tags=ALQ)
+    for cid, cat in CATEGORIAS.items():
+        receita_shapeless(f"oleo_{cid}", ["minecraft:glass_bottle", f"sp:{cat['parte']}", "minecraft:bone_meal"],
+                          f"sp:oleo_{cid}", tags=ALQ)
+    for b in BOMBAS:
+        receita_shapeless(b["id"], b["receita"], f"sp:{b['id']}", qtd=b["qtd"], tags=ALQ)
+    for rid, r in RITUAIS.items():
+        receita_shapeless(rid, r["receita"], f"sp:{rid}", tags=ALQ)
+
+
+# ---------------------------------------------------------------------------
+# Monstros
+# ---------------------------------------------------------------------------
+
+SONS = {
+    "zombie": ("mob.zombie.say", "mob.zombie.hurt", "mob.zombie.death", "mob.zombie.step"),
+    "drowned": ("mob.drowned.say", "mob.drowned.hurt", "mob.drowned.death", "mob.drowned.step"),
+    "witch": ("mob.witch.ambient", "mob.witch.hurt", "mob.witch.death", None),
+    "vex": ("mob.vex.ambient", "mob.vex.hurt", "mob.vex.death", None),
+    "ghast": ("mob.ghast.moan", "mob.ghast.scream", "mob.ghast.death", None),
+    "wolf": ("mob.wolf.growl", "mob.wolf.hurt", "mob.wolf.death", "mob.wolf.step"),
+    "phantom": ("mob.phantom.idle", "mob.phantom.hurt", "mob.phantom.death", None),
+    "parrot": ("mob.parrot.idle", "mob.parrot.hurt", "mob.parrot.death", None),
+    "hoglin": ("mob.hoglin.ambient", "mob.hoglin.hurt", "mob.hoglin.death", "mob.hoglin.step"),
+    "spider": ("mob.spider.say", "mob.spider.say", "mob.spider.death", "mob.spider.step"),
+    "vindicator": ("mob.vindicator.idle", "mob.vindicator.hurt", "mob.vindicator.death", None),
+    "ravager": ("mob.ravager.ambient", "mob.ravager.hurt", "mob.ravager.death", "mob.ravager.step"),
+    "irongolem": (None, "mob.irongolem.hit", "mob.irongolem.death", "mob.irongolem.walk"),
+    "blaze": ("mob.blaze.breathe", "mob.blaze.hit", "mob.blaze.death", None),
+    "bat": ("mob.bat.idle", "mob.bat.hurt", "mob.bat.death", None),
+    "evoker": ("mob.evocation_illager.ambient", "mob.evocation_illager.hurt", "mob.evocation_illager.death", None),
+    "enderdragon": ("mob.enderdragon.growl", "mob.enderdragon.hit", "mob.enderdragon.death", None),
+}
+
+BIOMAS_PT = {
+    "forest": "florestas", "plains": "planícies", "swamp": "pântanos", "taiga": "taigas", "river": "rios",
+    "mangrove_swamp": "manguezais", "roofed": "florestas escuras", "savanna": "savanas", "cold": "terras frias",
+    "frozen": "terras congeladas", "mountains": "montanhas", "extreme_hills": "colinas", "stone_beach": "costões",
+    "beach": "praias", "ocean": "oceanos", "jungle": "selvas", "mesa": "badlands", "desert": "desertos",
+    "birch": "bosques de bétulas", "nether": "o Nether", "overworld": "cavernas",
+}
+
+ANIM = {}
+
+
+def animacoes():
+    d = "q.modified_distance_moved * 38.17"
+    s = "q.modified_move_speed"
+    A = {
+        "animation.sp.look": {"loop": True, "bones": {"head": {"rotation": ["q.target_x_rotation", "q.target_y_rotation", 0]}}},
+        "animation.sp.biped.walk": {"loop": True, "bones": {
+            "leg_r": {"rotation": [f"math.cos({d}) * 40 * {s}", 0, 0]},
+            "leg_l": {"rotation": [f"-math.cos({d}) * 40 * {s}", 0, 0]},
+            "arm_r": {"rotation": [f"-math.cos({d}) * 30 * {s}", 0, 0]},
+            "arm_l": {"rotation": [f"math.cos({d}) * 30 * {s}", 0, 0]},
+        }},
+        "animation.sp.biped.idle": {"loop": True, "bones": {
+            "arm_r": {"rotation": [0, 0, "math.sin(q.life_time * 60) * 3 + 3"]},
+            "arm_l": {"rotation": [0, 0, "-math.sin(q.life_time * 60) * 3 - 3"]},
+        }},
+        "animation.sp.biped.attack": {"loop": True, "bones": {
+            "arm_r": {"rotation": ["math.sin(v.attack_time * 180.0) * -90.0", 0, 0]},
+            "arm_l": {"rotation": ["math.sin(v.attack_time * 180.0) * -60.0", 0, 0]},
+        }},
+        "animation.sp.quad.walk": {"loop": True, "bones": {
+            "leg_fr": {"rotation": [f"math.cos({d}) * 35 * {s}", 0, 0]},
+            "leg_bl": {"rotation": [f"math.cos({d}) * 35 * {s}", 0, 0]},
+            "leg_fl": {"rotation": [f"-math.cos({d}) * 35 * {s}", 0, 0]},
+            "leg_br": {"rotation": [f"-math.cos({d}) * 35 * {s}", 0, 0]},
+        }},
+        "animation.sp.quad.attack": {"loop": True, "bones": {
+            "head": {"rotation": ["math.sin(v.attack_time * 180.0) * 30.0", 0, 0]},
+        }},
+        "animation.sp.float": {"loop": True, "bones": {
+            "root": {"position": [0, "math.sin(q.life_time * 120) * 1.5 + 1", 0]},
+            "arm_r": {"rotation": ["math.sin(q.life_time * 90) * 10 - 15", 0, 0]},
+            "arm_l": {"rotation": ["-math.sin(q.life_time * 90) * 10 - 15", 0, 0]},
+        }},
+        "animation.sp.wings.h": {"loop": True, "bones": {
+            "wing_r": {"rotation": [0, 0, "math.sin(q.life_time * 540) * 35"]},
+            "wing_l": {"rotation": [0, 0, "-math.sin(q.life_time * 540) * 35"]},
+        }},
+        "animation.sp.wings.v": {"loop": True, "bones": {
+            "wing_r": {"rotation": [0, "math.sin(q.life_time * 450) * 30 - 15", 0]},
+            "wing_l": {"rotation": [0, "-math.sin(q.life_time * 450) * 30 + 15", 0]},
+        }},
+        "animation.sp.tail": {"loop": True, "bones": {
+            "tail": {"rotation": [0, "math.sin(q.life_time * 120) * 12", 0]},
+        }},
+    }
+    bones_arach = {}
+    for i in range(4):
+        for lado, sinal in (("r", 1), ("l", -1)):
+            fase = 0 if (i % 2 == 0) == (lado == "r") else 180
+            bones_arach[f"leg{i}_{lado}"] = {"rotation": [
+                0, f"math.cos({d} + {fase}) * 22 * {s} * {sinal}", f"math.max(0, math.sin({d} + {fase})) * 14 * {s} * {sinal}"]}
+    A["animation.sp.arach.walk"] = {"loop": True, "bones": bones_arach}
+    escrever(os.path.join(RP, "animations", "sp.animation.json"), {"format_version": "1.8.0", "animations": A})
+
+
+def filtro_alvos():
+    return {"any_of": [
+        {"test": "is_family", "subject": "other", "value": "player"},
+        {"test": "is_family", "subject": "other", "value": "villager"},
+        {"test": "is_family", "subject": "other", "value": "wandering_trader"},
+        {"test": "is_family", "subject": "other", "value": "irongolem"},
+    ]}
+
+
+def entidade_bp(mon):
+    mid = mon["id"]
+    cat = mon["cat"]
+    chefe = mon.get("chefe", False)
+    voa = mon.get("voa", False)
+    anfibio = mon.get("anfibio", False)
+    fam = ["monster", "mob", "sp_monstro", f"sp_{cat}", f"sp_{mid}"]
+    if cat in ("necrofago", "espectro", "vampirico"):
+        fam.append("undead")
+    if chefe:
+        fam.append("sp_chefe")
+    if mon.get("habilidade"):
+        fam.append("sp_hab")
+    w, h = mon["caixa"]
+    c = {
+        "minecraft:type_family": {"family": fam},
+        "minecraft:health": {"value": mon["vida"], "max": mon["vida"]},
+        "minecraft:attack": {"damage": mon["dano"]},
+        "minecraft:collision_box": {"width": w, "height": h},
+        "minecraft:movement": {"value": mon["vel"]},
+        "minecraft:physics": {},
+        "minecraft:pushable": {"is_pushable": not chefe, "is_pushable_by_piston": True},
+        "minecraft:nameable": {},
+        "minecraft:jump.static": {},
+        "minecraft:follow_range": {"value": 48 if chefe else 32, "max": 64},
+        "minecraft:loot": {"table": f"loot_tables/entities/sp/{mid}.json"},
+        "minecraft:experience_reward": {"on_death": f"query.last_hit_by_player ? {max(5, mon['florins'] * 2)} : 0"},
+        "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0, "breathes_water": anfibio or voa,
+                                 "breathes_air": True},
+        "minecraft:conditional_bandwidth_optimization": {},
+        "minecraft:behavior.hurt_by_target": {"priority": 1},
+        "minecraft:behavior.nearest_attackable_target": {
+            "priority": 2, "must_see": not chefe, "reselect_targets": True,
+            "within_radius": 40 if chefe else 24,
+            "entity_types": [{"filters": filtro_alvos(), "max_dist": 40 if chefe else 24}],
+        },
+        "minecraft:behavior.look_at_player": {"priority": 7, "look_distance": 8, "probability": 0.02},
+        "minecraft:behavior.random_look_around": {"priority": 8},
+    }
+    if mon.get("kb"):
+        c["minecraft:knockback_resistance"] = {"value": mon["kb"]}
+    if mon.get("fogo"):
+        c["minecraft:fire_immune"] = {}
+    else:
+        c["minecraft:hurt_on_condition"] = {"damage_conditions": [{
+            "filters": {"test": "in_lava", "subject": "self", "operator": "==", "value": True},
+            "cause": "lava", "damage_per_tick": 4}]}
+    if mon.get("queima_sol"):
+        c["minecraft:burns_in_daylight"] = {}
+    if chefe:
+        c["minecraft:boss"] = {"should_darken_sky": False, "hud_range": 60}
+        c["minecraft:persistent"] = {}
+    else:
+        c["minecraft:despawn"] = {"despawn_from_distance": {}}
+
+    # navegação
+    if voa:
+        c["minecraft:navigation.hover"] = {"can_path_over_water": True, "can_sink": False, "can_pass_doors": False,
+                                           "can_path_from_air": True, "avoid_water": True, "avoid_damage_blocks": True,
+                                           "avoid_sun": False}
+        c["minecraft:movement.hover"] = {}
+        c["minecraft:flying_speed"] = {"value": 0.10 if not chefe else 0.12}
+        c["minecraft:can_fly"] = {}
+        c["minecraft:behavior.random_hover"] = {"priority": 6, "xz_dist": 8, "y_dist": 4, "y_offset": -1,
+                                                "interval": 1, "hover_height": [1, 4]}
+    elif anfibio:
+        c["minecraft:navigation.generic"] = {"is_amphibious": True, "can_path_over_water": True, "can_swim": True,
+                                             "can_walk": True, "can_breach": True, "avoid_damage_blocks": True}
+        c["minecraft:movement.amphibious"] = {"max_turn": 15}
+        c["minecraft:underwater_movement"] = {"value": 0.08}
+        c["minecraft:behavior.random_stroll"] = {"priority": 6, "speed_multiplier": 1.0}
+    else:
+        nav = "minecraft:navigation.climb" if mon.get("escala_paredes") else "minecraft:navigation.walk"
+        c[nav] = {"can_path_over_water": True, "avoid_water": True, "avoid_damage_blocks": True}
+        c["minecraft:movement.basic"] = {}
+        if mon.get("escala_paredes"):
+            c["minecraft:can_climb"] = {}
+        c["minecraft:behavior.float"] = {"priority": 0}
+        c["minecraft:behavior.random_stroll"] = {"priority": 6, "speed_multiplier": 1.0}
+
+    # ataque
+    if mon.get("atira"):
+        c["minecraft:shooter"] = {"def": "minecraft:small_fireball"}
+        c["minecraft:behavior.ranged_attack"] = {"priority": 3, "attack_interval_min": 2.0, "attack_interval_max": 4.0,
+                                                 "attack_radius": 14.0, "speed_multiplier": 1.0}
+    else:
+        c["minecraft:behavior.melee_attack"] = {"priority": 3, "speed_multiplier": 1.25, "track_target": True,
+                                                "require_complete_path": False}
+
+    escrever(os.path.join(BP, "entities", f"{mid}.json"), {
+        "format_version": FMT_ENT,
+        "minecraft:entity": {
+            "description": {"identifier": f"sp:{mid}", "is_spawnable": True, "is_summonable": True,
+                            "is_experimental": False},
+            "components": c,
+        },
+    })
+
+
+def loot_monstro(mon):
+    cat = CATEGORIAS[mon["cat"]]
+    pools = [{
+        "rolls": 1,
+        "entries": [{"type": "item", "name": f"sp:{cat['parte']}", "weight": 1,
+                     "functions": [{"function": "set_count", "count": {"min": 1 if mon.get("chefe") else 0,
+                                                                     "max": 4 if mon.get("chefe") else 2}},
+                                   {"function": "looting_enchant", "count": {"min": 0, "max": 1}}]}],
+    }]
+    if mon.get("chefe"):
+        pools.append({"rolls": 1, "entries": [{"type": "item", "name": f"sp:{mon['trofeu']}", "weight": 1}]})
+        pools.append({"rolls": 1, "entries": [{"type": "item", "name": "sp:mutageno", "weight": 1,
+                                               "functions": [{"function": "set_count", "count": {"min": 1, "max": 2}}]}]})
+    else:
+        pools.append({"rolls": 1, "conditions": [{"condition": "killed_by_player"},
+                                                 {"condition": "random_chance_with_looting", "chance": 0.02,
+                                                  "looting_multiplier": 0.01}],
+                      "entries": [{"type": "item", "name": "sp:mutageno", "weight": 1}]})
+    escrever(os.path.join(BP, "loot_tables", "entities", "sp", f"{mon['id']}.json"), {"pools": pools})
+
+
+def spawn_monstro(mon):
+    sp = mon.get("spawn")
+    if not sp:
+        return
+    cond = {
+        "minecraft:weight": {"default": sp["peso"]},
+        "minecraft:herd": {"min_size": sp["grupo"][0], "max_size": sp["grupo"][1]},
+        "minecraft:density_limit": {"surface": 4, "underground": 4} if not sp.get("subterraneo") else {"underground": 5},
+        "minecraft:difficulty_filter": {"min": "easy", "max": "hard"},
+    }
+    if sp.get("subterraneo"):
+        cond["minecraft:spawns_underground"] = {}
+        cond["minecraft:height_filter"] = {"min": -60, "max": 40}
+    else:
+        cond["minecraft:spawns_on_surface"] = {}
+        if sp.get("nether"):
+            cond["minecraft:spawns_underground"] = {}
+    if "luz_max" in sp:
+        cond["minecraft:brightness_filter"] = {"min": 0, "max": sp["luz_max"], "adjust_for_weather": True}
+    elif sp.get("luz_min"):
+        cond["minecraft:brightness_filter"] = {"min": sp["luz_min"], "max": 15, "adjust_for_weather": False}
+    biomas = sp["biomas"]
+    if len(biomas) == 1:
+        cond["minecraft:biome_filter"] = {"test": "has_biome_tag", "operator": "==", "value": biomas[0]}
+    else:
+        cond["minecraft:biome_filter"] = {"any_of": [{"test": "has_biome_tag", "operator": "==", "value": b} for b in biomas]}
+    escrever(os.path.join(BP, "spawn_rules", f"{mon['id']}.json"), {
+        "format_version": "1.8.0",
+        "minecraft:spawn_rules": {
+            "description": {"identifier": f"sp:{mon['id']}", "population_control": "monster"},
+            "conditions": [cond],
+        },
+    })
+
+
+def cliente_monstro(mon, geo):
+    mid = mon["id"]
+    rig = mon["rig"]
+    anims = {"look": "animation.sp.look"}
+    animate = ["look"]
+    if rig == "biped":
+        anims.update(walk="animation.sp.biped.walk", attack="animation.sp.biped.attack", idle="animation.sp.biped.idle")
+        animate += ["walk", "attack", "idle"]
+    elif rig == "quad":
+        anims.update(walk="animation.sp.quad.walk", attack="animation.sp.quad.attack")
+        animate += ["walk", "attack"]
+    elif rig == "arach":
+        anims.update(walk="animation.sp.arach.walk", attack="animation.sp.quad.attack")
+        animate += ["walk", "attack"]
+    elif rig == "specter":
+        anims.update(float="animation.sp.float", attack="animation.sp.biped.attack")
+        animate += ["float", "attack"]
+    if mon.get("voa") and rig != "specter":
+        if rig == "biped":
+            anims["float"] = "animation.sp.float"
+            animate.append("float")
+    P = mon.get("P", {})
+    if P.get("wings"):
+        if rig == "quad":
+            anims["wings"] = "animation.sp.wings.h"
+        else:
+            anims["wings"] = "animation.sp.wings.v"
+        animate.append("wings")
+    if P.get("tail") or P.get("cauda"):
+        anims["tail"] = "animation.sp.tail"
+        animate.append("tail")
+    alfa = mon.get("alfa", 255) < 255
+    escrever(os.path.join(RP, "entity", f"{mid}.entity.json"), {
+        "format_version": "1.10.0",
+        "minecraft:client_entity": {
+            "description": {
+                "identifier": f"sp:{mid}",
+                "materials": {"default": "entity_alphablend" if alfa else "entity_alphatest"},
+                "textures": {"default": f"textures/entity/sp/{mid}"},
+                "geometry": {"default": geo},
+                "animations": anims,
+                "scripts": {"animate": animate},
+                "render_controllers": ["controller.render.sp.padrao"],
+                "spawn_egg": {"base_color": mon["cores"][0], "overlay_color": mon["cores"][3]},
+            }
+        },
+    })
+
+
+def gerar_monstros():
+    animacoes()
+    escrever(os.path.join(RP, "render_controllers", "sp.render_controllers.json"), {
+        "format_version": "1.8.0",
+        "render_controllers": {
+            "controller.render.sp.padrao": {
+                "geometry": "Geometry.default",
+                "materials": [{"*": "Material.default"}],
+                "textures": ["Texture.default"],
+            }
+        },
+    })
+    sons = {}
+    for mon in MONSTROS:
+        m, img = modelos.gerar_monstro(mon)
+        escrever(os.path.join(RP, "models", "entity", f"{mon['id']}.geo.json"), m.geometria_json())
+        salvar_png(img, os.path.join(RP, "textures", "entity", "sp", f"{mon['id']}.png"))
+        salvar_png(modelos.preview(m, img, 4), os.path.join(PREV, f"{mon['id']}.png"))
+        entidade_bp(mon)
+        loot_monstro(mon)
+        spawn_monstro(mon)
+        cliente_monstro(mon, m.ident)
+        LANG.append(f"entity.sp:{mon['id']}.name={mon['nome']}")
+        LANG.append(f"item.spawn_egg.entity.sp:{mon['id']}.name=Invocar {mon['nome']}")
+        amb, hurt, death, step = SONS[mon["som"]]
+        ev = {}
+        if amb:
+            ev["ambient"] = amb
+        ev["hurt"] = hurt
+        ev["death"] = death
+        if step:
+            ev["step"] = {"sound": step, "volume": 0.4, "pitch": 1.0}
+        pitch = [0.6, 0.75] if mon.get("chefe") or mon["vida"] >= 80 else ([1.2, 1.4] if mon["vida"] <= 16 else [0.85, 1.05])
+        sons[f"sp:{mon['id']}"] = {"volume": 1.0, "pitch": pitch, "events": ev}
+
+    # projéteis (bombas)
+    escrever(os.path.join(RP, "models", "entity", "bomba.geo.json"), {
+        "format_version": "1.12.0",
+        "minecraft:geometry": [{
+            "description": {"identifier": "geometry.sp.bomba", "texture_width": 16, "texture_height": 16,
+                            "visible_bounds_width": 1, "visible_bounds_height": 1, "visible_bounds_offset": [0, 0.25, 0]},
+            "bones": [{"name": "root", "pivot": [0, 2, 0], "cubes": [
+                {"origin": [-2, 0, -2], "size": [4, 4, 4], "uv": [0, 0]},
+                {"origin": [-0.5, 4, -0.5], "size": [1, 2, 1], "uv": [0, 8]}]}],
+        }],
+    })
+    escrever(os.path.join(RP, "animations", "sp_bomba.animation.json"), {
+        "format_version": "1.8.0",
+        "animations": {"animation.sp.bomba.gira": {"loop": True, "bones": {
+            "root": {"rotation": ["q.life_time * 720", "q.life_time * 360", 0]}}}},
+    })
+    for b in BOMBAS:
+        eid = f"projetil_{b['id']}"
+        salvar_png(icones.textura_bomba_entidade(b["cor"]), os.path.join(RP, "textures", "entity", "sp", f"{eid}.png"))
+        escrever(os.path.join(BP, "entities", f"{eid}.json"), {
+            "format_version": FMT_ENT,
+            "minecraft:entity": {
+                "description": {"identifier": f"sp:{eid}", "is_spawnable": False, "is_summonable": True,
+                                "is_experimental": False, "runtime_identifier": "minecraft:snowball"},
+                "components": {
+                    "minecraft:collision_box": {"width": 0.25, "height": 0.25},
+                    "minecraft:projectile": {
+                        "on_hit": {"impact_damage": {"damage": 0, "knockback": False}, "remove_on_hit": {}},
+                        "power": 1.3, "gravity": 0.05, "angle_offset": 0.0, "offset": [0, -0.1, 0]},
+                    "minecraft:physics": {},
+                    "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": True},
+                    "minecraft:type_family": {"family": ["sp_bomba"]},
+                },
+            },
+        })
+        escrever(os.path.join(RP, "entity", f"{eid}.entity.json"), {
+            "format_version": "1.10.0",
+            "minecraft:client_entity": {
+                "description": {
+                    "identifier": f"sp:{eid}",
+                    "materials": {"default": "entity_alphatest"},
+                    "textures": {"default": f"textures/entity/sp/{eid}"},
+                    "geometry": {"default": "geometry.sp.bomba"},
+                    "animations": {"gira": "animation.sp.bomba.gira"},
+                    "scripts": {"animate": ["gira"]},
+                    "render_controllers": ["controller.render.sp.padrao"],
+                }
+            },
+        })
+        LANG.append(f"entity.sp:{eid}.name={b['nome']}")
+    escrever(os.path.join(RP, "sounds.json"), {"entity_sounds": {"entities": sons}})
+
+
+# ---------------------------------------------------------------------------
+# Dados para o script
+# ---------------------------------------------------------------------------
+
+def habitat(mon):
+    sp = mon.get("spawn")
+    if not sp:
+        return "Invocado por ritual (" + NOMES_ITENS.get("sp:" + mon.get("ritual", ""), "?") + ")"
+    nomes = [BIOMAS_PT.get(b, b) for b in sp["biomas"]]
+    if sp.get("subterraneo"):
+        lugar = "cavernas e subterrâneos"
+        if sp["biomas"] != ["overworld"]:
+            lugar += " (" + ", ".join(nomes) + ")"
+    else:
+        lugar = ", ".join(nomes)
+    quando = ""
+    if "luz_max" in sp and sp["luz_max"] <= 7:
+        quando = " — à noite ou no escuro"
+    elif sp.get("luz_min", 0) >= 11:
+        quando = " — de dia, sob o sol"
+    return lugar[0].upper() + lugar[1:] + quando
+
+
+def dados_script():
+    monstros = {}
+    for mon in MONSTROS:
+        cat = CATEGORIAS[mon["cat"]]
+        monstros[f"sp:{mon['id']}"] = {
+            "id": mon["id"], "nome": mon["nome"], "cat": mon["cat"], "chefe": bool(mon.get("chefe")),
+            "florins": mon["florins"], "lore": mon["lore"], "vida": mon["vida"], "dano": mon["dano"],
+            "bomba": mon.get("bomba", cat["bomba"]), "runa": mon.get("runa", cat["runa"]),
+            "habitat": habitat(mon), "ritual": mon.get("ritual"),
+        }
+    dados = {
+        "escolas": {e["id"]: {k: v for k, v in e.items() if k not in ("protecao",)} for e in ESCOLAS},
+        "ordemEscolas": [e["id"] for e in ESCOLAS],
+        "categorias": CATEGORIAS,
+        "runas": RUNAS,
+        "monstros": monstros,
+        "aoAcertar": {f"sp:{k}": v for k, v in AO_ACERTAR.items()},
+        "rouboVida": {f"sp:{k}": v for k, v in ROUBO_VIDA.items()},
+        "elixires": {f"sp:{e['id']}": {"nome": e["nome"], "efeitos": e["efeitos"], "tox": e["tox"],
+                                       "especial": e.get("especial"), "desc": e["desc"]} for e in ELIXIRES},
+        "bombas": {f"sp:projetil_{b['id']}": {"id": b["id"], "nome": b["nome"]} for b in BOMBAS},
+        "trofeus": {f"sp:{k}": v for k, v in TROFEUS.items()},
+        "rituais": {f"sp:{k}": {"nome": v["nome"], "chefe": f"sp:{v['chefe']}"} for k, v in RITUAIS.items()},
+        "loja": [{"item": i, "qtd": q, "preco": p} for i, q, p in LOJA],
+        "partes": {f"sp:{c['parte']}": cid for cid, c in CATEGORIAS.items()},
+        "nomes": NOMES_ITENS,
+    }
+    js = ("// Arquivo gerado automaticamente por ferramentas/gerar.py — não edite à mão.\n"
+          "export const DADOS = " + json.dumps(dados, ensure_ascii=False, indent=1) + ";\n")
+    escrever(os.path.join(BP, "scripts", "dados.js"), js)
+
+
+def copiar_scripts():
+    src = os.path.join(RAIZ, "src", "scripts")
+    for nome in os.listdir(src):
+        if nome.endswith(".js"):
+            shutil.copy(os.path.join(src, nome), os.path.join(BP, "scripts", nome))
+
+
+def textos():
+    cab = ["pack.name=Sangue de Prata — Caçadores de Monstros",
+           "pack.description=Addon de caçadores de monstros: escolas, runas, alquimia e bestiário."]
+    for lingua in ("pt_BR", "en_US"):
+        escrever(os.path.join(RP, "texts", f"{lingua}.lang"), "\n".join(cab + LANG) + "\n")
+        escrever(os.path.join(BP, "texts", f"{lingua}.lang"), "\n".join(cab) + "\n")
+    escrever(os.path.join(RP, "texts", "languages.json"), ["pt_BR", "en_US"])
+    escrever(os.path.join(BP, "texts", "languages.json"), ["pt_BR", "en_US"])
+    escrever(os.path.join(RP, "textures", "item_texture.json"),
+             {"resource_pack_name": "sangue_de_prata", "texture_name": "atlas.items", "texture_data": ITEM_TEX})
+    escrever(os.path.join(RP, "textures", "terrain_texture.json"),
+             {"resource_pack_name": "sangue_de_prata", "texture_name": "atlas.terrain", "padding": 8,
+              "num_mip_levels": 4, "texture_data": TERRAIN_TEX})
+
+
+def empacotar():
+    os.makedirs(DIST, exist_ok=True)
+
+    def zipar(pasta, destino, prefixo=""):
+        with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+            for base, _, arquivos in os.walk(pasta):
+                for a in sorted(arquivos):
+                    cam = os.path.join(base, a)
+                    rel = os.path.relpath(cam, pasta)
+                    z.write(cam, os.path.join(prefixo, rel))
+
+    zipar(BP, os.path.join(DIST, "SangueDePrata_BP.mcpack"))
+    zipar(RP, os.path.join(DIST, "SangueDePrata_RP.mcpack"))
+    with zipfile.ZipFile(os.path.join(DIST, "SangueDePrata.mcaddon"), "w", zipfile.ZIP_DEFLATED) as z:
+        for pasta, nome in ((BP, "SangueDePrata_BP"), (RP, "SangueDePrata_RP")):
+            for base, _, arquivos in os.walk(pasta):
+                for a in sorted(arquivos):
+                    cam = os.path.join(base, a)
+                    z.write(cam, os.path.join(nome, os.path.relpath(cam, pasta)))
+
+
+def folha_previews():
+    """Junta as pré-visualizações em uma única imagem para o README."""
+    imgs = []
+    for mon in MONSTROS:
+        im = Image.open(os.path.join(PREV, f"{mon['id']}.png"))
+        im.thumbnail((240, 200), Image.NEAREST)
+        imgs.append(im)
+    col = 4
+    lw, lh = 250, 210
+    linhas = (len(imgs) + col - 1) // col
+    folha = Image.new("RGBA", (col * lw, linhas * lh), (24, 26, 34, 255))
+    for i, im in enumerate(imgs):
+        x = (i % col) * lw + (lw - im.width) // 2
+        y = (i // col) * lh + (lh - im.height) // 2
+        folha.alpha_composite(im, (x, y))
+    folha.save(os.path.join(PREV, "_bestiario.png"))
+    # itens
+    ic = sorted(os.listdir(os.path.join(RP, "textures", "items", NS)))
+    col = 16
+    folha = Image.new("RGBA", (col * 36, ((len(ic) + col - 1) // col) * 36), (40, 42, 52, 255))
+    for i, nome in enumerate(ic):
+        im = Image.open(os.path.join(RP, "textures", "items", NS, nome)).resize((32, 32), Image.NEAREST)
+        folha.alpha_composite(im, ((i % col) * 36 + 2, (i // col) * 36 + 2))
+    folha.save(os.path.join(PREV, "_itens.png"))
+
+
+def main():
+    limpar()
+    manifestos()
+    icone_pacote()
+    gerar_itens()
+    gerar_blocos()
+    gerar_receitas()
+    gerar_monstros()
+    dados_script()
+    copiar_scripts()
+    textos()
+    folha_previews()
+    empacotar()
+    print("Itens:", len(NOMES_ITENS), "| Monstros:", len(MONSTROS))
+    print("Pacotes em", DIST)
+
+
+if __name__ == "__main__":
+    main()

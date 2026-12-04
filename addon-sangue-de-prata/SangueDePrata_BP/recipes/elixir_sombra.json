@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:elixir_sombra"
+    },
+    "tags": [
+      "sp_alquimia"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "sp:essencia_espectral"
+      },
+      {
+        "item": "minecraft:fermented_spider_eye"
+      }
+    ],
+    "result": {
+      "item": "sp:elixir_sombra",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:fermented_spider_eye"
+      }
+    ]
+  }
+}

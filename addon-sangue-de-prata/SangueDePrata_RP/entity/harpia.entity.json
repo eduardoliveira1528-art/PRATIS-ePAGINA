@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:harpia",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/harpia"
+      },
+      "geometry": {
+        "default": "geometry.sp.harpia"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "walk": "animation.sp.biped.walk",
+        "attack": "animation.sp.biped.attack",
+        "idle": "animation.sp.biped.idle",
+        "float": "animation.sp.float",
+        "wings": "animation.sp.wings.v"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "idle",
+          "float",
+          "wings"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#6a5643",
+        "overlay_color": "#ffe08a"
+      }
+    }
+  }
+}

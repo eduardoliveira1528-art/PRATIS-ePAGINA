@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:sereia",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sp/sereia"
+      },
+      "geometry": {
+        "default": "geometry.sp.sereia"
+      },
+      "animations": {
+        "look": "animation.sp.look",
+        "float": "animation.sp.float",
+        "attack": "animation.sp.biped.attack",
+        "wings": "animation.sp.wings.v"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "float",
+          "attack",
+          "wings"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.padrao"
+      ],
+      "spawn_egg": {
+        "base_color": "#3f7f8c",
+        "overlay_color": "#fff36b"
+      }
+    }
+  }
+}
