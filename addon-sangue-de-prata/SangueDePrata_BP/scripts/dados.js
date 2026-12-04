@@ -1,110 +1,705 @@
 // Arquivo gerado automaticamente por ferramentas/gerar.py — não edite à mão.
 export const DADOS = {
  "escolas": {
-  "corvo": {
-   "id": "corvo",
-   "nome": "Escola do Corvo",
-   "titulo": "Mestres das Runas",
-   "emblema": "minecraft:amethyst_shard",
-   "emblema_nome": "Fragmento de Ametista",
+  "lobo": {
+   "id": "lobo",
+   "nome": "Escola do Lobo",
+   "titulo": "Equilíbrio e Versatilidade",
+   "emblema": "minecraft:bone",
+   "emblema_nome": "Osso",
    "cores": [
-    "#23232e",
-    "#4a4a63",
-    "#9b7fd4"
+    "#24272d",
+    "#4f5560",
+    "#b8c0cc"
    ],
-   "lema": "A sombra que fala com o vento.",
-   "descricao": "Caçadores que trocaram parte da força bruta pelo domínio das runas. Têm mais Vigor, recuperam Vigor mais rápido e suas runas causam 50% mais dano.",
-   "passiva": "Vigor máximo 150 • Regeneração de Vigor +50% • Runas +50% de dano",
-   "conjunto": "Conjunto completo: regeneração de Vigor dobrada."
+   "la": "light_gray",
+   "lema": "Nem a lâmina nem o sinal: os dois, na medida certa.",
+   "descricao": "A escola mais equilibrada. Seus bruxos lutam bem com espada, runas e alquimia, e entram em fúria quando estão à beira da morte.",
+   "passiva": "+15% de dano contra monstros • Vigor máximo +25 • Elixires duram 25% mais • Adrenalina: Força e Regeneração com pouca vida",
+   "conjunto": "Conjunto completo: +25% de dano contra monstros.",
+   "fortaleza": {
+    "nome": "Bastião do Uivo Cinzento",
+    "parede": [
+     "minecraft:stone_bricks",
+     "minecraft:stonebrick"
+    ],
+    "detalhe": [
+     "minecraft:mossy_stone_bricks",
+     "minecraft:mossy_cobblestone"
+    ],
+    "piso": [
+     "minecraft:polished_andesite",
+     "minecraft:andesite"
+    ],
+    "madeira": [
+     "minecraft:spruce_planks",
+     "minecraft:planks"
+    ],
+    "tronco": [
+     "minecraft:spruce_log",
+     "minecraft:log"
+    ],
+    "telhado": [
+     "minecraft:deepslate_tiles",
+     "minecraft:cobbled_deepslate"
+    ],
+    "luz": [
+     "minecraft:lantern"
+    ],
+    "vidro": [
+     "minecraft:tinted_glass",
+     "minecraft:glass"
+    ],
+    "cerca": [
+     "minecraft:spruce_fence",
+     "minecraft:oak_fence",
+     "minecraft:fence"
+    ],
+    "extra": [
+     "minecraft:snow_layer"
+    ]
+   },
+   "sigilo": [
+    "X...X",
+    "XX.XX",
+    "XXXXX",
+    ".XXX.",
+    "..X.."
+   ],
+   "mestre": "Mestre Varek, o Grisalho",
+   "nomes": [
+    "Aldo",
+    "Teodric",
+    "Brann",
+    "Kasimir",
+    "Ulf",
+    "Doran"
+   ],
+   "cabelos": [
+    "#d8d8d8",
+    "#3a2a1e",
+    "#1a1a1a"
+   ],
+   "falas": [
+    "O equilíbrio é a arma mais afiada que um bruxo carrega.",
+    "Prata para os monstros, aço para os homens. Nunca esqueça.",
+    "O inverno aqui é longo. Treine até não sentir mais o frio.",
+    "Já cacei um grifo sozinho. Não recomendo."
+   ]
   },
-  "javali": {
-   "id": "javali",
-   "nome": "Escola do Javali",
-   "titulo": "Guardiões de Ferro",
+  "gato": {
+   "id": "gato",
+   "nome": "Escola do Gato",
+   "titulo": "Agilidade e Imprevisibilidade",
+   "emblema": "minecraft:string",
+   "emblema_nome": "Linha",
+   "cores": [
+    "#2a2216",
+    "#5e4a2c",
+    "#d9b25a"
+   ],
+   "la": "yellow",
+   "lema": "Ninguém acerta o que não consegue prever.",
+   "descricao": "Duelistas rápidos e imprevisíveis. Esquivam de golpes, saltam alto e acertam críticos devastadores. Usam armaduras leves.",
+   "passiva": "Velocidade I • Salto I • 25% de chance de crítico (dano dobrado) • 15% de chance de esquivar",
+   "conjunto": "Conjunto completo: crítico 35% e esquiva 25%.",
+   "fortaleza": {
+    "nome": "Caravançará das Dunas Douradas",
+    "parede": [
+     "minecraft:cut_sandstone",
+     "minecraft:sandstone"
+    ],
+    "detalhe": [
+     "minecraft:chiseled_sandstone",
+     "minecraft:sandstone"
+    ],
+    "piso": [
+     "minecraft:smooth_sandstone",
+     "minecraft:sandstone"
+    ],
+    "madeira": [
+     "minecraft:acacia_planks",
+     "minecraft:planks"
+    ],
+    "tronco": [
+     "minecraft:acacia_log",
+     "minecraft:log2",
+     "minecraft:log"
+    ],
+    "telhado": [
+     "minecraft:cut_red_sandstone",
+     "minecraft:red_sandstone"
+    ],
+    "luz": [
+     "minecraft:lantern"
+    ],
+    "vidro": [
+     "minecraft:yellow_stained_glass",
+     "minecraft:glass"
+    ],
+    "cerca": [
+     "minecraft:acacia_fence",
+     "minecraft:oak_fence",
+     "minecraft:fence"
+    ],
+    "extra": []
+   },
+   "sigilo": [
+    ".XXX.",
+    "XX.XX",
+    "XX.XX",
+    "XX.XX",
+    ".XXX."
+   ],
+   "mestre": "Mestra Zahira das Dunas",
+   "nomes": [
+    "Selim",
+    "Kaya",
+    "Raed",
+    "Mirza",
+    "Tarik",
+    "Nadir"
+   ],
+   "cabelos": [
+    "#1a1410",
+    "#6b3a1e",
+    "#c9a26b"
+   ],
+   "falas": [
+    "Se o golpe vem pela esquerda, já estou à direita.",
+    "Armadura pesada é para quem não sabe se mover.",
+    "O deserto ensina paciência. E a areia ensina a não errar o passo.",
+    "Dizem que somos mercenários. Dizem muita coisa."
+   ]
+  },
+  "grifo": {
+   "id": "grifo",
+   "nome": "Escola do Grifo",
+   "titulo": "Mestres dos Sinais",
+   "emblema": "minecraft:feather",
+   "emblema_nome": "Pena",
+   "cores": [
+    "#1a2433",
+    "#36506e",
+    "#d8dde6"
+   ],
+   "la": "light_blue",
+   "lema": "A palavra certa vence a lâmina errada.",
+   "descricao": "Estudiosos das runas e das técnicas refinadas. Têm muito mais Vigor, recuperam-no depressa e suas runas são as mais poderosas.",
+   "passiva": "Vigor máximo 150 • Regeneração de Vigor +50% • Runas +50% de dano e duram mais",
+   "conjunto": "Conjunto completo: regeneração de Vigor dobrada.",
+   "fortaleza": {
+    "nome": "Cidadela das Asas Brancas",
+    "parede": [
+     "minecraft:calcite",
+     "minecraft:polished_diorite",
+     "minecraft:diorite"
+    ],
+    "detalhe": [
+     "minecraft:polished_diorite",
+     "minecraft:diorite"
+    ],
+    "piso": [
+     "minecraft:polished_andesite",
+     "minecraft:andesite"
+    ],
+    "madeira": [
+     "minecraft:birch_planks",
+     "minecraft:planks"
+    ],
+    "tronco": [
+     "minecraft:birch_log",
+     "minecraft:log"
+    ],
+    "telhado": [
+     "minecraft:blue_terracotta",
+     "minecraft:lapis_block"
+    ],
+    "luz": [
+     "minecraft:soul_lantern",
+     "minecraft:lantern"
+    ],
+    "vidro": [
+     "minecraft:light_blue_stained_glass",
+     "minecraft:glass"
+    ],
+    "cerca": [
+     "minecraft:birch_fence",
+     "minecraft:oak_fence",
+     "minecraft:fence"
+    ],
+    "extra": []
+   },
+   "sigilo": [
+    "X...X",
+    "XX.XX",
+    ".XXX.",
+    "..X..",
+    ".X.X."
+   ],
+   "mestre": "Mestre Halvard Asabranca",
+   "nomes": [
+    "Edric",
+    "Lysander",
+    "Corwin",
+    "Alaric",
+    "Ivo",
+    "Bertram"
+   ],
+   "cabelos": [
+    "#e8e0d0",
+    "#8a6a4a",
+    "#2a2018"
+   ],
+   "falas": [
+    "Uma runa mal traçada mata o próprio bruxo. Treine os gestos.",
+    "Nossa biblioteca guarda bestiários de três séculos.",
+    "O Vento derruba o grifo. O Grilhão segura o espectro.",
+    "Elegância não é vaidade: é precisão."
+   ]
+  },
+  "urso": {
+   "id": "urso",
+   "nome": "Escola do Urso",
+   "titulo": "Força Bruta e Resistência",
    "emblema": "minecraft:leather",
    "emblema_nome": "Couro",
    "cores": [
-    "#5b3a22",
-    "#8a5a33",
-    "#c9a26b"
+    "#2b1d12",
+    "#58391f",
+    "#a8743f"
    ],
+   "la": "brown",
    "lema": "Quem não recua não cai.",
-   "descricao": "Os mais resistentes dos caçadores. Usam armaduras pesadas e suportam golpes que derrubariam qualquer outro. Ganham vida extra e resistência permanentes.",
-   "passiva": "+4 corações (Vida Extra) • Resistência I • Resistência a empurrões",
-   "conjunto": "Conjunto completo: Resistência II."
+   "descricao": "Os bruxos mais resistentes. Usam armaduras pesadas e combate corpo a corpo brutal, suportando golpes que derrubariam qualquer outro.",
+   "passiva": "+4 corações (Vida Extra) • Resistência I • Armadura mais pesada",
+   "conjunto": "Conjunto completo: Resistência II.",
+   "fortaleza": {
+    "nome": "Forte da Presa Gélida",
+    "parede": [
+     "minecraft:cobblestone"
+    ],
+    "detalhe": [
+     "minecraft:mossy_cobblestone",
+     "minecraft:cobblestone"
+    ],
+    "piso": [
+     "minecraft:packed_ice",
+     "minecraft:stone"
+    ],
+    "madeira": [
+     "minecraft:dark_oak_planks",
+     "minecraft:planks"
+    ],
+    "tronco": [
+     "minecraft:dark_oak_log",
+     "minecraft:log2",
+     "minecraft:log"
+    ],
+    "telhado": [
+     "minecraft:dark_oak_planks",
+     "minecraft:planks"
+    ],
+    "luz": [
+     "minecraft:lantern"
+    ],
+    "vidro": [
+     "minecraft:glass"
+    ],
+    "cerca": [
+     "minecraft:dark_oak_fence",
+     "minecraft:oak_fence",
+     "minecraft:fence"
+    ],
+    "extra": [
+     "minecraft:snow_layer"
+    ]
+   },
+   "sigilo": [
+    "X.X.X",
+    ".....",
+    ".XXX.",
+    "XXXXX",
+    ".XXX."
+   ],
+   "mestre": "Mestre Gorm Pele-de-Ferro",
+   "nomes": [
+    "Bjorn",
+    "Hakon",
+    "Torvald",
+    "Sigrun",
+    "Rurik",
+    "Ottar"
+   ],
+   "cabelos": [
+    "#8a3a1a",
+    "#2a1a10",
+    "#c9b08a"
+   ],
+   "falas": [
+    "Um troll me acertou uma vez. Uma vez.",
+    "Quanto mais pesada a armadura, mais leve a consciência.",
+    "Aqui nas montanhas o gelo testa os fracos antes de nós.",
+    "Lute de frente. Monstros não respeitam quem foge."
+   ]
+  },
+  "vibora": {
+   "id": "vibora",
+   "nome": "Escola da Víbora",
+   "titulo": "Furtividade e Venenos",
+   "emblema": "minecraft:spider_eye",
+   "emblema_nome": "Olho de Aranha",
+   "cores": [
+    "#121a13",
+    "#2a4026",
+    "#7fbf4a"
+   ],
+   "la": "green",
+   "lema": "Uma gota basta.",
+   "descricao": "Assassinos silenciosos. Banham as lâminas em toxinas, são imunes a veneno, ficam invisíveis ao se agachar e suas bombas causam mais dano.",
+   "passiva": "Golpes envenenam • Imune a veneno • Invisível ao se agachar • Bombas +50% de dano",
+   "conjunto": "Conjunto completo: veneno mais forte (nível II).",
+   "fortaleza": {
+    "nome": "Covil da Víbora Negra",
+    "parede": [
+     "minecraft:polished_blackstone_bricks",
+     "minecraft:blackstone",
+     "minecraft:cobblestone"
+    ],
+    "detalhe": [
+     "minecraft:cracked_polished_blackstone_bricks",
+     "minecraft:blackstone"
+    ],
+    "piso": [
+     "minecraft:blackstone",
+     "minecraft:cobblestone"
+    ],
+    "madeira": [
+     "minecraft:warped_planks",
+     "minecraft:planks"
+    ],
+    "tronco": [
+     "minecraft:warped_stem",
+     "minecraft:log"
+    ],
+    "telhado": [
+     "minecraft:green_terracotta",
+     "minecraft:blackstone"
+    ],
+    "luz": [
+     "minecraft:soul_lantern",
+     "minecraft:lantern"
+    ],
+    "vidro": [
+     "minecraft:green_stained_glass",
+     "minecraft:glass"
+    ],
+    "cerca": [
+     "minecraft:warped_fence",
+     "minecraft:oak_fence",
+     "minecraft:fence"
+    ],
+    "extra": [
+     "minecraft:web"
+    ]
+   },
+   "sigilo": [
+    ".XXX.",
+    "X....",
+    ".XXX.",
+    "....X",
+    ".XXX."
+   ],
+   "mestre": "Mestra Nyssa Presa-Negra",
+   "nomes": [
+    "Vesna",
+    "Darius",
+    "Kael",
+    "Mira",
+    "Silas",
+    "Zoran"
+   ],
+   "cabelos": [
+    "#0e0e0e",
+    "#3a4a2a",
+    "#5a2a3a"
+   ],
+   "falas": [
+    "Você não me ouviu chegar. Esse é o ponto.",
+    "Veneno é só alquimia com pressa.",
+    "Os outros nos chamam de traidores. Os monstros nos chamam de nada: estão mortos.",
+    "Agache-se nas sombras e deixe o alvo vir até você."
+   ]
+  },
+  "manticora": {
+   "id": "manticora",
+   "nome": "Escola da Mantícora",
+   "titulo": "Mestres da Alquimia",
+   "emblema": "minecraft:glowstone_dust",
+   "emblema_nome": "Pó de Pedra Luminosa",
+   "cores": [
+    "#24110d",
+    "#5e2419",
+    "#e07a3a"
+   ],
+   "la": "orange",
+   "lema": "Quem conhece o veneno conhece a cura.",
+   "descricao": "Alquimistas incomparáveis. Seus elixires duram o dobro, suportam muito mais toxicidade e enxergam no escuro.",
+   "passiva": "Elixires duram 2x • Toxicidade máxima 150 • Visão Noturna permanente",
+   "conjunto": "Conjunto completo: toxicidade se dissipa duas vezes mais rápido.",
+   "fortaleza": {
+    "nome": "Santuário das Areias Rubras",
+    "parede": [
+     "minecraft:cut_red_sandstone",
+     "minecraft:red_sandstone"
+    ],
+    "detalhe": [
+     "minecraft:mud_bricks",
+     "minecraft:red_sandstone"
+    ],
+    "piso": [
+     "minecraft:smooth_red_sandstone",
+     "minecraft:red_sandstone"
+    ],
+    "madeira": [
+     "minecraft:crimson_planks",
+     "minecraft:planks"
+    ],
+    "tronco": [
+     "minecraft:crimson_stem",
+     "minecraft:log"
+    ],
+    "telhado": [
+     "minecraft:red_nether_brick",
+     "minecraft:nether_brick"
+    ],
+    "luz": [
+     "minecraft:lantern"
+    ],
+    "vidro": [
+     "minecraft:orange_stained_glass",
+     "minecraft:glass"
+    ],
+    "cerca": [
+     "minecraft:crimson_fence",
+     "minecraft:oak_fence",
+     "minecraft:fence"
+    ],
+    "extra": []
+   },
+   "sigilo": [
+    "..XX.",
+    "....X",
+    "..XX.",
+    ".X...",
+    "XXX.."
+   ],
+   "mestre": "Mestre Azrael, o Rubro",
+   "nomes": [
+    "Faris",
+    "Iskander",
+    "Leyla",
+    "Omar",
+    "Samir",
+    "Yara"
+   ],
+   "cabelos": [
+    "#1a0e0a",
+    "#7a2a12",
+    "#d8c0a0"
+   ],
+   "falas": [
+    "Cada frasco é uma pergunta. A resposta vem na batalha.",
+    "Já bebi três elixires de uma vez. Não sobrou memória do dia.",
+    "Nossos laboratórios guardam receitas que nem os magos conhecem.",
+    "Respeite a toxicidade, ou ela não vai respeitar você."
+   ]
+  },
+  "garca": {
+   "id": "garca",
+   "nome": "Escola da Garça",
+   "titulo": "Guardiões das Águas",
+   "emblema": "minecraft:prismarine_shard",
+   "emblema_nome": "Fragmento de Prismarinho",
+   "cores": [
+    "#13222a",
+    "#2a4e57",
+    "#9fd8d0"
+   ],
+   "la": "cyan",
+   "lema": "A água não luta contra a pedra: contorna e vence.",
+   "descricao": "Escola quase esquecida, citada em velhas crônicas. Seus bruxos caçam em rios, pântanos e costas: respiram sob a água e ferem mais necrófagos e híbridos.",
+   "passiva": "Respiração Aquática permanente • Força do Conduíte na água • +30% de dano contra necrófagos e híbridos",
+   "conjunto": "Conjunto completo: Regeneração I enquanto estiver na água.",
+   "fortaleza": {
+    "nome": "Mosteiro da Névoa sobre as Águas",
+    "parede": [
+     "minecraft:prismarine_bricks",
+     "minecraft:prismarine"
+    ],
+    "detalhe": [
+     "minecraft:dark_prismarine",
+     "minecraft:prismarine"
+    ],
+    "piso": [
+     "minecraft:mud_bricks",
+     "minecraft:stone"
+    ],
+    "madeira": [
+     "minecraft:mangrove_planks",
+     "minecraft:planks"
+    ],
+    "tronco": [
+     "minecraft:mangrove_log",
+     "minecraft:log"
+    ],
+    "telhado": [
+     "minecraft:dark_prismarine",
+     "minecraft:prismarine"
+    ],
+    "luz": [
+     "minecraft:sea_lantern",
+     "minecraft:lantern"
+    ],
+    "vidro": [
+     "minecraft:cyan_stained_glass",
+     "minecraft:glass"
+    ],
+    "cerca": [
+     "minecraft:mangrove_fence",
+     "minecraft:oak_fence",
+     "minecraft:fence"
+    ],
+    "extra": [],
+    "agua": true
+   },
+   "sigilo": [
+    "..XX.",
+    "...X.",
+    "..XX.",
+    "..X..",
+    ".X.X."
+   ],
+   "mestre": "Mestra Ilsa Águas-Calmas",
+   "nomes": [
+    "Neris",
+    "Tomas",
+    "Ondina",
+    "Lior",
+    "Marin",
+    "Coral"
+   ],
+   "cabelos": [
+    "#a8b8c0",
+    "#2a3a40",
+    "#5a4030"
+   ],
+   "falas": [
+    "Poucos lembram de nós. Os afogadores lembram.",
+    "Prenda a respiração e conte até cem. Depois, continue caçando.",
+    "A névoa esconde o mosteiro dos curiosos. E dos tolos.",
+    "Sereias cantam bonito. Corte a garganta antes do refrão."
+   ]
   },
   "lince": {
    "id": "lince",
    "nome": "Escola do Lince",
-   "titulo": "Duelistas Velozes",
+   "titulo": "Rastreadores Sombrios",
    "emblema": "minecraft:rabbit_foot",
    "emblema_nome": "Pé de Coelho",
    "cores": [
-    "#6b5a2a",
-    "#b39445",
-    "#f0d27a"
+    "#1c1822",
+    "#40374d",
+    "#c9a6e8"
    ],
-   "lema": "Golpeie antes que o monstro pisque.",
-   "descricao": "Espadachins rápidos e precisos. Movem-se mais depressa e têm chance de acertar golpes críticos devastadores.",
-   "passiva": "Velocidade I • Salto I • 25% de chance de golpe crítico (dano dobrado)",
-   "conjunto": "Conjunto completo: chance de crítico sobe para 35%."
-  },
-  "escorpiao": {
-   "id": "escorpiao",
-   "nome": "Escola do Escorpião",
-   "titulo": "Lâminas Venenosas",
-   "emblema": "minecraft:spider_eye",
-   "emblema_nome": "Olho de Aranha",
-   "cores": [
-    "#1f3a24",
-    "#3f6b3a",
-    "#a6d65a"
-   ],
-   "lema": "Uma gota basta.",
-   "descricao": "Caçadores que banham as lâminas em toxinas. Envenenam o que tocam, são imunes a veneno e suas bombas causam mais dano.",
-   "passiva": "Golpes envenenam • Imunidade a veneno • Bombas +50% de dano",
-   "conjunto": "Conjunto completo: veneno mais forte (nível II)."
-  },
-  "coruja": {
-   "id": "coruja",
-   "nome": "Escola da Coruja",
-   "titulo": "Alquimistas da Noite",
-   "emblema": "minecraft:feather",
-   "emblema_nome": "Pena",
-   "cores": [
-    "#3a3440",
-    "#6e6477",
-    "#e0c46a"
-   ],
-   "lema": "Quem conhece o veneno conhece a cura.",
-   "descricao": "Mestres da alquimia. Seus elixires duram o dobro, suportam muito mais toxicidade e enxergam no escuro como as corujas.",
-   "passiva": "Elixires duram 2x • Toxicidade máxima 150 • Visão Noturna permanente",
-   "conjunto": "Conjunto completo: toxicidade se dissipa duas vezes mais rápido."
-  },
-  "cervo": {
-   "id": "cervo",
-   "nome": "Escola do Cervo",
-   "titulo": "Rastreadores",
-   "emblema": "minecraft:bone",
-   "emblema_nome": "Osso",
-   "cores": [
-    "#2e4a3a",
-    "#56785e",
-    "#d9c9a0"
-   ],
+   "la": "purple",
    "lema": "Toda trilha termina em um monstro.",
-   "descricao": "Rastreadores incansáveis. Causam mais dano a monstros e seus medalhões sentem criaturas a uma distância muito maior.",
-   "passiva": "+30% de dano contra monstros • Medalhão com alcance dobrado (32 blocos)",
-   "conjunto": "Conjunto completo: bônus contra monstros sobe para +50%."
+   "descricao": "A escola mais jovem, formada por rastreadores implacáveis. Causam mais dano a monstros, enxergam no escuro ao se agachar e sentem criaturas de muito longe.",
+   "passiva": "+30% de dano contra monstros • Colar com alcance de 32 blocos • Visão Noturna ao se agachar",
+   "conjunto": "Conjunto completo: bônus contra monstros sobe para +50%.",
+   "fortaleza": {
+    "nome": "Refúgio da Floresta Sombria",
+    "parede": [
+     "minecraft:deepslate_bricks",
+     "minecraft:cobbled_deepslate",
+     "minecraft:cobblestone"
+    ],
+    "detalhe": [
+     "minecraft:cracked_deepslate_bricks",
+     "minecraft:cobbled_deepslate"
+    ],
+    "piso": [
+     "minecraft:moss_block",
+     "minecraft:cobblestone"
+    ],
+    "madeira": [
+     "minecraft:dark_oak_planks",
+     "minecraft:planks"
+    ],
+    "tronco": [
+     "minecraft:dark_oak_log",
+     "minecraft:log2",
+     "minecraft:log"
+    ],
+    "telhado": [
+     "minecraft:deepslate_tiles",
+     "minecraft:cobbled_deepslate"
+    ],
+    "luz": [
+     "minecraft:soul_lantern",
+     "minecraft:lantern"
+    ],
+    "vidro": [
+     "minecraft:tinted_glass",
+     "minecraft:glass"
+    ],
+    "cerca": [
+     "minecraft:dark_oak_fence",
+     "minecraft:oak_fence",
+     "minecraft:fence"
+    ],
+    "extra": [
+     "minecraft:moss_carpet"
+    ]
+   },
+   "sigilo": [
+    "X...X",
+    "XX.XX",
+    "X.X.X",
+    "XXXXX",
+    ".X.X."
+   ],
+   "mestre": "Mestre Orvan Olhos-de-Sombra",
+   "nomes": [
+    "Kira",
+    "Dmitri",
+    "Sorin",
+    "Elka",
+    "Vadim",
+    "Rhea"
+   ],
+   "cabelos": [
+    "#2a2a2a",
+    "#b0a090",
+    "#4a2a1a"
+   ],
+   "falas": [
+    "Somos a escola mais nova. Também a que menos erra o alvo.",
+    "Siga as pegadas, o cheiro, o silêncio dos pássaros.",
+    "Agache-se: a noite fica clara para quem sabe olhar.",
+    "Uma trilha fria ainda é uma trilha."
+   ]
   }
  },
  "ordemEscolas": [
-  "corvo",
-  "javali",
-  "lince",
-  "escorpiao",
-  "coruja",
-  "cervo"
+  "lobo",
+  "gato",
+  "grifo",
+  "urso",
+  "vibora",
+  "manticora",
+  "garca",
+  "lince"
  ],
  "categorias": {
   "necrofago": {
@@ -1027,49 +1622,193 @@ export const DADOS = {
   "sp:ritual_rainha": "Casulo da Rainha",
   "sp:diario": "Diário do Caçador",
   "sp:gravura_runas": "Gravura de Runas",
-  "sp:medalhao_corvo": "Medalhão da Escola do Corvo",
-  "sp:medalhao_javali": "Medalhão da Escola do Javali",
-  "sp:medalhao_lince": "Medalhão da Escola do Lince",
-  "sp:medalhao_escorpiao": "Medalhão da Escola do Escorpião",
-  "sp:medalhao_coruja": "Medalhão da Escola da Coruja",
-  "sp:medalhao_cervo": "Medalhão da Escola do Cervo",
+  "sp:colar_lobo": "Colar da Escola do Lobo",
+  "sp:colar_gato": "Colar da Escola do Gato",
+  "sp:colar_grifo": "Colar da Escola do Grifo",
+  "sp:colar_urso": "Colar da Escola do Urso",
+  "sp:colar_vibora": "Colar da Escola da Víbora",
+  "sp:colar_manticora": "Colar da Escola da Mantícora",
+  "sp:colar_garca": "Colar da Escola da Garça",
+  "sp:colar_lince": "Colar da Escola do Lince",
   "sp:espada_aco": "Espada de Aço do Caçador",
   "sp:espada_prata": "Espada de Prata do Caçador",
-  "sp:espada_aco_corvo": "Espada de Aço — Escola do Corvo",
-  "sp:espada_prata_corvo": "Espada de Prata — Escola do Corvo",
-  "sp:espada_aco_javali": "Espada de Aço — Escola do Javali",
-  "sp:espada_prata_javali": "Espada de Prata — Escola do Javali",
-  "sp:espada_aco_lince": "Espada de Aço — Escola do Lince",
-  "sp:espada_prata_lince": "Espada de Prata — Escola do Lince",
-  "sp:espada_aco_escorpiao": "Espada de Aço — Escola do Escorpião",
-  "sp:espada_prata_escorpiao": "Espada de Prata — Escola do Escorpião",
-  "sp:espada_aco_coruja": "Espada de Aço — Escola da Coruja",
-  "sp:espada_prata_coruja": "Espada de Prata — Escola da Coruja",
-  "sp:espada_aco_cervo": "Espada de Aço — Escola do Cervo",
-  "sp:espada_prata_cervo": "Espada de Prata — Escola do Cervo",
-  "sp:capacete_corvo": "Capacete da Escola do Corvo",
-  "sp:peitoral_corvo": "Peitoral da Escola do Corvo",
-  "sp:calcas_corvo": "Calças da Escola do Corvo",
-  "sp:botas_corvo": "Botas da Escola do Corvo",
-  "sp:capacete_javali": "Capacete da Escola do Javali",
-  "sp:peitoral_javali": "Peitoral da Escola do Javali",
-  "sp:calcas_javali": "Calças da Escola do Javali",
-  "sp:botas_javali": "Botas da Escola do Javali",
+  "sp:espada_aco_lobo": "Espada de Aço do Lobo",
+  "sp:espada_prata_lobo": "Espada de Prata do Lobo",
+  "sp:espada_aco_gato": "Espada de Aço do Gato",
+  "sp:espada_prata_gato": "Espada de Prata do Gato",
+  "sp:espada_aco_grifo": "Espada de Aço do Grifo",
+  "sp:espada_prata_grifo": "Espada de Prata do Grifo",
+  "sp:espada_aco_urso": "Espada de Aço do Urso",
+  "sp:espada_prata_urso": "Espada de Prata do Urso",
+  "sp:espada_aco_vibora": "Espada de Aço da Víbora",
+  "sp:espada_prata_vibora": "Espada de Prata da Víbora",
+  "sp:espada_aco_manticora": "Espada de Aço da Mantícora",
+  "sp:espada_prata_manticora": "Espada de Prata da Mantícora",
+  "sp:espada_aco_garca": "Espada de Aço da Garça",
+  "sp:espada_prata_garca": "Espada de Prata da Garça",
+  "sp:espada_aco_lince": "Espada de Aço do Lince",
+  "sp:espada_prata_lince": "Espada de Prata do Lince",
+  "sp:capacete_lobo": "Capacete da Escola do Lobo",
+  "sp:peitoral_lobo": "Peitoral da Escola do Lobo",
+  "sp:calcas_lobo": "Calças da Escola do Lobo",
+  "sp:botas_lobo": "Botas da Escola do Lobo",
+  "sp:capacete_gato": "Capacete da Escola do Gato",
+  "sp:peitoral_gato": "Peitoral da Escola do Gato",
+  "sp:calcas_gato": "Calças da Escola do Gato",
+  "sp:botas_gato": "Botas da Escola do Gato",
+  "sp:capacete_grifo": "Capacete da Escola do Grifo",
+  "sp:peitoral_grifo": "Peitoral da Escola do Grifo",
+  "sp:calcas_grifo": "Calças da Escola do Grifo",
+  "sp:botas_grifo": "Botas da Escola do Grifo",
+  "sp:capacete_urso": "Capacete da Escola do Urso",
+  "sp:peitoral_urso": "Peitoral da Escola do Urso",
+  "sp:calcas_urso": "Calças da Escola do Urso",
+  "sp:botas_urso": "Botas da Escola do Urso",
+  "sp:capacete_vibora": "Capacete da Escola da Víbora",
+  "sp:peitoral_vibora": "Peitoral da Escola da Víbora",
+  "sp:calcas_vibora": "Calças da Escola da Víbora",
+  "sp:botas_vibora": "Botas da Escola da Víbora",
+  "sp:capacete_manticora": "Capacete da Escola da Mantícora",
+  "sp:peitoral_manticora": "Peitoral da Escola da Mantícora",
+  "sp:calcas_manticora": "Calças da Escola da Mantícora",
+  "sp:botas_manticora": "Botas da Escola da Mantícora",
+  "sp:capacete_garca": "Capacete da Escola da Garça",
+  "sp:peitoral_garca": "Peitoral da Escola da Garça",
+  "sp:calcas_garca": "Calças da Escola da Garça",
+  "sp:botas_garca": "Botas da Escola da Garça",
   "sp:capacete_lince": "Capacete da Escola do Lince",
   "sp:peitoral_lince": "Peitoral da Escola do Lince",
   "sp:calcas_lince": "Calças da Escola do Lince",
-  "sp:botas_lince": "Botas da Escola do Lince",
-  "sp:capacete_escorpiao": "Capacete da Escola do Escorpião",
-  "sp:peitoral_escorpiao": "Peitoral da Escola do Escorpião",
-  "sp:calcas_escorpiao": "Calças da Escola do Escorpião",
-  "sp:botas_escorpiao": "Botas da Escola do Escorpião",
-  "sp:capacete_coruja": "Capacete da Escola da Coruja",
-  "sp:peitoral_coruja": "Peitoral da Escola da Coruja",
-  "sp:calcas_coruja": "Calças da Escola da Coruja",
-  "sp:botas_coruja": "Botas da Escola da Coruja",
-  "sp:capacete_cervo": "Capacete da Escola do Cervo",
-  "sp:peitoral_cervo": "Peitoral da Escola do Cervo",
-  "sp:calcas_cervo": "Calças da Escola do Cervo",
-  "sp:botas_cervo": "Botas da Escola do Cervo"
+  "sp:botas_lince": "Botas da Escola do Lince"
+ },
+ "vilas": {
+  "pantano": {
+   "nome": "Aldeia do Charco",
+   "regiao": "Pântanos Sombrios",
+   "madeira": [
+    "minecraft:mangrove_planks",
+    "minecraft:spruce_planks",
+    "minecraft:planks"
+   ],
+   "tronco": [
+    "minecraft:mangrove_log",
+    "minecraft:spruce_log",
+    "minecraft:log"
+   ],
+   "telhado": [
+    "minecraft:hay_block"
+   ],
+   "chao": [
+    "minecraft:mud",
+    "minecraft:dirt"
+   ],
+   "palafita": true
+  },
+  "gelo": {
+   "nome": "Vila dos Fiordes",
+   "regiao": "Ilhas Geladas",
+   "madeira": [
+    "minecraft:spruce_planks",
+    "minecraft:planks"
+   ],
+   "tronco": [
+    "minecraft:spruce_log",
+    "minecraft:log"
+   ],
+   "telhado": [
+    "minecraft:dark_oak_planks",
+    "minecraft:planks"
+   ],
+   "chao": [
+    "minecraft:packed_ice",
+    "minecraft:snow"
+   ],
+   "palafita": false
+  },
+  "deserto": {
+   "nome": "Oásis dos Mercadores",
+   "regiao": "Areias Ardentes",
+   "madeira": [
+    "minecraft:smooth_sandstone",
+    "minecraft:sandstone"
+   ],
+   "tronco": [
+    "minecraft:cut_sandstone",
+    "minecraft:sandstone"
+   ],
+   "telhado": [
+    "minecraft:acacia_planks",
+    "minecraft:planks"
+   ],
+   "chao": [
+    "minecraft:sandstone"
+   ],
+   "palafita": false
+  },
+  "campo": {
+   "nome": "Vila do Pomar",
+   "regiao": "Campos do Pomar",
+   "madeira": [
+    "minecraft:oak_planks",
+    "minecraft:planks"
+   ],
+   "tronco": [
+    "minecraft:oak_log",
+    "minecraft:log"
+   ],
+   "telhado": [
+    "minecraft:hay_block"
+   ],
+   "chao": [
+    "minecraft:dirt_path",
+    "minecraft:grass_path",
+    "minecraft:gravel"
+   ],
+   "palafita": false
+  },
+  "costa": {
+   "nome": "Porto dos Pescadores",
+   "regiao": "Costa das Brumas",
+   "madeira": [
+    "minecraft:birch_planks",
+    "minecraft:planks"
+   ],
+   "tronco": [
+    "minecraft:stripped_spruce_log",
+    "minecraft:spruce_log",
+    "minecraft:log"
+   ],
+   "telhado": [
+    "minecraft:blue_terracotta",
+    "minecraft:spruce_planks",
+    "minecraft:planks"
+   ],
+   "chao": [
+    "minecraft:gravel"
+   ],
+   "palafita": true
+  },
+  "floresta": {
+   "nome": "Aldeia dos Lenhadores",
+   "regiao": "Bosques Antigos",
+   "madeira": [
+    "minecraft:spruce_planks",
+    "minecraft:planks"
+   ],
+   "tronco": [
+    "minecraft:dark_oak_log",
+    "minecraft:log2",
+    "minecraft:log"
+   ],
+   "telhado": [
+    "minecraft:dark_oak_planks",
+    "minecraft:planks"
+   ],
+   "chao": [
+    "minecraft:coarse_dirt",
+    "minecraft:dirt"
+   ],
+   "palafita": false
+  }
  }
 };

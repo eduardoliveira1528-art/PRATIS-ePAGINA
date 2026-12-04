@@ -12,6 +12,9 @@
     },
     "sp_bancada_lado": {
       "textures": "textures/blocks/sp/bancada_lado"
+    },
+    "sp_quadro_avisos": {
+      "textures": "textures/blocks/sp/quadro_avisos"
     }
   }
 }

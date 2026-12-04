@@ -38,7 +38,9 @@ export function golpeJogador(p, alvo, dano) {
       mult -= 0.5;
       if (Math.random() < 0.25) avisos.push("§7A lâmina de aço atravessa a criatura... use §fprata§7!");
     }
-    if (s.escola === "cervo") mult += completo ? 0.5 : 0.3;
+    if (s.escola === "lince") mult += completo ? 0.5 : 0.3;
+    if (s.escola === "lobo") mult += completo ? 0.25 : 0.15;
+    if (s.escola === "garca" && (info.cat === "necrofago" || info.cat === "hibrido")) mult += 0.3;
     if (s.oleo && s.oleoCargas > 0 && s.oleo === info.cat) {
       mult += 0.5;
       s.oleoCargas -= 1;
@@ -53,7 +55,7 @@ export function golpeJogador(p, alvo, dano) {
     mult += 0.3;
   }
 
-  if (s.escola === "lince") {
+  if (s.escola === "gato") {
     const chance = completo ? 0.35 : 0.25;
     if (Math.random() < chance) {
       mult += 1.0;
@@ -62,7 +64,7 @@ export function golpeJogador(p, alvo, dano) {
       p.onScreenDisplay.setActionBar("§e§lGOLPE CRÍTICO!");
     }
   }
-  if (s.escola === "escorpiao" && vivo(alvo)) {
+  if (s.escola === "vibora" && vivo(alvo)) {
     efeito(alvo, "poison", 80, completo ? 1 : 0);
   }
 
@@ -99,7 +101,7 @@ export function golpeMonstro(m, alvo, dano) {
 /** @param {import("@minecraft/server").Player} p */
 export function imuneVeneno(p) {
   const s = st(p);
-  if (s.escola === "escorpiao") return true;
+  if (s.escola === "vibora") return true;
   const off = itemSecundario(p);
   return !!off && off.typeId === "sp:trofeu_rainha";
 }
@@ -126,7 +128,7 @@ function alvosEmCone(p, alcance, cosMin) {
 /** @param {import("@minecraft/server").Player} p @param {import("@minecraft/server").Entity} e */
 function danoRuna(p, s, e, base, runaId) {
   let d = base;
-  if (s.escola === "corvo") d *= 1.5;
+  if (s.escola === "grifo") d *= 1.5;
   const info = infoMonstro(e);
   if (info && info.runa === runaId) d *= 1.5;
   danoMagico(e, d, p);
@@ -186,7 +188,7 @@ export function lancarRuna(p) {
       som(dim, "mob.blaze.shoot", p.location, 1, 0.9);
       for (const e of alvosEmCone(p, 6, 0.65)) {
         try {
-          e.setOnFire(s.escola === "corvo" ? 8 : 5, true);
+          e.setOnFire(s.escola === "grifo" ? 8 : 5, true);
         } catch (err) {
           /* imune a fogo */
         }
@@ -195,7 +197,7 @@ export function lancarRuna(p) {
       break;
     }
     case "egide": {
-      const dur = s.escola === "corvo" ? 300 : 200;
+      const dur = s.escola === "grifo" ? 300 : 200;
       efeito(p, "absorption", dur, 1);
       efeito(p, "resistance", 100, 0);
       for (let i = 0; i < 8; i++) {
@@ -213,7 +215,7 @@ export function lancarRuna(p) {
       } catch (err) {
         /* usa a posição do jogador */
       }
-      armadilhas.push({ dim, loc, ate: t + (s.escola === "corvo" ? 300 : 200), dono: p });
+      armadilhas.push({ dim, loc, ate: t + (s.escola === "grifo" ? 300 : 200), dono: p });
       som(dim, "random.anvil_use", loc, 0.6, 1.6);
       break;
     }
@@ -227,7 +229,7 @@ export function lancarRuna(p) {
       }
       const info = infoMonstro(alvo);
       const fraco = info && info.runa === "encanto";
-      const dur = (fraco ? 240 : 160) * (s.escola === "corvo" ? 1.5 : 1);
+      const dur = (fraco ? 240 : 160) * (s.escola === "grifo" ? 1.5 : 1);
       efeito(alvo, "slowness", dur, fraco ? 3 : 2);
       efeito(alvo, "weakness", dur, 1);
       efeito(alvo, "blindness", dur, 0);
@@ -276,7 +278,7 @@ export function beberElixir(p, id, abrirEscolha) {
   const e = DADOS.elixires[id];
   if (!e) return;
   const s = st(p);
-  const mult = s.escola === "coruja" ? 2 : 1;
+  const mult = s.escola === "manticora" ? 2 : s.escola === "lobo" ? 1.25 : 1;
   for (const [ef, dur, amp] of e.efeitos) {
     efeito(p, ef, ef === "instant_health" ? 1 : dur * mult, amp);
   }
@@ -331,7 +333,7 @@ export function explodirBomba(tipo, dim, loc, fonte) {
   const b = DADOS.bombas[tipo];
   if (!b) return;
   let mult = 1;
-  if (fonte instanceof Player && st(fonte).escola === "escorpiao") mult = 1.5;
+  if (fonte instanceof Player && st(fonte).escola === "vibora") mult = 1.5;
   const fraco = (e) => {
     const i = infoMonstro(e);
     return i && i.bomba === b.id;

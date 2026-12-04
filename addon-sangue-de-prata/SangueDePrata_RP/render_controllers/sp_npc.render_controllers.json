@@ -1,0 +1,62 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.sp.npc1": {
+      "arrays": {
+        "textures": {
+          "Array.pele": [
+            "Texture.v0"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.pele[query.variant]"
+      ]
+    },
+    "controller.render.sp.npc2": {
+      "arrays": {
+        "textures": {
+          "Array.pele": [
+            "Texture.v0",
+            "Texture.v1"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.pele[query.variant]"
+      ]
+    },
+    "controller.render.sp.npc3": {
+      "arrays": {
+        "textures": {
+          "Array.pele": [
+            "Texture.v0",
+            "Texture.v1",
+            "Texture.v2"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.pele[query.variant]"
+      ]
+    }
+  }
+}

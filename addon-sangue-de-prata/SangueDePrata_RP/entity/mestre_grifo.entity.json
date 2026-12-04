@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:mestre_grifo",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "v0": "textures/entity/sp/npc/mestre_grifo_0"
+      },
+      "geometry": {
+        "default": "geometry.humanoid.custom"
+      },
+      "animations": {
+        "look": "animation.sp.h.look",
+        "walk": "animation.sp.h.walk",
+        "attack": "animation.sp.h.attack",
+        "idle": "animation.sp.h.idle"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.npc1"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "base_color": "#1a2433",
+        "overlay_color": "#e8e8e8"
+      }
+    }
+  }
+}

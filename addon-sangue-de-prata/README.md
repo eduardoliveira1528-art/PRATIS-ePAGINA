@@ -2,12 +2,12 @@
 ### Addon para Minecraft Bedrock (1.21.50 ou superior)
 
 Um addon de **caçador de monstros mutante**, no estilo de RPGs de fantasia sombria. Você escolhe uma
-das **6 escolas de caçadores**, usa espadas de **aço e de prata**, lança **runas mágicas**, prepara
+das **8 escolas de caçadores** (cada uma com sua fortaleza), usa espadas de **aço e de prata**, lança **runas mágicas**, prepara
 **elixires, óleos e bombas** e caça **27 monstros**. Quatro deles são **chefes**. Também há contratos e
 um bestiário que vai sendo preenchido conforme você caça.
 
 > Os nomes, os personagens e o visual são originais do addon. A inspiração está no gênero e nas mecânicas
-> (medalhão que vibra, sinais mágicos, alquimia com toxicidade, prata contra monstros e contratos),
+> (colar que vibra, sinais mágicos, alquimia com toxicidade, prata contra monstros e contratos),
 > sem copiar personagens ou artes de nenhum jogo existente.
 
 ![Bestiário](previews/_bestiario.png)
@@ -30,13 +30,15 @@ um bestiário que vai sendo preenchido conforme você caça.
 
 ## Como jogar
 
-1. **Use o Diário do Caçador** e entre em *Escolher Escola*. Ao aceitar as mutações você recebe o
-   medalhão da escola e um kit inicial com espadas de aço e de prata, a Gravura de Runas, elixires,
-   um óleo, bombas e florins.
+1. **Escolha sua escola ao entrar.** Assim que você entra no mundo aparece a tela **A Prova das Mutações**
+   com as 8 escolas. Ao aceitar, você recebe o **colar**, as **espadas de aço e de prata** e a **armadura
+   completa** da escola (já vestida), além da Gravura de Runas, elixires, um óleo, bombas e florins.
+   Em seguida você é levado até a **fortaleza da escola**, que vira seu ponto de renascimento.
+   Se fechar a tela, ela volta em alguns segundos (ou abra pelo Diário).
 2. **Espada de prata contra monstros e espada de aço contra o resto.** A prata causa +60% de dano (+2) nos
    monstros do addon. Espectros e vampiros **recebem só metade do dano** de lâminas que não sejam de prata.
-3. **O medalhão vibra.** Com ele no inventário, a barra de ação avisa quando há monstros a até 16 blocos.
-   Ao usar o medalhão, os monstros próximos aparecem destacados e listados no chat.
+3. **O colar vibra.** Com ele no inventário, a barra de ação avisa quando há monstros a até 16 blocos.
+   Ao usar o colar, os monstros próximos aparecem destacados e listados no chat.
 4. **Runas.** Com a **Gravura de Runas** na mão:
    - **usar**: lança a runa selecionada;
    - **agachar + usar**: troca a runa.
@@ -44,29 +46,74 @@ um bestiário que vai sendo preenchido conforme você caça.
 5. **Alquimia.** Construa a **Bancada de Alquimia**. Nela você prepara elixires, óleos, bombas e
    rituais com partes de monstros. Cada elixir aumenta a **Toxicidade**. Se passar do limite,
    vem a overdose (náusea e veneno).
-6. **Contratos.** No Diário, abra o *Quadro de Contratos*, aceite uma caçada e receba os florins
+6. **Contratos.** No Diário, no **Quadro de Avisos** dos povoados ou com o mestre, abra o *Quadro de Contratos*, aceite uma caçada e receba os florins
    automaticamente ao concluí-la. Os contratos mudam a cada dia do jogo.
-7. **Mercador.** Gaste florins com elixires, bombas, prata e mutágenos, ou venda partes de monstros.
+7. **Mercador.** Fale com o mercador dos povoados (ou use o Diário). Gaste florins com elixires, bombas, prata e mutágenos, ou venda partes de monstros.
 8. **Chefes.** Prepare um item de ritual e use-o: o chefe surge à sua frente depois de 3 segundos.
 
 ### Barra de ação (HUD)
-`Vigor ||||||||  Tox ||||  | Runa da Brasa | Óleo 32 (!) Medalhão vibra: 3`
+`Vigor ||||||||  Tox ||||  | Runa da Brasa | Óleo 32 (!) Colar vibra: 3`
 
 ---
 
-## As 6 escolas (classes)
+## As 8 escolas (classes)
 
 | Escola | Estilo | Passiva | Bônus do conjunto completo | Emblema (receitas) |
 |---|---|---|---|---|
-| **Corvo** | Mestres das Runas | Vigor máx. 150, Vigor regenera +50%, runas +50% de dano e duram mais | Regeneração de Vigor dobrada | Fragmento de Ametista |
-| **Javali** | Guardiões de Ferro | +4 corações, Resistência I, armadura mais pesada | Resistência II | Couro |
-| **Lince** | Duelistas Velozes | Velocidade I, Salto I, 25% de crítico (dano dobrado) | Crítico 35% | Pé de Coelho |
-| **Escorpião** | Lâminas Venenosas | Golpes envenenam, imune a veneno, bombas +50% de dano | Veneno nível II | Olho de Aranha |
-| **Coruja** | Alquimistas da Noite | Elixires duram 2x, Toxicidade máx. 150, Visão Noturna | Toxicidade cai 2x mais rápido | Pena |
-| **Cervo** | Rastreadores | +30% de dano contra monstros, medalhão com alcance de 32 blocos | +50% contra monstros | Osso |
+| **Lobo** | Equilíbrio e Versatilidade | +15% de dano contra monstros • Vigor máximo +25 • Elixires duram 25% mais • Adrenalina: Força e Regeneração com pouca vida | +25% de dano contra monstros. | Osso |
+| **Gato** | Agilidade e Imprevisibilidade | Velocidade I • Salto I • 25% de chance de crítico (dano dobrado) • 15% de chance de esquivar | crítico 35% e esquiva 25%. | Linha |
+| **Grifo** | Mestres dos Sinais | Vigor máximo 150 • Regeneração de Vigor +50% • Runas +50% de dano e duram mais | regeneração de Vigor dobrada. | Pena |
+| **Urso** | Força Bruta e Resistência | +4 corações (Vida Extra) • Resistência I • Armadura mais pesada | Resistência II. | Couro |
+| **Víbora** | Furtividade e Venenos | Golpes envenenam • Imune a veneno • Invisível ao se agachar • Bombas +50% de dano | veneno mais forte (nível II). | Olho de Aranha |
+| **Mantícora** | Mestres da Alquimia | Elixires duram 2x • Toxicidade máxima 150 • Visão Noturna permanente | toxicidade se dissipa duas vezes mais rápido. | Pó de Pedra Luminosa |
+| **Garça** | Guardiões das Águas | Respiração Aquática permanente • Força do Conduíte na água • +30% de dano contra necrófagos e híbridos | Regeneração I enquanto estiver na água. | Fragmento de Prismarinho |
+| **Lince** | Rastreadores Sombrios | +30% de dano contra monstros • Colar com alcance de 32 blocos • Visão Noturna ao se agachar | bônus contra monstros sobe para +50%. | Pé de Coelho |
 
-Cada escola tem **capacete, peitoral, calças, botas, espada de aço, espada de prata e medalhão**
-próprios. Para trocar de escola, beba o **Elixir da Mutação**.
+Cada escola tem **capacete, peitoral, calças, botas, espada de aço, espada de prata e colar** próprios,
+com cores, formato de lâmina e brasão diferentes. Para trocar de escola, beba o **Elixir da Mutação**.
+
+### Fortalezas
+Cada escola tem uma fortaleza construída na primeira vez que alguém escolhe aquela escola. As 8 ficam em
+um anel a cerca de 650 blocos do ponto de nascimento do mundo. Cada uma tem muralhas e torres no estilo
+da escola, portão com o brasão, salão principal com estandarte, biblioteca, forja, alquimia, baús com
+suprimentos, Quadro de Avisos, pátio de treino com bonecos, além de **4 bruxos da escola e o mestre**.
+
+| Escola | Fortaleza | Mestre |
+|---|---|---|
+| Escola do Lobo | **Bastião do Uivo Cinzento** | Mestre Varek, o Grisalho |
+| Escola do Gato | **Caravançará das Dunas Douradas** | Mestra Zahira das Dunas |
+| Escola do Grifo | **Cidadela das Asas Brancas** | Mestre Halvard Asabranca |
+| Escola do Urso | **Forte da Presa Gélida** | Mestre Gorm Pele-de-Ferro |
+| Escola da Víbora | **Covil da Víbora Negra** | Mestra Nyssa Presa-Negra |
+| Escola da Mantícora | **Santuário das Areias Rubras** | Mestre Azrael, o Rubro |
+| Escola da Garça | **Mosteiro da Névoa sobre as Águas** | Mestra Ilsa Águas-Calmas |
+| Escola do Lince | **Refúgio da Floresta Sombria** | Mestre Orvan Olhos-de-Sombra |
+
+- **Mestre**: lições da escola, **Arsenal** (compre peças da sua escola com florins), contratos e
+  "fazer desta fortaleza meu lar".
+- **Bruxos**: falas da escola e conselhos sobre monstros. Eles andam pelo pátio, mas não saem da fortaleza.
+- No Diário, *Minha Escola → Viajar para a Fortaleza* leva você de volta (espera de 2 minutos entre viagens).
+
+### Povoados e regiões
+Enquanto você explora, **povoados** aparecem pelo mapa (aproximadamente um a cada 300 blocos). O estilo de
+cada um depende do terreno onde ele surge:
+
+| Região | Povoado | Onde aparece |
+|---|---|---|
+| Pântanos Sombrios | Aldeia do Charco | pântanos e mangues (casas sobre palafitas) |
+| Ilhas Geladas | Vila dos Fiordes | neve e gelo |
+| Areias Ardentes | Oásis dos Mercadores | desertos |
+| Campos do Pomar | Vila do Pomar | planícies |
+| Costa das Brumas | Porto dos Pescadores | praias e litoral (palafitas) |
+| Bosques Antigos | Aldeia dos Lenhadores | florestas densas |
+
+Cada povoado tem praça com **Quadro de Avisos** (contratos), casas, aldeões, plantações e um **mercador**.
+Ao entrar em cada tipo de terreno, o nome da região aparece na tela. O *Mapa* do Diário mostra as
+coordenadas das fortalezas e do povoado conhecido mais próximo.
+
+> **Sobre biomas:** o Minecraft Bedrock não permite que addons criem biomas novos na geração do mundo.
+> Por isso as regiões usam os biomas que já existem (pântano, neve, deserto, planície, praia e floresta)
+> e o addon acrescenta nomes, povoados e monstros próprios para cada uma.
 
 ---
 
@@ -128,8 +175,9 @@ O **Bestiário** do Diário mostra cada criatura. A história, os atributos e as
 | Bombas (4) | Poeira de Prata, Incendiária, de Geada e de Estilhaços (não quebra blocos) |
 | Rituais (4) | Invocam os chefes |
 | Troféus (4) | Bônus na mão secundária |
-| Ferramentas | Diário do Caçador, Medalhões (6) |
-| Blocos | Minério de Prata, Bancada de Alquimia |
+| Ferramentas | Diário do Caçador, Colares (8) |
+| Blocos | Minério de Prata, Bancada de Alquimia, Quadro de Avisos |
+| NPCs | 8 mestres, bruxos das 8 escolas, mercador |
 
 ### Receitas principais
 - **Lingote de Prata**: funda Prata Bruta na fornalha.
@@ -137,7 +185,8 @@ O **Bestiário** do Diário mostra cada criatura. A história, os atributos e as
 - **Espadas do Caçador**: na diagonal, 2 lingotes (de ferro ou de prata) + graveto.
 - **Espadas de escola**: espada do caçador + 2 emblemas + diamante (aço) ou + 2 lingotes de prata (prata).
 - **Armaduras de escola**: ferro, couro e o emblema da escola (o livro de receitas mostra o formato).
-- **Medalhão**: corrente em cima, lingote + emblema + lingote no meio, lingote embaixo.
+- **Colar**: corrente em cima, lingote de prata + emblema + lingote de prata no meio, lingote de prata embaixo.
+- **Quadro de Avisos**: `Papel x3` / `Tábua x3` / `Graveto | _ | Graveto`.
 - **Gravura de Runas**: lingote de prata no centro com 4 fragmentos de ametista em cruz.
 - **Elixires, óleos, bombas e rituais**: receitas sem formato na **Bancada de Alquimia**
   (garrafa + ingredientes). O livro de receitas da bancada mostra todas.

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:mercador",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "v0": "textures/entity/sp/npc/mercador_0",
+        "v1": "textures/entity/sp/npc/mercador_1"
+      },
+      "geometry": {
+        "default": "geometry.humanoid.custom"
+      },
+      "animations": {
+        "look": "animation.sp.h.look",
+        "walk": "animation.sp.h.walk",
+        "attack": "animation.sp.h.attack",
+        "idle": "animation.sp.h.idle"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "walk",
+          "attack",
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.npc2"
+      ],
+      "enable_attachables": true,
+      "spawn_egg": {
+        "base_color": "#6b5a3a",
+        "overlay_color": "#e8c24a"
+      }
+    }
+  }
+}

@@ -3,7 +3,9 @@ import { world, system } from "@minecraft/server";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { DADOS } from "./dados.js";
 import { st, nivel, totalAbates, vigorMax, toxMax, nomeEscola, setCompleto } from "./estado.js";
-import { darItem, contarItem, removerItem, som } from "./util.js";
+import { darItem, contarItem, removerItem, som, dist } from "./util.js";
+import { telaEscolhaInicial, irParaFortaleza, infoFortaleza } from "./fortaleza.js";
+import { vilaMaisProxima, listaVilas } from "./vilas.js";
 
 const nome = (id) => DADOS.nomes[id] || id;
 
@@ -58,7 +60,7 @@ export function progressoContrato(p, tipo) {
 }
 
 /** @param {import("@minecraft/server").Player} p */
-async function telaContratos(p) {
+export async function telaContratos(p) {
   const s = st(p);
   const f = new ActionFormData().title("§lQuadro de Contratos");
   const lista = contratosDoDia();
@@ -111,50 +113,59 @@ async function telaContratos(p) {
 /** @param {import("@minecraft/server").Player} p */
 export async function telaEscolha(p) {
   const s = st(p);
-  if (s.escola) {
-    const e = DADOS.escolas[s.escola];
-    const f = new ActionFormData()
-      .title(e.nome)
-      .body(
-        `§l${e.titulo}§r\n§o"${e.lema}"§r\n\n${e.descricao}\n\n§ePassiva: §f${e.passiva}\n§bConjunto: §f${e.conjunto}\n\n` +
-          `§7Emblema da escola (para criar equipamento): §f${e.emblema_nome}\n\n` +
-          "§7Para trocar de escola beba o §5Elixir da Mutação§7.",
-      )
-      .button("Voltar");
-    await f.show(p);
-    return abrirDiario(p);
+  if (!s.escola) return telaEscolhaInicial(p, false);
+  const e = DADOS.escolas[s.escola];
+  const r = await new ActionFormData()
+    .title(e.nome)
+    .body(
+      `§l${e.titulo}§r\n§o"${e.lema}"§r\n\n${e.descricao}\n\n§ePassiva: §f${e.passiva}\n§bConjunto: §f${e.conjunto}\n\n` +
+        `§7Fortaleza: §f${e.fortaleza.nome}\n§7Mestre: §f${e.mestre}\n§7Emblema (para criar equipamento): §f${e.emblema_nome}\n\n` +
+        "§7Para trocar de escola beba o §5Elixir da Mutação§7.",
+    )
+    .button("Viajar para a Fortaleza")
+    .button("Voltar")
+    .show(p);
+  if (r.selection === 0) return viajar(p);
+  return abrirDiario(p);
+}
+
+const ultimaViagem = new Map();
+
+/** @param {import("@minecraft/server").Player} p */
+function viajar(p) {
+  const s = st(p);
+  if (!s.escola) return;
+  const t = ultimaViagem.get(p.id) || -99999;
+  const falta = Math.ceil((t + 2400 - system.currentTick) / 20);
+  if (falta > 0 && p.getGameMode() !== "creative") {
+    p.sendMessage(`§cVocê ainda está cansado da última viagem. Aguarde ${falta}s.`);
+    return;
   }
-  const f = new ActionFormData()
-    .title("§lA Prova das Mutações")
-    .body("Escolha a escola que treinará você. Cada escola concede mutações e técnicas diferentes.");
+  ultimaViagem.set(p.id, system.currentTick);
+  irParaFortaleza(p, s.escola, false);
+}
+
+/** @param {import("@minecraft/server").Player} p */
+async function telaMapa(p) {
+  const linhas = [];
   for (const id of DADOS.ordemEscolas) {
     const e = DADOS.escolas[id];
-    f.button(`§l${e.nome}§r\n§8${e.titulo}`);
+    const f = infoFortaleza(id);
+    linhas.push(
+      f && f.pronta
+        ? `§f${e.fortaleza.nome} §7(${e.nome}) — §e${f.x}, ${f.y}, ${f.z} §8(${Math.round(dist(p.location, f))} blocos)`
+        : `§8${e.fortaleza.nome} — ainda envolta em brumas`,
+    );
   }
-  const r = await f.show(p);
-  if (r.canceled || r.selection === undefined) return;
-  const id = DADOS.ordemEscolas[r.selection];
-  const e = DADOS.escolas[id];
-  const conf = await new MessageFormData()
-    .title(e.nome)
-    .body(`§o"${e.lema}"§r\n\n${e.descricao}\n\n§ePassiva: §f${e.passiva}\n§bConjunto: §f${e.conjunto}\n\nJuntar-se a esta escola?`)
-    .button1("Aceitar as mutações")
-    .button2("Voltar")
-    .show(p);
-  if (conf.selection !== 0) return telaEscolha(p);
-  s.escola = id;
-  s.sujo = true;
-  darItem(p, "sp:medalhao_" + id, 1);
-  if (!s.kit) {
-    s.kit = true;
-    /** @type {[string, number][]} */
-    const kit = [["sp:espada_aco", 1], ["sp:espada_prata", 1], ["sp:gravura_runas", 1], ["sp:elixir_seiva", 2],
-      ["sp:oleo_necrofago", 1], ["sp:bomba_prata", 2], ["sp:florim", 15]];
-    for (const [it, q] of kit) darItem(p, it, q);
-  }
-  p.onScreenDisplay.setTitle("§f" + e.nome, { subtitle: "§7" + e.lema, fadeInDuration: 10, stayDuration: 70, fadeOutDuration: 20 });
-  som(p.dimension, "random.totem", p.location, 0.8, 1);
-  world.sendMessage(`§7${p.name} sobreviveu às mutações e agora pertence à §f${e.nome}§7.`);
+  const v = vilaMaisProxima(p.location);
+  const total = listaVilas().length;
+  const corpo =
+    "§l§6Fortalezas§r\n" + linhas.join("\n") +
+    `\n\n§l§6Povoados conhecidos: §r§f${total}\n` +
+    (v ? `§7Mais próximo: §f${v.nome} §7(${v.regiao}) — §e${v.x}, ${v.y}, ${v.z} §8(${Math.round(v.d)} blocos)` : "§7Nenhum povoado descoberto. Explore o mundo!") +
+    "\n\n§7Regiões: Pântanos Sombrios, Ilhas Geladas, Areias Ardentes, Campos do Pomar, Costa das Brumas e Bosques Antigos.";
+  await new ActionFormData().title("§lMapa do Caçador").body(corpo).button("Voltar").show(p);
+  return abrirDiario(p);
 }
 
 // ---------------------------------------------------------------------------
@@ -216,7 +227,7 @@ async function telaCategoria(p, cat) {
 // ---------------------------------------------------------------------------
 
 /** @param {import("@minecraft/server").Player} p */
-async function telaLoja(p) {
+export async function telaLoja(p) {
   const saldo = contarItem(p, "sp:florim");
   const f = new ActionFormData().title("§lMercador Ambulante").body(`Seus florins: §e${saldo}`);
   for (const o of DADOS.loja) f.button(`§0${nome(o.item)} x${o.qtd}\n§2${o.preco} florins`);
@@ -275,10 +286,12 @@ async function telaStatus(p) {
 
 const AJUDA = [
   ["Primeiros passos",
-    "1. Escolha uma escola em §lEscola§r: você recebe o medalhão e um kit inicial.\n" +
+    "1. Ao entrar, escolha sua §lescola§r: você nasce na fortaleza dela com colar, espadas e armadura da escola.\n" +
     "2. Espadas de §fprata§r ferem muito mais os monstros; espadas de aço servem para o resto.\n" +
     "3. Monstros surgem pelo mundo conforme o bioma e a hora do dia. O Bestiário mostra onde.\n" +
-    "4. O medalhão vibra (aviso na tela) quando há monstros por perto. Use-o para localizá-los."],
+    "4. O colar vibra (aviso na tela) quando há monstros por perto. Use-o para localizá-los.\n" +
+    "5. Fale com o §6Mestre§r da fortaleza (arsenal, lições, contratos) e com os bruxos (conselhos).\n" +
+    "6. Explore: povoados surgem pelo mapa com §fQuadro de Avisos§r e mercador."],
   ["Runas e Vigor",
     "Segure a §fGravura de Runas§r:\n• Usar: lança a runa selecionada.\n• Agachar + usar: troca a runa.\n\n" +
     "Runas gastam §bVigor§r, que se recupera sozinho.\n" +
@@ -330,10 +343,11 @@ export async function abrirDiario(p) {
     .button("Bestiário")
     .button("Quadro de Contratos")
     .button("Mercador")
+    .button("Mapa: Fortalezas e Povoados")
     .button("Guia do Caçador");
   const r = await f.show(p);
   if (r.canceled || r.selection === undefined) return;
-  const telas = [telaStatus, telaEscolha, telaBestiario, telaContratos, telaLoja, telaAjuda];
+  const telas = [telaStatus, telaEscolha, telaBestiario, telaContratos, telaLoja, telaMapa, telaAjuda];
   return telas[r.selection](p);
 }
 

@@ -152,23 +152,29 @@
     "sp_gravura_runas": {
       "textures": "textures/items/sp/gravura_runas"
     },
-    "sp_medalhao_corvo": {
-      "textures": "textures/items/sp/medalhao_corvo"
+    "sp_colar_lobo": {
+      "textures": "textures/items/sp/colar_lobo"
     },
-    "sp_medalhao_javali": {
-      "textures": "textures/items/sp/medalhao_javali"
+    "sp_colar_gato": {
+      "textures": "textures/items/sp/colar_gato"
     },
-    "sp_medalhao_lince": {
-      "textures": "textures/items/sp/medalhao_lince"
+    "sp_colar_grifo": {
+      "textures": "textures/items/sp/colar_grifo"
     },
-    "sp_medalhao_escorpiao": {
-      "textures": "textures/items/sp/medalhao_escorpiao"
+    "sp_colar_urso": {
+      "textures": "textures/items/sp/colar_urso"
     },
-    "sp_medalhao_coruja": {
-      "textures": "textures/items/sp/medalhao_coruja"
+    "sp_colar_vibora": {
+      "textures": "textures/items/sp/colar_vibora"
     },
-    "sp_medalhao_cervo": {
-      "textures": "textures/items/sp/medalhao_cervo"
+    "sp_colar_manticora": {
+      "textures": "textures/items/sp/colar_manticora"
+    },
+    "sp_colar_garca": {
+      "textures": "textures/items/sp/colar_garca"
+    },
+    "sp_colar_lince": {
+      "textures": "textures/items/sp/colar_lince"
     },
     "sp_espada_aco": {
       "textures": "textures/items/sp/espada_aco"
@@ -176,17 +182,47 @@
     "sp_espada_prata": {
       "textures": "textures/items/sp/espada_prata"
     },
-    "sp_espada_aco_corvo": {
-      "textures": "textures/items/sp/espada_aco_corvo"
+    "sp_espada_aco_lobo": {
+      "textures": "textures/items/sp/espada_aco_lobo"
     },
-    "sp_espada_prata_corvo": {
-      "textures": "textures/items/sp/espada_prata_corvo"
+    "sp_espada_prata_lobo": {
+      "textures": "textures/items/sp/espada_prata_lobo"
     },
-    "sp_espada_aco_javali": {
-      "textures": "textures/items/sp/espada_aco_javali"
+    "sp_espada_aco_gato": {
+      "textures": "textures/items/sp/espada_aco_gato"
     },
-    "sp_espada_prata_javali": {
-      "textures": "textures/items/sp/espada_prata_javali"
+    "sp_espada_prata_gato": {
+      "textures": "textures/items/sp/espada_prata_gato"
+    },
+    "sp_espada_aco_grifo": {
+      "textures": "textures/items/sp/espada_aco_grifo"
+    },
+    "sp_espada_prata_grifo": {
+      "textures": "textures/items/sp/espada_prata_grifo"
+    },
+    "sp_espada_aco_urso": {
+      "textures": "textures/items/sp/espada_aco_urso"
+    },
+    "sp_espada_prata_urso": {
+      "textures": "textures/items/sp/espada_prata_urso"
+    },
+    "sp_espada_aco_vibora": {
+      "textures": "textures/items/sp/espada_aco_vibora"
+    },
+    "sp_espada_prata_vibora": {
+      "textures": "textures/items/sp/espada_prata_vibora"
+    },
+    "sp_espada_aco_manticora": {
+      "textures": "textures/items/sp/espada_aco_manticora"
+    },
+    "sp_espada_prata_manticora": {
+      "textures": "textures/items/sp/espada_prata_manticora"
+    },
+    "sp_espada_aco_garca": {
+      "textures": "textures/items/sp/espada_aco_garca"
+    },
+    "sp_espada_prata_garca": {
+      "textures": "textures/items/sp/espada_prata_garca"
     },
     "sp_espada_aco_lince": {
       "textures": "textures/items/sp/espada_aco_lince"
@@ -194,47 +230,89 @@
     "sp_espada_prata_lince": {
       "textures": "textures/items/sp/espada_prata_lince"
     },
-    "sp_espada_aco_escorpiao": {
-      "textures": "textures/items/sp/espada_aco_escorpiao"
+    "sp_capacete_lobo": {
+      "textures": "textures/items/sp/capacete_lobo"
     },
-    "sp_espada_prata_escorpiao": {
-      "textures": "textures/items/sp/espada_prata_escorpiao"
+    "sp_peitoral_lobo": {
+      "textures": "textures/items/sp/peitoral_lobo"
     },
-    "sp_espada_aco_coruja": {
-      "textures": "textures/items/sp/espada_aco_coruja"
+    "sp_calcas_lobo": {
+      "textures": "textures/items/sp/calcas_lobo"
     },
-    "sp_espada_prata_coruja": {
-      "textures": "textures/items/sp/espada_prata_coruja"
+    "sp_botas_lobo": {
+      "textures": "textures/items/sp/botas_lobo"
     },
-    "sp_espada_aco_cervo": {
-      "textures": "textures/items/sp/espada_aco_cervo"
+    "sp_capacete_gato": {
+      "textures": "textures/items/sp/capacete_gato"
     },
-    "sp_espada_prata_cervo": {
-      "textures": "textures/items/sp/espada_prata_cervo"
+    "sp_peitoral_gato": {
+      "textures": "textures/items/sp/peitoral_gato"
     },
-    "sp_capacete_corvo": {
-      "textures": "textures/items/sp/capacete_corvo"
+    "sp_calcas_gato": {
+      "textures": "textures/items/sp/calcas_gato"
     },
-    "sp_peitoral_corvo": {
-      "textures": "textures/items/sp/peitoral_corvo"
+    "sp_botas_gato": {
+      "textures": "textures/items/sp/botas_gato"
     },
-    "sp_calcas_corvo": {
-      "textures": "textures/items/sp/calcas_corvo"
+    "sp_capacete_grifo": {
+      "textures": "textures/items/sp/capacete_grifo"
     },
-    "sp_botas_corvo": {
-      "textures": "textures/items/sp/botas_corvo"
+    "sp_peitoral_grifo": {
+      "textures": "textures/items/sp/peitoral_grifo"
     },
-    "sp_capacete_javali": {
-      "textures": "textures/items/sp/capacete_javali"
+    "sp_calcas_grifo": {
+      "textures": "textures/items/sp/calcas_grifo"
     },
-    "sp_peitoral_javali": {
-      "textures": "textures/items/sp/peitoral_javali"
+    "sp_botas_grifo": {
+      "textures": "textures/items/sp/botas_grifo"
     },
-    "sp_calcas_javali": {
-      "textures": "textures/items/sp/calcas_javali"
+    "sp_capacete_urso": {
+      "textures": "textures/items/sp/capacete_urso"
     },
-    "sp_botas_javali": {
-      "textures": "textures/items/sp/botas_javali"
+    "sp_peitoral_urso": {
+      "textures": "textures/items/sp/peitoral_urso"
+    },
+    "sp_calcas_urso": {
+      "textures": "textures/items/sp/calcas_urso"
+    },
+    "sp_botas_urso": {
+      "textures": "textures/items/sp/botas_urso"
+    },
+    "sp_capacete_vibora": {
+      "textures": "textures/items/sp/capacete_vibora"
+    },
+    "sp_peitoral_vibora": {
+      "textures": "textures/items/sp/peitoral_vibora"
+    },
+    "sp_calcas_vibora": {
+      "textures": "textures/items/sp/calcas_vibora"
+    },
+    "sp_botas_vibora": {
+      "textures": "textures/items/sp/botas_vibora"
+    },
+    "sp_capacete_manticora": {
+      "textures": "textures/items/sp/capacete_manticora"
+    },
+    "sp_peitoral_manticora": {
+      "textures": "textures/items/sp/peitoral_manticora"
+    },
+    "sp_calcas_manticora": {
+      "textures": "textures/items/sp/calcas_manticora"
+    },
+    "sp_botas_manticora": {
+      "textures": "textures/items/sp/botas_manticora"
+    },
+    "sp_capacete_garca": {
+      "textures": "textures/items/sp/capacete_garca"
+    },
+    "sp_peitoral_garca": {
+      "textures": "textures/items/sp/peitoral_garca"
+    },
+    "sp_calcas_garca": {
+      "textures": "textures/items/sp/calcas_garca"
+    },
+    "sp_botas_garca": {
+      "textures": "textures/items/sp/botas_garca"
     },
     "sp_capacete_lince": {
       "textures": "textures/items/sp/capacete_lince"
@@ -247,42 +325,6 @@
     },
     "sp_botas_lince": {
       "textures": "textures/items/sp/botas_lince"
-    },
-    "sp_capacete_escorpiao": {
-      "textures": "textures/items/sp/capacete_escorpiao"
-    },
-    "sp_peitoral_escorpiao": {
-      "textures": "textures/items/sp/peitoral_escorpiao"
-    },
-    "sp_calcas_escorpiao": {
-      "textures": "textures/items/sp/calcas_escorpiao"
-    },
-    "sp_botas_escorpiao": {
-      "textures": "textures/items/sp/botas_escorpiao"
-    },
-    "sp_capacete_coruja": {
-      "textures": "textures/items/sp/capacete_coruja"
-    },
-    "sp_peitoral_coruja": {
-      "textures": "textures/items/sp/peitoral_coruja"
-    },
-    "sp_calcas_coruja": {
-      "textures": "textures/items/sp/calcas_coruja"
-    },
-    "sp_botas_coruja": {
-      "textures": "textures/items/sp/botas_coruja"
-    },
-    "sp_capacete_cervo": {
-      "textures": "textures/items/sp/capacete_cervo"
-    },
-    "sp_peitoral_cervo": {
-      "textures": "textures/items/sp/peitoral_cervo"
-    },
-    "sp_calcas_cervo": {
-      "textures": "textures/items/sp/calcas_cervo"
-    },
-    "sp_botas_cervo": {
-      "textures": "textures/items/sp/botas_cervo"
     }
   }
 }

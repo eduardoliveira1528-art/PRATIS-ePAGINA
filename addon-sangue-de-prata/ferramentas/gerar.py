@@ -15,10 +15,11 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 
-from dados import (NS, ESCOLAS, CATEGORIAS, RUNAS, MONSTROS, AO_ACERTAR, ROUBO_VIDA,  # noqa: E402
+from dados import (NS, ESCOLAS, CATEGORIAS, RUNAS, MONSTROS, AO_ACERTAR, ROUBO_VIDA, VILAS,  # noqa: E402
                    ELIXIRES, BOMBAS, TROFEUS, RITUAIS, LOJA)
 import modelos  # noqa: E402
 import icones  # noqa: E402
+import npcs  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
 
 RAIZ = os.path.dirname(AQUI)
@@ -27,7 +28,7 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 0, 1]
+VERSAO = [1, 1, 0]
 MIN_ENGINE = [1, 21, 50]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
@@ -74,7 +75,7 @@ def limpar():
 # ---------------------------------------------------------------------------
 
 def manifestos():
-    desc = ("Caçadores de monstros mutantes, 6 escolas, 27 monstros (4 chefes), runas, elixires, "
+    desc = ("Bruxos caçadores de monstros: 8 escolas com fortalezas, vilarejos, 27 monstros (4 chefes), runas, elixires, "
             "óleos, bombas, contratos e chefes.")
     escrever(os.path.join(BP, "manifest.json"), {
         "format_version": 2,
@@ -241,16 +242,23 @@ def gerar_itens():
                  stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
     for esc in ESCOLAS:
         c1, c2, c3 = esc["cores"]
-        img = desenhar("medalhao", {"1": c2, "2": "#9aa3b2", "3": c3, "4": "#d8dee8", "5": "#c9ced6"})
-        item_simples(f"medalhao_{esc['id']}", f"Medalhão da {esc['nome']}", img, stack=1, cat="equipment",
-                     extra={"minecraft:allow_off_hand": {"value": True}})
+        img = desenhar("colar", {"1": c3, "2": "#9aa3b2", "3": c2, "4": "#e8eef6", "5": "#c9ced6"})
+        item_simples(f"colar_{esc['id']}", f"Colar da {esc['nome']}", img, stack=1, cat="equipment",
+                     extra={"minecraft:allow_off_hand": {"value": True}, "minecraft:glint": {"value": True}})
 
     gerar_armas()
     gerar_armaduras()
 
 
-def espada(iid, nome, dano, dur, lamina, guarda, cabo, reparo):
-    img = desenhar("espada", {"1": lamina, "2": sombrear(lamina, 0.7), "3": guarda, "4": sombrear(lamina, 1.25),
+# dano do aço, dano da prata e formato da lâmina de cada escola
+ESPADAS_ESCOLA = {
+    "lobo": (8, 6, "espada"), "gato": (7, 5, "espada3"), "grifo": (7, 6, "espada"), "urso": (9, 7, "espada2"),
+    "vibora": (7, 5, "espada3"), "manticora": (7, 6, "espada"), "garca": (8, 6, "espada3"), "lince": (8, 6, "espada2"),
+}
+
+
+def espada(iid, nome, dano, dur, lamina, guarda, cabo, reparo, forma="espada"):
+    img = desenhar(forma, {"1": lamina, "2": sombrear(lamina, 0.7), "3": guarda, "4": sombrear(lamina, 1.25),
                               "5": cabo})
     registrar_item(iid, nome, img, {
         "minecraft:max_stack_size": {"value": 1},
@@ -269,8 +277,12 @@ def gerar_armas():
     espada("espada_prata", "Espada de Prata do Caçador", 5, 600, "#e6ebf2", "#8a8f99", "#3a2a40", "sp:lingote_prata")
     for esc in ESCOLAS:
         c1, c2, c3 = esc["cores"]
-        espada(f"espada_aco_{esc['id']}", f"Espada de Aço — {esc['nome']}", 8, 1200, "#b8c0cc", c3, c1, "minecraft:iron_ingot")
-        espada(f"espada_prata_{esc['id']}", f"Espada de Prata — {esc['nome']}", 6, 1000, "#f0f4fa", c3, c1, "sp:lingote_prata")
+        aco, prata, forma = ESPADAS_ESCOLA[esc["id"]]
+        nome_curto = esc["nome"].replace("Escola ", "")
+        espada(f"espada_aco_{esc['id']}", f"Espada de Aço {nome_curto}", aco, 1200, "#a8b0bc", c3, c2,
+               "minecraft:iron_ingot", forma)
+        espada(f"espada_prata_{esc['id']}", f"Espada de Prata {nome_curto}", prata, 1000, "#eef2f8", c3, c2,
+               "sp:lingote_prata", forma)
 
 
 PECAS = [
@@ -289,13 +301,13 @@ def gerar_armaduras():
     for esc in ESCOLAS:
         c1, c2, c3 = esc["cores"]
         for camada in (1, 2):
-            salvar_png(icones.camada_armadura(esc["cores"], camada),
+            salvar_png(npcs.sombrio(npcs.camada_armadura(esc["cores"], camada, pesada=esc["id"] == "urso"), 0.6),
                        os.path.join(RP, "textures", "models", "armor", f"sp_{esc['id']}_{camada}.png"))
         for peca, nome, slot, ench, geo, setup, idx, camada in PECAS:
             iid = f"{peca}_{esc['id']}"
             img = desenhar(peca, {"1": c2, "2": c1, "3": c3, "4": sombrear(c2, 1.4)})
             dur = {"capacete": 300, "peitoral": 440, "calcas": 410, "botas": 360}[peca]
-            if esc["id"] == "javali":
+            if esc["id"] == "urso":
                 dur = int(dur * 1.3)
             registrar_item(iid, f"{nome} da {esc['nome']}", img, {
                 "minecraft:max_stack_size": {"value": 1},
@@ -484,8 +496,8 @@ def gerar_receitas():
         receita_shaped(f"peitoral_{i}", ["L L", "IEI", "ILI"], chave, f"sp:peitoral_{i}")
         receita_shaped(f"calcas_{i}", ["IEI", "L L", "L L"], chave, f"sp:calcas_{i}")
         receita_shaped(f"botas_{i}", ["I I", "E E"], {"I": "minecraft:iron_ingot", "E": e}, f"sp:botas_{i}")
-        receita_shaped(f"medalhao_{i}", [" C ", "SES", " S "],
-                       {"C": "minecraft:chain", "S": "sp:lingote_prata", "E": e}, f"sp:medalhao_{i}")
+        receita_shaped(f"colar_{i}", [" C ", "SES", " S "],
+                       {"C": "minecraft:chain", "S": "sp:lingote_prata", "E": e}, f"sp:colar_{i}")
     RECEITAS_TXT.append(("Equipamento de escola", "Usa o emblema da escola (ver tabela das escolas) + ferro/couro"))
 
     for el in ELIXIRES:
@@ -818,6 +830,7 @@ def gerar_monstros():
     for mon in MONSTROS:
         m, img = modelos.gerar_monstro(mon)
         escrever(os.path.join(RP, "models", "entity", f"{mon['id']}.geo.json"), m.geometria_json())
+        npcs.sombrio(img, 0.8, len(mon["id"]))
         salvar_png(img, os.path.join(RP, "textures", "entity", "sp", f"{mon['id']}.png"))
         salvar_png(modelos.preview(m, img, 4), os.path.join(PREV, f"{mon['id']}.png"))
         entidade_bp(mon)
@@ -913,6 +926,160 @@ def habitat(mon):
     return lugar[0].upper() + lugar[1:] + quando
 
 
+# ---------------------------------------------------------------------------
+# NPCs: bruxos, mestres das escolas e mercador
+# ---------------------------------------------------------------------------
+
+def _npc_bp(eid, familias, vida, guerreiro, variantes, espada, parado=False):
+    c = {
+        "minecraft:type_family": {"family": ["sp_npc"] + familias},
+        "minecraft:health": {"value": vida, "max": vida},
+        "minecraft:collision_box": {"width": 0.6, "height": 1.8},
+        "minecraft:movement": {"value": 0.0 if parado else 0.3},
+        "minecraft:navigation.walk": {"can_path_over_water": True, "avoid_water": True, "avoid_damage_blocks": True,
+                                      "can_open_doors": True},
+        "minecraft:movement.basic": {},
+        "minecraft:jump.static": {},
+        "minecraft:physics": {},
+        "minecraft:pushable": {"is_pushable": not parado, "is_pushable_by_piston": False},
+        "minecraft:persistent": {},
+        "minecraft:nameable": {"always_show": True, "allow_name_tag_renaming": False},
+        "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": False}]},
+        "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0, "breathes_water": True, "breathes_air": True},
+        "minecraft:conditional_bandwidth_optimization": {},
+        "minecraft:behavior.float": {"priority": 0},
+        "minecraft:behavior.look_at_player": {"priority": 4, "look_distance": 10, "probability": 0.6},
+        "minecraft:behavior.random_look_around": {"priority": 8},
+        "minecraft:interact": {"interactions": [{
+            "on_interact": {"filters": {"test": "is_family", "subject": "other", "value": "player"},
+                            "event": "sp:conversar", "target": "self"},
+            "interact_text": "Conversar", "swing": True}]},
+    }
+    if espada:
+        c["minecraft:equipment"] = {"table": f"loot_tables/entities/sp/equip_{eid}.json",
+                                    "slot_drop_chance": [{"slot": "slot.weapon.mainhand", "drop_chance": 0.0}]}
+        escrever(os.path.join(BP, "loot_tables", "entities", "sp", f"equip_{eid}.json"),
+                 {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": espada, "weight": 1}]}]})
+    if guerreiro:
+        c["minecraft:attack"] = {"damage": 8}
+        c["minecraft:behavior.nearest_attackable_target"] = {
+            "priority": 1, "must_see": True, "reselect_targets": True, "within_radius": 16,
+            "entity_types": [{"filters": {"all_of": [
+                {"test": "is_family", "subject": "other", "value": "monster"},
+                {"test": "is_family", "subject": "other", "operator": "!=", "value": "creeper"}]}, "max_dist": 16}]}
+        c["minecraft:behavior.melee_attack"] = {"priority": 2, "speed_multiplier": 1.2, "track_target": True}
+        c["minecraft:behavior.random_stroll"] = {"priority": 6, "speed_multiplier": 0.6, "xz_dist": 6}
+    grupos = {"sp_conversa": {"minecraft:mark_variant": {"value": 1}}}
+    eventos = {"sp:conversar": {"add": {"component_groups": ["sp_conversa"]}}}
+    if variantes > 1:
+        for i in range(variantes):
+            grupos[f"v{i}"] = {"minecraft:variant": {"value": i}}
+        eventos["minecraft:entity_spawned"] = {"randomize": [{"weight": 1, "add": {"component_groups": [f"v{i}"]}}
+                                                             for i in range(variantes)]}
+    escrever(os.path.join(BP, "entities", f"{eid}.json"), {
+        "format_version": FMT_ENT,
+        "minecraft:entity": {
+            "description": {"identifier": f"sp:{eid}", "is_spawnable": True, "is_summonable": True,
+                            "is_experimental": False},
+            "component_groups": grupos, "components": c, "events": eventos,
+        },
+    })
+
+
+def _npc_rp(eid, skins, ovo):
+    texturas = {}
+    for i, img in enumerate(skins):
+        npcs.sombrio(img, 0.5, i + len(eid))
+        salvar_png(img, os.path.join(RP, "textures", "entity", "sp", "npc", f"{eid}_{i}.png"))
+        texturas[f"v{i}"] = f"textures/entity/sp/npc/{eid}_{i}"
+    escrever(os.path.join(RP, "entity", f"{eid}.entity.json"), {
+        "format_version": "1.10.0",
+        "minecraft:client_entity": {
+            "description": {
+                "identifier": f"sp:{eid}",
+                "materials": {"default": "entity_alphatest"},
+                "textures": texturas,
+                "geometry": {"default": "geometry.humanoid.custom"},
+                "animations": {"look": "animation.sp.h.look", "walk": "animation.sp.h.walk",
+                               "attack": "animation.sp.h.attack", "idle": "animation.sp.h.idle"},
+                "scripts": {"animate": ["look", "walk", "attack", "idle"]},
+                "render_controllers": [f"controller.render.sp.npc{len(skins)}"],
+                "enable_attachables": True,
+                "spawn_egg": {"base_color": ovo[0], "overlay_color": ovo[1]},
+            }
+        },
+    })
+
+
+def gerar_npcs():
+    d = "q.modified_distance_moved * 38.17"
+    s = "q.modified_move_speed"
+    escrever(os.path.join(RP, "animations", "sp_humano.animation.json"), {"format_version": "1.8.0", "animations": {
+        "animation.sp.h.look": {"loop": True, "bones": {"head": {"rotation": ["q.target_x_rotation", "q.target_y_rotation", 0]}}},
+        "animation.sp.h.walk": {"loop": True, "bones": {
+            "rightLeg": {"rotation": [f"math.cos({d}) * 40 * {s}", 0, 0]},
+            "leftLeg": {"rotation": [f"-math.cos({d}) * 40 * {s}", 0, 0]},
+            "rightArm": {"rotation": [f"-math.cos({d}) * 35 * {s}", 0, 0]},
+            "leftArm": {"rotation": [f"math.cos({d}) * 35 * {s}", 0, 0]}}},
+        "animation.sp.h.attack": {"loop": True, "bones": {
+            "rightArm": {"rotation": ["math.sin(v.attack_time * 180.0) * -100.0", 0, 0]}}},
+        "animation.sp.h.idle": {"loop": True, "bones": {
+            "rightArm": {"rotation": [0, 0, "math.sin(q.life_time * 60) * 3 + 3"]},
+            "leftArm": {"rotation": [0, 0, "-math.sin(q.life_time * 60) * 3 - 3"]}}},
+    }})
+    rcs = {}
+    for n in (1, 2, 3):
+        rcs[f"controller.render.sp.npc{n}"] = {
+            "arrays": {"textures": {"Array.pele": [f"Texture.v{i}" for i in range(n)]}},
+            "geometry": "Geometry.default",
+            "materials": [{"*": "Material.default"}],
+            "textures": ["Array.pele[query.variant]"],
+        }
+    escrever(os.path.join(RP, "render_controllers", "sp_npc.render_controllers.json"),
+             {"format_version": "1.8.0", "render_controllers": rcs})
+
+    for k, esc in enumerate(ESCOLAS):
+        i = esc["id"]
+        skins = [npcs.skin_bruxo(esc["cores"], k * 10 + v, esc["cabelos"][v], barba=(v == 1), cicatriz=(v == 2))
+                 for v in range(3)]
+        _npc_bp(f"bruxo_{i}", ["sp_bruxo", f"sp_escola_{i}"], 60, True, 3, f"sp:espada_aco_{i}")
+        _npc_rp(f"bruxo_{i}", skins, (esc["cores"][1], esc["cores"][2]))
+        LANG.append(f"entity.sp:bruxo_{i}.name=Bruxo da {esc['nome']}")
+        LANG.append(f"item.spawn_egg.entity.sp:bruxo_{i}.name=Invocar Bruxo da {esc['nome']}")
+        mestre = [npcs.skin_bruxo(esc["cores"], k * 10 + 7, "#c8c8c4", mestre=True, cicatriz=True)]
+        _npc_bp(f"mestre_{i}", ["sp_mestre", f"sp_escola_{i}"], 100, False, 1, f"sp:espada_prata_{i}", parado=True)
+        _npc_rp(f"mestre_{i}", mestre, (esc["cores"][0], "#e8e8e8"))
+        LANG.append(f"entity.sp:mestre_{i}.name={esc['mestre']}")
+        LANG.append(f"item.spawn_egg.entity.sp:mestre_{i}.name=Invocar {esc['mestre']}")
+
+    merc = [npcs.skin_bruxo(("#3a2a1a", "#6b5a3a", "#c9a26b"), 90 + v, ["#3a2a1a", "#8a6a3a"][v], barba=True, mercador=True)
+            for v in range(2)]
+    _npc_bp("mercador", ["sp_mercador"], 40, False, 2, None, parado=True)
+    _npc_rp("mercador", merc, ("#6b5a3a", "#e8c24a"))
+    LANG.append("entity.sp:mercador.name=Mercador Ambulante")
+    LANG.append("item.spawn_egg.entity.sp:mercador.name=Invocar Mercador")
+
+    # Quadro de avisos (contratos) — bloco interativo
+    salvar_png(icones.bloco_quadro(), os.path.join(RP, "textures", "blocks", NS, "quadro_avisos.png"))
+    TERRAIN_TEX["sp_quadro_avisos"] = {"textures": "textures/blocks/sp/quadro_avisos"}
+    escrever(os.path.join(BP, "blocks", "quadro_avisos.json"), {
+        "format_version": "1.21.40",
+        "minecraft:block": {
+            "description": {"identifier": "sp:quadro_avisos", "menu_category": {"category": "items"}},
+            "components": {
+                "minecraft:display_name": "Quadro de Avisos",
+                "minecraft:destructible_by_mining": {"seconds_to_destroy": 1.5},
+                "minecraft:destructible_by_explosion": {"explosion_resistance": 3},
+                "minecraft:map_color": "#6b4a2a",
+                "minecraft:custom_components": ["sp:quadro"],
+                "minecraft:material_instances": {"*": {"texture": "sp_quadro_avisos", "render_method": "opaque"}},
+            },
+        },
+    })
+    receita_shaped("quadro_avisos", ["AAA", "PPP", "S S"],
+                   {"A": "minecraft:paper", "P": "tag:minecraft:planks", "S": "minecraft:stick"}, "sp:quadro_avisos")
+
+
 def dados_script():
     monstros = {}
     for mon in MONSTROS:
@@ -939,6 +1106,7 @@ def dados_script():
         "loja": [{"item": i, "qtd": q, "preco": p} for i, q, p in LOJA],
         "partes": {f"sp:{c['parte']}": cid for cid, c in CATEGORIAS.items()},
         "nomes": NOMES_ITENS,
+        "vilas": VILAS,
     }
     js = ("// Arquivo gerado automaticamente por ferramentas/gerar.py — não edite à mão.\n"
           "export const DADOS = " + json.dumps(dados, ensure_ascii=False, indent=1) + ";\n")
@@ -1022,6 +1190,7 @@ def main():
     gerar_blocos()
     gerar_receitas()
     gerar_monstros()
+    gerar_npcs()
     dados_script()
     copiar_scripts()
     textos()

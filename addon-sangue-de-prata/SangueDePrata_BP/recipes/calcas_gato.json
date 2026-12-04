@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:calcas_gato"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "IEI",
+      "L L",
+      "L L"
+    ],
+    "key": {
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "E": {
+        "item": "minecraft:string"
+      }
+    },
+    "result": {
+      "item": "sp:calcas_gato",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ]
+  }
+}

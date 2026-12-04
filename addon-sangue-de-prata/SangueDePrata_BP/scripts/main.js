@@ -10,7 +10,9 @@ import {
   golpeJogador, golpeMonstro, lancarRuna, trocarRuna, tickArmadilhas, beberElixir, aplicarOleo, explodirBomba, imuneVeneno,
 } from "./combate.js";
 import { tickHabilidades, usarRitual } from "./chefes.js";
-import { abrirDiario, telaEscolha, progressoContrato, abrirComTentativas } from "./ui.js";
+import { abrirDiario, telaEscolha, progressoContrato, abrirComTentativas, telaContratos, telaLoja } from "./ui.js";
+import { telaEscolhaInicial, tickNpcs, falarComMestre, falarComBruxo } from "./fortaleza.js";
+import { tickVilas, tickRegioes, esquecerRegiao } from "./vilas.js";
 
 // ---------------------------------------------------------------------------
 // Uso de itens
@@ -25,7 +27,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
   if (id === "sp:gravura_runas") return p.isSneaking ? trocarRuna(p) : lancarRuna(p);
   if (id.startsWith("sp:oleo_")) return aplicarOleo(p, id);
   if (id.startsWith("sp:ritual_")) return usarRitual(p, id);
-  if (id.startsWith("sp:medalhao_")) return sentidos(p);
+  if (id.startsWith("sp:colar_")) return sentidos(p);
 });
 
 world.afterEvents.itemCompleteUse.subscribe((ev) => {
@@ -44,6 +46,7 @@ world.afterEvents.entityHurt.subscribe((ev) => {
   const atk = fonte.damagingEntity;
   if (!atk) return;
   try {
+    if (alvo instanceof Player && fonte.cause === "entityAttack" && esquivaGato(alvo, ev.damage)) return;
     if (atk instanceof Player && fonte.cause === "entityAttack") {
       golpeJogador(atk, alvo, ev.damage);
     } else if (DADOS.monstros[atk.typeId] && (fonte.cause === "entityAttack" || fonte.cause === "projectile")) {
@@ -53,6 +56,25 @@ world.afterEvents.entityHurt.subscribe((ev) => {
     /* alvo deixou de existir */
   }
 });
+
+/** Escola do Gato: chance de esquivar e recuperar o dano recebido. */
+function esquivaGato(p, dano) {
+  const s = st(p);
+  if (s.escola !== "gato") return false;
+  const chance = setCompleto(p, s) ? 0.25 : 0.15;
+  if (Math.random() >= chance) return false;
+  try {
+    /** @type {any} */
+    const h = p.getComponent("minecraft:health");
+    h.setCurrentValue(Math.min(h.effectiveMax, h.currentValue + dano));
+  } catch (e) {
+    return false;
+  }
+  p.onScreenDisplay.setActionBar("§e§lEsquiva!");
+  particula(p.dimension, "minecraft:knockback_roar_particle", somar(p.location, { x: 0, y: 1, z: 0 }));
+  som(p.dimension, "mob.cat.hiss", p.location, 0.5, 1.4);
+  return true;
+}
 
 world.afterEvents.entityDie.subscribe((ev) => {
   const morto = ev.deadEntity;
@@ -127,12 +149,47 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
     system.runTimeout(() => {
       darItem(p, "sp:diario", 1);
       p.sendMessage("§7§l=== Sangue de Prata ===");
-      p.sendMessage("§fVocê recebeu o §6Diário do Caçador§f. Use-o para escolher sua §lescola§r§f, consultar o bestiário e aceitar contratos.");
+      p.sendMessage("§fVocê recebeu o §6Diário do Caçador§f: bestiário, contratos, mapa e guia.");
+    }, 40);
+  }
+  // Sem escola: a Prova das Mutações aparece logo que o jogador entra
+  if (!st(p).escola) {
+    system.runTimeout(() => {
+      telaEscolhaInicial(p, true).catch(() => {});
     }, 60);
   }
 });
 
-world.afterEvents.playerLeave.subscribe((ev) => esquecer(ev.playerId));
+// ---------------------------------------------------------------------------
+// NPCs e Quadro de Avisos
+// ---------------------------------------------------------------------------
+
+world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
+  const p = ev.player;
+  const npc = ev.target;
+  let tipo;
+  try {
+    tipo = npc.typeId;
+  } catch (e) {
+    return;
+  }
+  if (tipo.startsWith("sp:mestre_")) return abrirComTentativas(p, (j) => falarComMestre(j, tipo.slice(10)));
+  if (tipo.startsWith("sp:bruxo_")) return abrirComTentativas(p, (j) => falarComBruxo(j, npc, tipo.slice(9)));
+  if (tipo === "sp:mercador") return abrirComTentativas(p, telaLoja);
+});
+
+world.beforeEvents.worldInitialize.subscribe((ev) => {
+  ev.blockComponentRegistry.registerCustomComponent("sp:quadro", {
+    onPlayerInteract: (e) => {
+      if (e.player) abrirComTentativas(e.player, telaContratos);
+    },
+  });
+});
+
+world.afterEvents.playerLeave.subscribe((ev) => {
+  esquecer(ev.playerId);
+  esquecerRegiao(ev.playerId);
+});
 world.beforeEvents.playerLeave.subscribe((ev) => {
   try {
     salvar(ev.player);
@@ -141,16 +198,16 @@ world.beforeEvents.playerLeave.subscribe((ev) => {
   }
 });
 
-/** Sentidos do caçador: destaca monstros próximos ao usar o medalhão. */
+/** Sentidos do caçador: destaca monstros próximos ao usar o colar. */
 function sentidos(p) {
   const s = st(p);
   if (system.currentTick - s.ultimoSentido < 60) return;
   s.ultimoSentido = system.currentTick;
-  const raio = s.escola === "cervo" ? 48 : 32;
+  const raio = s.escola === "lince" ? 48 : 32;
   const ms = p.dimension.getEntities({ location: p.location, maxDistance: raio, families: ["sp_monstro"] });
   som(p.dimension, "beacon.activate", p.location, 0.6, 1.8);
   if (ms.length === 0) {
-    p.sendMessage("§7O medalhão está quieto. Nenhum monstro por perto.");
+    p.sendMessage("§7O colar está quieto. Nenhum monstro por perto.");
     return;
   }
   const linhas = ms
@@ -158,7 +215,7 @@ function sentidos(p) {
     .sort((a, b) => a.d - b.d)
     .slice(0, 8)
     .map(({ e, d }) => `§c• ${DADOS.monstros[e.typeId]?.nome ?? e.typeId} §7a ${Math.round(d)} blocos`);
-  p.sendMessage("§6O medalhão vibra! Monstros sentidos:\n" + linhas.join("\n"));
+  p.sendMessage("§6O colar vibra! Monstros sentidos:\n" + linhas.join("\n"));
   for (let k = 0; k < 6; k++) {
     system.runTimeout(() => {
       for (const e of ms) {
@@ -175,16 +232,50 @@ function sentidos(p) {
 // ---------------------------------------------------------------------------
 
 const EFEITOS_ESCOLA = {
-  javali: (p, c) => {
+  lobo: (p) => {
+    // Adrenalina: força e regeneração quando a vida está baixa
+    const v = vidaPct(p);
+    if (v < 0.3) {
+      garantirEfeito(p, "strength", 0, 100);
+      garantirEfeito(p, "regeneration", 0, 100);
+    }
+  },
+  gato: (p, c) => {
+    garantirEfeito(p, "speed", c ? 1 : 0, 200);
+    garantirEfeito(p, "jump_boost", 0, 200);
+  },
+  grifo: () => {},
+  urso: (p, c) => {
     garantirEfeito(p, "health_boost", 1, 600, 200);
     garantirEfeito(p, "resistance", c ? 1 : 0, 200);
   },
-  lince: (p) => {
-    garantirEfeito(p, "speed", 0, 200);
-    garantirEfeito(p, "jump_boost", 0, 200);
+  vibora: (p, c) => {
+    if (p.isSneaking) garantirEfeito(p, "invisibility", 0, 60, 30);
+    if (c) garantirEfeito(p, "speed", 0, 200);
   },
-  coruja: (p) => garantirEfeito(p, "night_vision", 0, 600, 260),
+  manticora: (p) => garantirEfeito(p, "night_vision", 0, 600, 260),
+  garca: (p, c) => {
+    garantirEfeito(p, "water_breathing", 0, 200);
+    if (p.isInWater) {
+      garantirEfeito(p, "conduit_power", 0, 200);
+      if (c) garantirEfeito(p, "regeneration", 0, 100);
+    }
+  },
+  lince: (p, c) => {
+    if (p.isSneaking || c) garantirEfeito(p, "night_vision", 0, 600, 260);
+  },
 };
+
+/** @param {import("@minecraft/server").Player} p */
+function vidaPct(p) {
+  try {
+    /** @type {any} */
+    const h = p.getComponent("minecraft:health");
+    return h.currentValue / h.effectiveMax;
+  } catch (e) {
+    return 1;
+  }
+}
 
 const TROFEUS = {
   "sp:trofeu_guardiao": (p) => garantirEfeito(p, "regeneration", 0, 200),
@@ -207,6 +298,9 @@ system.runInterval(() => {
   ciclo++;
   tickArmadilhas();
   if (ciclo % 2 === 0) tickHabilidades();
+  if (ciclo % 4 === 0) seguro(tickNpcs);
+  if (ciclo % 10 === 5) seguro(tickVilas);
+  if (ciclo % 12 === 3) seguro(tickRegioes);
 
   for (const p of world.getAllPlayers()) {
     try {
@@ -217,6 +311,14 @@ system.runInterval(() => {
   }
 }, 10);
 
+function seguro(fn) {
+  try {
+    fn();
+  } catch (e) {
+    console.warn("[Sangue de Prata] " + e);
+  }
+}
+
 /** @param {import("@minecraft/server").Player} p */
 function tickJogador(p) {
   const s = st(p);
@@ -226,11 +328,11 @@ function tickJogador(p) {
 
   // Vigor
   let regen = 2;
-  if (s.escola === "corvo") regen *= completo ? 2 : 1.5;
+  if (s.escola === "grifo") regen *= completo ? 2 : 1.5;
   s.vigor = Math.min(vmax, s.vigor + regen);
 
   // Toxicidade
-  if (s.tox > 0) s.tox = Math.max(0, s.tox - (s.escola === "coruja" && completo ? 1 : 0.5));
+  if (s.tox > 0) s.tox = Math.max(0, s.tox - (s.escola === "manticora" ? (completo ? 1.2 : 0.8) : 0.5));
   if (s.tox > tmax) {
     efeito(p, "nausea", 200, 0, false);
     if (ciclo % 4 === 0) {
@@ -257,15 +359,15 @@ function tickJogador(p) {
     if (off && TROFEUS[off.typeId]) TROFEUS[off.typeId](p);
   }
 
-  // Medalhão e HUD
+  // Colar e HUD
   let alerta = "";
   if (s.escola || ciclo % 2 === 0) {
-    const med = temItemPrefixo(p, "sp:medalhao_");
+    const med = temItemPrefixo(p, "sp:colar_");
     if (med) {
-      const raio = s.escola === "cervo" ? 32 : 16;
+      const raio = s.escola === "lince" ? 32 : 16;
       const n = p.dimension.getEntities({ location: p.location, maxDistance: raio, families: ["sp_monstro"] }).length;
       if (n > 0) {
-        alerta = ` §c§l(!) Medalhão vibra: ${n}`;
+        alerta = ` §c§l(!) Colar vibra: ${n}`;
         if (ciclo % 6 === 0) som(p.dimension, "note.bass", p.location, 0.25, 0.5);
       }
     }

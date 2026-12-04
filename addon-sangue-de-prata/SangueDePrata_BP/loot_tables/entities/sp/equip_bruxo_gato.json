@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "sp:espada_aco_gato",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

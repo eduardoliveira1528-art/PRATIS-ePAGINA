@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "sp:quadro_avisos",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Quadro de Avisos",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3
+      },
+      "minecraft:map_color": "#6b4a2a",
+      "minecraft:custom_components": [
+        "sp:quadro"
+      ],
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "sp_quadro_avisos",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:colar_manticora"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " C ",
+      "SES",
+      " S "
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:chain"
+      },
+      "S": {
+        "item": "sp:lingote_prata"
+      },
+      "E": {
+        "item": "minecraft:glowstone_dust"
+      }
+    },
+    "result": {
+      "item": "sp:colar_manticora",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:chain"
+      }
+    ]
+  }
+}

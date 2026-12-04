@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "sp:espada_prata_manticora"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "sp:espada_prata"
+      },
+      {
+        "item": "minecraft:glowstone_dust"
+      },
+      {
+        "item": "minecraft:glowstone_dust"
+      },
+      {
+        "item": "sp:lingote_prata"
+      },
+      {
+        "item": "sp:lingote_prata"
+      }
+    ],
+    "result": {
+      "item": "sp:espada_prata_manticora",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "sp:lingote_prata"
+      }
+    ]
+  }
+}

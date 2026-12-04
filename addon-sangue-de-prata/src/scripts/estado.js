@@ -95,11 +95,11 @@ export function setCompleto(p, s) {
 }
 
 export function vigorMax(s) {
-  return (s.escola === "corvo" ? 150 : 100) + Math.min(50, nivel(s) * 2);
+  return (s.escola === "grifo" ? 150 : s.escola === "lobo" ? 125 : 100) + Math.min(50, nivel(s) * 2);
 }
 
 export function toxMax(s) {
-  return s.escola === "coruja" ? 150 : 100;
+  return s.escola === "manticora" ? 150 : 100;
 }
 
 export function nomeEscola(s) {
