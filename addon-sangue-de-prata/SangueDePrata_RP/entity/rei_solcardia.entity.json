@@ -10,11 +10,11 @@
         "v0": "textures/entity/sp/npc/rei_solcardia_0"
       },
       "geometry": {
-        "default": "geometry.humanoid.custom"
+        "default": "geometry.sp.pers_rei_solcardia"
       },
       "animations": {
         "look": "animation.sp.h.look",
-        "walk": "animation.sp.h.walk",
+        "walk": "animation.sp.h.walk_veste",
         "attack": "animation.sp.h.attack",
         "idle": "animation.sp.h.idle"
       },

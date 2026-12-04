@@ -12,7 +12,7 @@
         "v2": "textures/entity/sp/npc/bruxo_garca_2"
       },
       "geometry": {
-        "default": "geometry.humanoid.custom"
+        "default": "geometry.sp.pers_bruxo_garca"
       },
       "animations": {
         "look": "animation.sp.h.look",

@@ -116,11 +116,13 @@ def _faces(c):
             "sul": (u + 2 * d + w, v + d, w, h, 0.8), "cima": (u + d, v, w, d, 1.1), "baixo": (u + d + w, v, w, d, 0.65)}
 
 
-def pintar(m, esc_id, cores):
+def pintar(m, esc_id, cores, img=None):
+    """Pinta as peças da armadura. Com img, pinta por cima dela (cubos de papel "x_..." e "pele_..." ficam de fora)."""
     E = ESTILO[esc_id]
     c1, c2, c3 = (hex_rgb(c) for c in cores)
     rng = random.Random(sum(map(ord, esc_id)))
-    img = Image.new("RGBA", (m.tw, m.th), (0, 0, 0, 0))
+    if img is None:
+        img = Image.new("RGBA", (m.tw, m.th), (0, 0, 0, 0))
     px = img.load()
     metal = (150, 156, 166) if not E.get("pesada") else (126, 130, 138)
     couro = _m(c2, 0.95)
@@ -203,6 +205,8 @@ def pintar(m, esc_id, cores):
         return (255, 0, 255)
 
     for c in m.cubos:
+        if c["papel"].startswith(("x_", "pele_")):
+            continue
         for nome, (x0, y0, fw, fh, s) in _faces(c).items():
             for j in range(fh):
                 for i in range(fw):

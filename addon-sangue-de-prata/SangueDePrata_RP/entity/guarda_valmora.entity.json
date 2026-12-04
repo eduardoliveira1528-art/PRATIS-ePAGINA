@@ -11,7 +11,7 @@
         "v1": "textures/entity/sp/npc/guarda_valmora_1"
       },
       "geometry": {
-        "default": "geometry.humanoid.custom"
+        "default": "geometry.sp.pers_guarda_valmora"
       },
       "animations": {
         "look": "animation.sp.h.look",

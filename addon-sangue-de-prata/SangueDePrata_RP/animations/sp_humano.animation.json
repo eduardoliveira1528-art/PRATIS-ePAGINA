@@ -46,6 +46,39 @@
         }
       }
     },
+    "animation.sp.h.walk_veste": {
+      "loop": true,
+      "bones": {
+        "rightLeg": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 38.17) * 16 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "leftLeg": {
+          "rotation": [
+            "-math.cos(q.modified_distance_moved * 38.17) * 16 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-math.cos(q.modified_distance_moved * 38.17) * 22 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 38.17) * 22 * q.modified_move_speed",
+            0,
+            0
+          ]
+        }
+      }
+    },
     "animation.sp.h.attack": {
       "loop": true,
       "bones": {

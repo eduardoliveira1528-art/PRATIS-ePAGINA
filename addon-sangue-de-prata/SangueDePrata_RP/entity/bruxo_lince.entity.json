@@ -12,7 +12,7 @@
         "v2": "textures/entity/sp/npc/bruxo_lince_2"
       },
       "geometry": {
-        "default": "geometry.humanoid.custom"
+        "default": "geometry.sp.pers_bruxo_lince"
       },
       "animations": {
         "look": "animation.sp.h.look",

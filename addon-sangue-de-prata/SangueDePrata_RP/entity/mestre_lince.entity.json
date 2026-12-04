@@ -10,7 +10,7 @@
         "v0": "textures/entity/sp/npc/mestre_lince_0"
       },
       "geometry": {
-        "default": "geometry.humanoid.custom"
+        "default": "geometry.sp.pers_mestre_lince"
       },
       "animations": {
         "look": "animation.sp.h.look",

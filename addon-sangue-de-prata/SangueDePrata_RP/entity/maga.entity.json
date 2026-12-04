@@ -12,11 +12,11 @@
         "v2": "textures/entity/sp/npc/maga_2"
       },
       "geometry": {
-        "default": "geometry.humanoid.custom"
+        "default": "geometry.sp.pers_maga"
       },
       "animations": {
         "look": "animation.sp.h.look",
-        "walk": "animation.sp.h.walk",
+        "walk": "animation.sp.h.walk_veste",
         "attack": "animation.sp.h.attack",
         "idle": "animation.sp.h.idle"
       },

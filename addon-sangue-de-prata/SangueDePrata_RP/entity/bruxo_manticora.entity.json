@@ -12,7 +12,7 @@
         "v2": "textures/entity/sp/npc/bruxo_manticora_2"
       },
       "geometry": {
-        "default": "geometry.humanoid.custom"
+        "default": "geometry.sp.pers_bruxo_manticora"
       },
       "animations": {
         "look": "animation.sp.h.look",

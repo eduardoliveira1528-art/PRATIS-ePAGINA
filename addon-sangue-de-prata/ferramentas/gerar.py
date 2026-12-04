@@ -23,6 +23,7 @@ import npcs  # noqa: E402
 import veiculos  # noqa: E402
 import povo  # noqa: E402
 import armaduras3d  # noqa: E402
+import personagens3d  # noqa: E402
 from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
 from historia import MUNDO, NACOES, REINOS, CAPITULOS, FINAIS, PERSONAGENS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
@@ -33,7 +34,7 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 4, 1]
+VERSAO = [1, 4, 2]
 MIN_ENGINE = [1, 21, 50]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
@@ -1029,10 +1030,23 @@ def _npc_bp(eid, familias, vida, guerreiro, variantes, espada, parado=False):
     })
 
 
-def _npc_rp(eid, skins, ovo):
+def _npc_rp(eid, skins, ovo, p3d=None):
+    """p3d = (tipo, esc_id, cores): personagem com modelo 3D próprio (peças em volume sobre o corpo)."""
     texturas = {}
+    geo = "geometry.humanoid.custom"
+    andar = "animation.sp.h.walk"
+    m = None
+    if p3d:
+        tipo, esc_id, cores = p3d
+        m = personagens3d.construir(tipo, eid, esc_id)
+        escrever(os.path.join(RP, "models", "entity", f"pers_{eid}.geo.json"), m.geometria_json())
+        geo = m.ident
+        if m.veste:
+            andar = "animation.sp.h.walk_veste"
     for i, img in enumerate(skins):
         npcs.sombrio(img, 0.5, i + len(eid))
+        if m is not None:
+            img = personagens3d.pintar(m, img, tipo, cores, esc_id, seed=i + len(eid))
         salvar_png(img, os.path.join(RP, "textures", "entity", "sp", "npc", f"{eid}_{i}.png"))
         texturas[f"v{i}"] = f"textures/entity/sp/npc/{eid}_{i}"
     escrever(os.path.join(RP, "entity", f"{eid}.entity.json"), {
@@ -1042,8 +1056,8 @@ def _npc_rp(eid, skins, ovo):
                 "identifier": f"sp:{eid}",
                 "materials": {"default": "entity_alphatest"},
                 "textures": texturas,
-                "geometry": {"default": "geometry.humanoid.custom"},
-                "animations": {"look": "animation.sp.h.look", "walk": "animation.sp.h.walk",
+                "geometry": {"default": geo},
+                "animations": {"look": "animation.sp.h.look", "walk": andar,
                                "attack": "animation.sp.h.attack", "idle": "animation.sp.h.idle"},
                 "scripts": {"animate": ["look", "walk", "attack", "idle"]},
                 "render_controllers": [f"controller.render.sp.npc{len(skins)}"],
@@ -1064,6 +1078,11 @@ def gerar_npcs():
             "leftLeg": {"rotation": [f"-math.cos({d}) * 40 * {s}", 0, 0]},
             "rightArm": {"rotation": [f"-math.cos({d}) * 35 * {s}", 0, 0]},
             "leftArm": {"rotation": [f"math.cos({d}) * 35 * {s}", 0, 0]}}},
+        "animation.sp.h.walk_veste": {"loop": True, "bones": {
+            "rightLeg": {"rotation": [f"math.cos({d}) * 16 * {s}", 0, 0]},
+            "leftLeg": {"rotation": [f"-math.cos({d}) * 16 * {s}", 0, 0]},
+            "rightArm": {"rotation": [f"-math.cos({d}) * 22 * {s}", 0, 0]},
+            "leftArm": {"rotation": [f"math.cos({d}) * 22 * {s}", 0, 0]}}},
         "animation.sp.h.attack": {"loop": True, "bones": {
             "rightArm": {"rotation": ["math.sin(v.attack_time * 180.0) * -100.0", 0, 0]}}},
         "animation.sp.h.idle": {"loop": True, "bones": {
@@ -1086,19 +1105,19 @@ def gerar_npcs():
         skins = [npcs.skin_bruxo(esc["cores"], k * 10 + v, esc["cabelos"][v], barba=(v == 1), cicatriz=(v == 2))
                  for v in range(3)]
         _npc_bp(f"bruxo_{i}", ["sp_bruxo", f"sp_escola_{i}"], 60, True, 3, f"sp:espada_aco_{i}")
-        _npc_rp(f"bruxo_{i}", skins, (esc["cores"][1], esc["cores"][2]))
+        _npc_rp(f"bruxo_{i}", skins, (esc["cores"][1], esc["cores"][2]), ("bruxo", i, esc["cores"]))
         LANG.append(f"entity.sp:bruxo_{i}.name=Bruxo da {esc['nome']}")
         LANG.append(f"item.spawn_egg.entity.sp:bruxo_{i}.name=Invocar Bruxo da {esc['nome']}")
         mestre = [npcs.skin_bruxo(esc["cores"], k * 10 + 7, "#c8c8c4", mestre=True, cicatriz=True)]
         _npc_bp(f"mestre_{i}", ["sp_mestre", f"sp_escola_{i}"], 100, False, 1, f"sp:espada_prata_{i}", parado=True)
-        _npc_rp(f"mestre_{i}", mestre, (esc["cores"][0], "#e8e8e8"))
+        _npc_rp(f"mestre_{i}", mestre, (esc["cores"][0], "#e8e8e8"), ("mestre", i, esc["cores"]))
         LANG.append(f"entity.sp:mestre_{i}.name={esc['mestre']}")
         LANG.append(f"item.spawn_egg.entity.sp:mestre_{i}.name=Invocar {esc['mestre']}")
 
     merc = [npcs.skin_bruxo(("#3a2a1a", "#6b5a3a", "#c9a26b"), 90 + v, ["#3a2a1a", "#8a6a3a"][v], barba=True, mercador=True)
             for v in range(2)]
     _npc_bp("mercador", ["sp_mercador"], 40, False, 2, None, parado=True)
-    _npc_rp("mercador", merc, ("#6b5a3a", "#e8c24a"))
+    _npc_rp("mercador", merc, ("#6b5a3a", "#e8c24a"), ("mercador", None, ("#3a2a1a", "#6b5a3a", "#c9a26b")))
     LANG.append("entity.sp:mercador.name=Mercador Ambulante")
     LANG.append("item.spawn_egg.entity.sp:mercador.name=Invocar Mercador")
 
@@ -1106,12 +1125,12 @@ def gerar_npcs():
     magas = [npcs.skin_maga(("#2a1a3a", "#4a2a6a", "#b48cff"), 120 + v, c, o)
              for v, (c, o) in enumerate([("#c83a2a", (90, 160, 90)), ("#1a1a1a", (120, 80, 190)), ("#e8d8a8", (70, 120, 200))])]
     _npc_bp("maga", ["sp_maga", "sp_academia"], 80, False, 3, None)
-    _npc_rp("maga", magas, ("#4a2a6a", "#b48cff"))
+    _npc_rp("maga", magas, ("#4a2a6a", "#b48cff"), ("maga", None, ("#2a1a3a", "#4a2a6a", "#b48cff")))
     LANG.append("entity.sp:maga.name=Maga da Academia")
     LANG.append("item.spawn_egg.entity.sp:maga.name=Invocar Maga da Academia")
     arq = [npcs.skin_maga(("#1a1028", "#2e1a44", "#e0c060"), 140, "#d8d8e0", (160, 120, 255), arquimaga=True)]
     _npc_bp("arquimaga", ["sp_arquimaga", "sp_academia"], 120, False, 1, None, parado=True)
-    _npc_rp("arquimaga", arq, ("#2e1a44", "#e0c060"))
+    _npc_rp("arquimaga", arq, ("#2e1a44", "#e0c060"), ("arquimaga", None, ("#1a1028", "#2e1a44", "#e0c060")))
     LANG.append("entity.sp:arquimaga.name=Arquimaga Isolde Vaelmar")
     LANG.append("item.spawn_egg.entity.sp:arquimaga.name=Invocar Arquimaga")
     # Nações: governantes (um por nação) e guardas da capital
@@ -1126,7 +1145,8 @@ def gerar_npcs():
         npcs.manto(img, c1, seed=k)
         npcs.coroar(img, modelos.hex_rgb(c2) if n["id"] != "solcardia" else (200, 30, 30), seed=k)
         _npc_bp(f"rei_{n['id']}", ["sp_rei", f"sp_nacao_{n['id']}"], 200, False, 1, None, parado=True)
-        _npc_rp(f"rei_{n['id']}", [img], (c1, c2))
+        realeza = "rainha" if n["titulo"] in ("Rainha", "Imperatriz") else "rei"
+        _npc_rp(f"rei_{n['id']}", [img], (c1, c2), (realeza, None, (c1, mul_hex(c1, 1.3), c2)))
         LANG.append(f"entity.sp:rei_{n['id']}.name={n['governante']}")
         LANG.append(f"item.spawn_egg.entity.sp:rei_{n['id']}.name=Invocar {n['governante']}")
         guardas = []
@@ -1136,13 +1156,13 @@ def gerar_npcs():
             npcs.elmo(g, (150, 156, 166), modelos.hex_rgb(c2), seed=v)
             guardas.append(g)
         _npc_bp(f"guarda_{n['id']}", ["sp_guarda", f"sp_nacao_{n['id']}"], 80, True, 2, "minecraft:iron_sword")
-        _npc_rp(f"guarda_{n['id']}", guardas, (c2, c1))
+        _npc_rp(f"guarda_{n['id']}", guardas, (c2, c1), ("guarda", None, (c1, mul_hex(c1, 1.3), c2)))
         LANG.append(f"entity.sp:guarda_{n['id']}.name=Guarda de {n['capital']}")
         LANG.append(f"item.spawn_egg.entity.sp:guarda_{n['id']}.name=Invocar Guarda de {n['capital']}")
     # Elowen, a menina do Sangue da Aurora
     elo = [npcs.skin_maga(("#2a3a2a", "#4a5a44", "#9ad08a"), 260, "#b8b8bc", (70, 170, 90))]
     _npc_bp("elowen", ["sp_elowen", "sp_historia"], 100, False, 1, None)
-    _npc_rp("elowen", elo, ("#4a5a44", "#b8b8bc"))
+    _npc_rp("elowen", elo, ("#4a5a44", "#b8b8bc"), ("elowen", None, ("#2a3a2a", "#4a5a44", "#9ad08a")))
     LANG.append("entity.sp:elowen.name=Elowen de Brumária")
     LANG.append("item.spawn_egg.entity.sp:elowen.name=Invocar Elowen")
     # Quadro de avisos (contratos) — bloco interativo

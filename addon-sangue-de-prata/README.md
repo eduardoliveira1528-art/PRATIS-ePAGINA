@@ -113,6 +113,12 @@ ombreiras pesadas do Urso, turbante da Mantícora, casaco longo da Garça, capuz
 O capacete mostra os **olhos de mutação** (pupila em fenda na cor da escola).
 Visual: `previews/armaduras/armaduras_3d.png`.
 
+Os **personagens** (bruxos, mestres, magas, a arquimaga, reis e rainhas, guardas, Elowen e o mercador) têm
+modelos 3D próprios: armadura da escola e duas espadas cruzadas nas costas dos bruxos, manto com pele nos
+mestres, vestes longas e gola alta nas magas, coroa, manto de veludo e gola de arminho na realeza, chapéu de
+ferro, tabardo e escudo nos guardas, capa de viagem e trança na Elowen, chapéu e mochila no mercador.
+Visual: `previews/personagens/personagens_3d.png`.
+
 ### Fortalezas
 Cada escola tem uma fortaleza construída na primeira vez que alguém escolhe aquela escola. As 8 ficam em
 um anel a cerca de 650 blocos do ponto de nascimento do mundo. Cada uma tem muralhas e torres no estilo

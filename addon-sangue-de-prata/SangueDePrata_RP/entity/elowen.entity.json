@@ -10,7 +10,7 @@
         "v0": "textures/entity/sp/npc/elowen_0"
       },
       "geometry": {
-        "default": "geometry.humanoid.custom"
+        "default": "geometry.sp.pers_elowen"
       },
       "animations": {
         "look": "animation.sp.h.look",
