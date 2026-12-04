@@ -135,6 +135,13 @@ function povoar(dim, id, info) {
     }
     const merc = criar(dim, "sp:mercador", abs(CIDADE_NPCS.mercador), `§eMercador\n§7${n.capital}`);
     void merc;
+    for (const c of [{ x: 10, y: 0, z: -27 }, { x: -3, y: 0, z: 30 }]) {
+      try {
+        dim.spawnEntity("sp:carroca", abs(c));
+      } catch (e) {
+        /* nada */
+      }
+    }
   }
 }
 

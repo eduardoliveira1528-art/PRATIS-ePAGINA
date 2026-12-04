@@ -837,3 +837,90 @@ function* capela(o, lote, estilo, rnd, lim) {
   info.placa = { pos: P.rel(3, 0, zt - 2), frente: P.mundo("N") };
   return info;
 }
+
+// ---------------------------------------------------------------------------
+// Navio mercante (coca de um mastro) e estaleiro
+// ---------------------------------------------------------------------------
+
+/**
+ * Ergue uma coca com a proa virada para "frente". c = centro do navio na linha d'água (relativo à Obra).
+ * Na água, o casco é estanque (porão seco). Em terra (estaleiro), fica sobre escoras, sem vela, com andaimes.
+ */
+export function* navio(o, c, frente, cores, emTerra) {
+  const P = new Planta(o, c, frente, false);
+  const casco = S(["minecraft:spruce_planks"]), fundo = S(["minecraft:dark_oak_planks"]);
+  const cinta = D(["minecraft:stripped_dark_oak_log", "minecraft:dark_oak_log"], "eixo", "N");
+  const mastro = S(["minecraft:dark_oak_log"], { pillar_axis: "y" });
+  const lar = (z) => (z <= -8 ? 0 : z === -7 ? 1 : z === -6 ? 2 : 3);
+  const largura = (z, y) => Math.max(0, lar(z) - (y === -3 ? 2 : y === -2 ? 1 : 0));
+  // espaço livre acima d'água (ou acima do chão, no estaleiro)
+  P.cx(-3, emTerra ? -3 : 1, -12, 3, 19, 10, AR);
+  for (let z = -8; z <= 8; z++) {
+    const hw = lar(z);
+    for (let y = -3; y <= 1; y++) {
+      const w = largura(z, y);
+      const ponta = z <= -6 || z === 8; // proa e popa maciças: nada de vazamento
+      if (y === -3 || ponta) P.cx(-w, y, z, w, y, z, y === -3 ? fundo : casco);
+      else {
+        P.cx(-w, y, z, -w, y, z, y === 0 ? cinta : casco);
+        P.cx(w, y, z, w, y, z, y === 0 ? cinta : casco);
+        if (y < 1 && w > 0) P.cx(-w + 1, y, z, w - 1, y, z, AR); // porão
+      }
+    }
+    if (hw > 0) {
+      P.cx(-hw + 1, 1, z, hw - 1, 1, z, S(["minecraft:spruce_planks"])); // convés
+      P.b(-hw, 2, z, S(["minecraft:dark_oak_fence"]));
+      P.b(hw, 2, z, S(["minecraft:dark_oak_fence"]));
+    }
+    yield;
+  }
+  // roda de proa, gurupés e leme
+  P.cx(0, -2, -9, 0, 3, -9, casco);
+  P.b(0, 3, -10, D(["minecraft:dark_oak_log"], "eixo", "N"));
+  P.b(0, 4, -11, D(["minecraft:dark_oak_log"], "eixo", "N"));
+  P.cx(0, -2, 9, 0, 2, 9, fundo);
+  // castelo de popa
+  P.cx(-3, 2, 4, 3, 3, 8, casco);
+  P.cx(-2, 2, 5, 2, 3, 7, AR);
+  P.b(0, 2, 4, D(["minecraft:spruce_door"], "porta", "S", { upper_block_bit: false }));
+  P.b(0, 3, 4, D(["minecraft:spruce_door"], "porta", "S", { upper_block_bit: true }));
+  P.cx(-3, 4, 4, 3, 4, 8, S(["minecraft:dark_oak_planks"]));
+  for (let x = -3; x <= 3; x++) for (const z of [4, 8]) P.b(x, 5, z, S(["minecraft:dark_oak_fence"]));
+  for (let z = 5; z <= 7; z++) for (const x of [-3, 3]) P.b(x, 5, z, S(["minecraft:dark_oak_fence"]));
+  P.b(-3, 6, 8, S("minecraft:lantern"));
+  P.b(3, 6, 8, S("minecraft:lantern"));
+  P.b(-2, 2, 7, S("minecraft:barrel", { facing_direction: 1 }));
+  P.b(2, 2, 7, D("minecraft:chest", "card", "N"));
+  P.cx(-3, 2, 3, -3, 3, 3, D(["minecraft:ladder"], "face", "N")); // escada para o castelo
+  yield;
+  // mastro, verga e vela enfunada
+  P.cx(0, -2, -1, 0, 17, -1, mastro);
+  P.cx(-5, 15, -1, 5, 15, -1, D(["minecraft:dark_oak_log"], "eixo", "E"));
+  if (!emTerra) {
+    const vela = S(["minecraft:white_wool"]), faixa = S([`minecraft:${cores[0]}_wool`, "minecraft:red_wool"]);
+    for (let y = 6; y <= 14; y++) {
+      for (let x = -4; x <= 4; x++) {
+        const meio = Math.abs(x) <= 2 && y >= 7 && y <= 13;
+        P.b(x, y, meio ? -3 : -2, y === 10 || y === 11 ? faixa : vela);
+      }
+    }
+    P.b(0, 18, -1, S([`minecraft:${cores[1] || cores[0]}_wool`, "minecraft:red_wool"]));
+    P.b(0, 18, 0, S([`minecraft:${cores[1] || cores[0]}_wool`, "minecraft:red_wool"]));
+  }
+  for (const x of [-3, 3]) P.cx(x, 3, -1, x, 14, -1, S("minecraft:chain")); // enxárcias
+  // carga no convés, escotilha e âncora
+  P.b(-2, 2, 1, S("minecraft:barrel", { facing_direction: 1 }));
+  P.b(-2, 3, 1, S("minecraft:barrel", { facing_direction: 1 }));
+  P.b(2, 2, 2, S("minecraft:barrel", { facing_direction: 2 }));
+  P.b(1, 2, -4, S(["minecraft:white_wool"]));
+  P.b(0, 1, 2, D(["minecraft:spruce_trapdoor"], "alc", "S", { open_bit: false, upside_down_bit: true }));
+  P.cx(-3, -2, -6, -3, 1, -6, S("minecraft:chain"));
+  if (emTerra) {
+    // escoras e andaimes do estaleiro
+    for (const z of [-6, -2, 2, 6]) for (const x of [-4, 4]) P.cx(x, -3, z, x, 0, z, S(["minecraft:spruce_log"], { pillar_axis: "y" }));
+    for (const z of [-4, 4]) for (const x of [-5, 5]) P.cx(x, -3, z, x, 4, z, S(["minecraft:scaffolding"], { stability: 0, stability_check: false }));
+  }
+  yield;
+}
+
+export { Planta, S as blocoSimples, D as blocoDirecional };

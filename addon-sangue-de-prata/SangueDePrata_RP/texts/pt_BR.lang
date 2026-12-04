@@ -120,3 +120,5 @@ entity.sp:guarda_tharnvale.name=Guarda de Rosaverde
 item.spawn_egg.entity.sp:guarda_tharnvale.name=Invocar Guarda de Rosaverde
 entity.sp:elowen.name=Elowen de Brumária
 item.spawn_egg.entity.sp:elowen.name=Invocar Elowen
+entity.sp:carroca.name=Carroça
+item.spawn_egg.entity.sp:carroca.name=Carroça de Lona (com cavalo)

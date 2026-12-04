@@ -20,6 +20,7 @@ from dados import (NS, ESCOLAS, CATEGORIAS, RUNAS, MONSTROS, AO_ACERTAR, ROUBO_V
 import modelos  # noqa: E402
 import icones  # noqa: E402
 import npcs  # noqa: E402
+import veiculos  # noqa: E402
 from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
 from historia import MUNDO, NACOES, REINOS, CAPITULOS, FINAIS, PERSONAGENS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
@@ -1158,6 +1159,92 @@ def gerar_npcs():
                    {"A": "minecraft:paper", "P": "tag:minecraft:planks", "S": "minecraft:stick"}, "sp:quadro_avisos")
 
 
+def gerar_veiculos():
+    """Carroça de lona puxada por cavalo: montável (condutor + passageiro), com baú e 4 aparências."""
+    m, imgs = veiculos.gerar()
+    escrever(os.path.join(RP, "models", "entity", "carroca.geo.json"), m.geometria_json())
+    texturas = {}
+    for i, img in enumerate(imgs):
+        salvar_png(img, os.path.join(RP, "textures", "entity", "sp", f"carroca_{i}.png"))
+        texturas[f"v{i}"] = f"textures/entity/sp/carroca_{i}"
+    escrever(os.path.join(RP, "animations", "sp_carroca.animation.json"),
+             {"format_version": "1.8.0", "animations": veiculos.animacoes()})
+    escrever(os.path.join(RP, "render_controllers", "sp_variantes.render_controllers.json"), {
+        "format_version": "1.8.0", "render_controllers": {"controller.render.sp.var4": {
+            "arrays": {"textures": {"Array.pele": [f"Texture.v{i}" for i in range(4)]}},
+            "geometry": "Geometry.default", "materials": [{"*": "Material.default"}],
+            "textures": ["Array.pele[query.variant]"]}}})
+    escrever(os.path.join(RP, "entity", "carroca.entity.json"), {
+        "format_version": "1.10.0",
+        "minecraft:client_entity": {"description": {
+            "identifier": "sp:carroca",
+            "materials": {"default": "entity_alphatest"},
+            "textures": texturas,
+            "geometry": {"default": "geometry.sp.carroca"},
+            "animations": {"andar": "animation.sp.carroca.andar", "vida": "animation.sp.carroca.vida"},
+            "scripts": {"animate": ["andar", "vida"]},
+            "render_controllers": ["controller.render.sp.var4"],
+            "spawn_egg": {"base_color": "#7a5232", "overlay_color": "#e0d4b0"},
+        }},
+    })
+    grupos = {f"v{i}": {"minecraft:variant": {"value": i}} for i in range(4)}
+    escrever(os.path.join(BP, "entities", "carroca.json"), {
+        "format_version": FMT_ENT,
+        "minecraft:entity": {
+            "description": {"identifier": "sp:carroca", "is_spawnable": True, "is_summonable": True, "is_experimental": False},
+            "component_groups": grupos,
+            "components": {
+                "minecraft:type_family": {"family": ["sp_carroca", "inanimate"]},
+                "minecraft:health": {"value": 40, "max": 40},
+                "minecraft:collision_box": {"width": 1.4, "height": 1.6},
+                "minecraft:physics": {},
+                "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": True},
+                "minecraft:persistent": {},
+                "minecraft:movement": {"value": 0.27},
+                "minecraft:movement.basic": {},
+                "minecraft:jump.static": {},
+                "minecraft:navigation.walk": {"avoid_water": True},
+                "minecraft:input_ground_controlled": {},
+                "minecraft:is_tamed": {},
+                "minecraft:is_chested": {},
+                "minecraft:rideable": {
+                    "seat_count": 2, "family_types": ["player"], "interact_text": "Conduzir a carroça", "pull_in_entities": False,
+                    "seats": [
+                        {"position": [0.0, 1.05, 0.45], "min_rider_count": 0, "max_rider_count": 2},
+                        {"position": [0.0, 0.85, -0.7], "min_rider_count": 1, "max_rider_count": 2, "rotate_rider_by": 180},
+                    ]},
+                "minecraft:inventory": {"container_type": "horse", "inventory_size": 16},
+                "minecraft:damage_sensor": {"triggers": [
+                    {"cause": "fall", "deals_damage": False}, {"cause": "drowning", "deals_damage": False},
+                    {"cause": "suffocation", "deals_damage": False}]},
+                "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0, "breathes_water": True, "breathes_air": True},
+                "minecraft:nameable": {},
+                "minecraft:loot": {"table": "loot_tables/entities/sp/carroca.json"},
+                "minecraft:ambient_sound_interval": {"value": 14, "range": 16, "event_name": "ambient"},
+                "minecraft:conditional_bandwidth_optimization": {},
+            },
+            "events": {"minecraft:entity_spawned": {"randomize": [{"weight": 1, "add": {"component_groups": [f"v{i}"]}} for i in range(4)]}},
+        },
+    })
+    escrever(os.path.join(BP, "loot_tables", "entities", "sp", "carroca.json"), {"pools": [
+        {"rolls": 1, "entries": [{"type": "item", "name": "minecraft:spawn_egg", "weight": 1,
+                                  "functions": [{"function": "set_actor_id", "id": "sp:carroca"}]}]},
+        {"rolls": 2, "entries": [{"type": "item", "name": "minecraft:oak_planks", "weight": 1,
+                                  "functions": [{"function": "set_count", "count": {"min": 1, "max": 3}}]}]}]})
+    receita_shaped("carroca", ["L C", "PPP", "P P"],
+                   {"L": "minecraft:lead", "C": "minecraft:chest", "P": "tag:minecraft:planks"}, "sp:carroca_spawn_egg")
+    LANG.append("entity.sp:carroca.name=Carroça")
+    LANG.append("item.spawn_egg.entity.sp:carroca.name=Carroça de Lona (com cavalo)")
+    # sons: passos de cavalo e rangido de madeira
+    arq = os.path.join(RP, "sounds.json")
+    sons = json.load(open(arq, encoding="utf-8")) if os.path.exists(arq) else {"entity_sounds": {"entities": {}}}
+    sons.setdefault("entity_sounds", {}).setdefault("entities", {})["sp:carroca"] = {
+        "volume": 1.0, "pitch": [0.9, 1.05],
+        "events": {"ambient": "mob.horse.breathe", "hurt": {"sound": "random.wood_click", "pitch": 0.6},
+                   "death": "mob.horse.death", "step": {"sound": "mob.horse.wood", "volume": 0.55}}}
+    escrever(arq, sons)
+
+
 def receitas_para_livro():
     """Lê as receitas geradas e devolve uma lista simples para o Livro do Caçador."""
     out = []
@@ -1327,6 +1414,7 @@ def main():
     gerar_receitas()
     gerar_monstros()
     gerar_npcs()
+    gerar_veiculos()
     gerar_nevoas()
     dados_script()
     copiar_scripts()

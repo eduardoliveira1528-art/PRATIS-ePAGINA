@@ -1,6 +1,6 @@
 // Construção procedural: fortalezas das escolas e vilarejos temáticos
 import { BlockPermutation, BlockVolume } from "@minecraft/server";
-import { casaMedieval } from "./casas.js";
+import { casaMedieval, navio } from "./casas.js";
 
 const cache = new Map();
 
@@ -478,10 +478,8 @@ export function* gerarVila(o, tipo, v, semente, saida) {
       o.caixa(fx, 0, fz + 3, fx + 6, 0, fz + 5, trigo);
     }
   }
-  if (tipo === "costa" || tipo === "pantano") {
-    const madeira = perm(v.madeira);
-    o.caixa(-1, -1, 24, 1, -1, 36, madeira);
-  }
+  if (tipo === "costa" || tipo === "pantano") yield* porto(o, tipo, saida);
+  saida.carrocas = [{ x: 20, y: 0, z: -26 }, { x: 17, y: 0, z: 13 }];
   // caminho da praça até a entrada nordeste, onde chegam as estradas
   const poste = perm(["minecraft:oak_fence", "minecraft:fence"]), luz = perm(["minecraft:lantern"]);
   for (let k = 14; k <= 35; k++) {
@@ -501,6 +499,88 @@ export function* gerarVila(o, tipo, v, semente, saida) {
   }
   saida.moradores = [{ x: 2, y: 0, z: -2 }, { x: -2, y: 0, z: 2 }, { x: 3, y: 0, z: 3 }, { x: 0, y: 0, z: 19 }, { x: -19, y: 0, z: 0 }, { x: 19, y: 0, z: 1 }];
   saida.mercador = { x: -2, y: 0, z: -2 };
+}
+
+/**
+ * Porto do povoado: procura água aberta em volta (as vilas seguem as regiões do mod, não a costa de verdade).
+ * Com água: cais de madeira e uma coca atracada ao lado, com botes. Sem água: um estaleiro com o casco nas escoras.
+ * @param {Obra} o
+ */
+function* porto(o, tipo, saida) {
+  const dirs = [{ x: 0, z: 1 }, { x: 0, z: -1 }, { x: 1, z: 0 }, { x: -1, z: 0 }];
+  const latDe = (d) => (d.x !== 0 ? { x: 0, z: 2 } : { x: 0, z: 0 }); // corredor livre entre os lotes
+  const perpDe = (d) => (d.x !== 0 ? { x: 0, z: 1 } : { x: 1, z: 0 });
+  const pos = (d, t, s) => {
+    const l = latDe(d), q = perpDe(d);
+    return { x: l.x + d.x * t + q.x * s, z: l.z + d.z * t + q.z * s };
+  };
+  let melhor;
+  for (const d of dirs) {
+    for (const r0 of [34, 40, 46]) {
+      let agua = 0, tot = 0;
+      const ys = [];
+      for (let t = r0; t <= r0 + 18; t += 3) {
+        for (const s of [3, 6, 9]) {
+          const p = pos(d, t, s);
+          const g = chao(o.dim, o.o.x + p.x, o.o.z + p.z);
+          tot++;
+          if (g && g.id.includes("water")) {
+            agua++;
+            ys.push(g.y);
+          }
+        }
+      }
+      const nota = agua / tot;
+      if (nota >= 0.8 && (!melhor || nota > melhor.nota)) {
+        ys.sort((a, b) => a - b);
+        melhor = { d, r0, nota, y: ys[Math.floor(ys.length / 2)] - o.o.y };
+      }
+      yield;
+    }
+  }
+  const cores = tipo === "costa" ? ["red", "white"] : ["green", "brown"];
+  const madeira = perm(["minecraft:spruce_planks"]), poste = perm(["minecraft:spruce_log"]);
+  const cerca = perm(["minecraft:spruce_fence", "minecraft:oak_fence"]), luz = perm(["minecraft:lantern"]);
+  if (melhor) {
+    const { d, r0, y } = melhor;
+    // cais: estreito entre as casas, largo sobre a água
+    for (let t = 20; t <= r0 + 16; t++) {
+      const larg = t < 34 ? 0 : 1;
+      for (let s = -larg; s <= larg; s++) {
+        const p = pos(d, t, s);
+        o.bloco(p.x, y + 1, p.z, madeira);
+        o.caixa(p.x, y + 2, p.z, p.x, y + 4, p.z, AR());
+      }
+      if (t >= 34 && t % 4 === 0) {
+        for (const s of [-1, 1]) {
+          const p = pos(d, t, s * 2);
+          o.caixa(p.x, y - 4, p.z, p.x, y + 1, p.z, poste);
+          if (t % 8 === 0) {
+            o.bloco(p.x, y + 2, p.z, cerca);
+            o.bloco(p.x, y + 3, p.z, luz);
+          }
+        }
+      }
+      if (t % 4 === 0) yield;
+    }
+    // coca atracada ao lado do cais, com a proa para o mar e uma prancha de embarque
+    const c = pos(d, r0 + 8, 6);
+    yield* navio(o, { x: c.x, y, z: c.z }, d, cores, false);
+    const pr = pos(d, r0 + 7, 3);
+    o.bloco(pr.x, y + 2, pr.z, AR());
+    const pr1 = pos(d, r0 + 7, 2);
+    o.bloco(pr1.x, y + 1, pr1.z, madeira);
+    saida.botes = [pos(d, r0 + 4, -3), pos(d, r0 + 12, -3)].map((b) => ({ x: b.x, y: y + 1, z: b.z }));
+    saida.navio = { x: c.x, y: y + 2, z: c.z };
+  } else {
+    // estaleiro: casco em construção sobre escoras, ao lado da rua norte
+    const d = { x: 0, z: -1 };
+    const c = pos(d, 36, 5);
+    const g = chao(o.dim, o.o.x + c.x, o.o.z + c.z);
+    const yc = (g ? g.y + 1 - o.o.y : 0) + 3;
+    yield* navio(o, { x: c.x, y: yc, z: c.z }, d, cores, true);
+    saida.estaleiro = { x: c.x, y: yc - 3, z: c.z };
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -725,10 +805,11 @@ export const CIDADE_NPCS = {
   moradores: [{ x: 4, y: 0, z: -20 }, { x: -4, y: 0, z: 22 }, { x: 22, y: 0, z: 4 }, { x: -22, y: 0, z: -4 }, { x: 16, y: 0, z: 16 }, { x: -16, y: 0, z: -16 }, { x: 30, y: 0, z: 36 }, { x: -30, y: 0, z: -36 }],
 };
 
-/** @param {Obra} o */
 const escolherDe = (rnd, l) => l[Math.floor(rnd() * l.length)];
 /** casas da última capital erguida (para os moradores) */
 export const CIDADE_CASAS = [];
+
+/** @param {Obra} o */
 
 export function* gerarCidade(o, nacao, semente) {
   const m = nacao.materiais;

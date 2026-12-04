@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "sp:carroca",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "v0": "textures/entity/sp/carroca_0",
+        "v1": "textures/entity/sp/carroca_1",
+        "v2": "textures/entity/sp/carroca_2",
+        "v3": "textures/entity/sp/carroca_3"
+      },
+      "geometry": {
+        "default": "geometry.sp.carroca"
+      },
+      "animations": {
+        "andar": "animation.sp.carroca.andar",
+        "vida": "animation.sp.carroca.vida"
+      },
+      "scripts": {
+        "animate": [
+          "andar",
+          "vida"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.sp.var4"
+      ],
+      "spawn_egg": {
+        "base_color": "#7a5232",
+        "overlay_color": "#e0d4b0"
+      }
+    }
+  }
+}

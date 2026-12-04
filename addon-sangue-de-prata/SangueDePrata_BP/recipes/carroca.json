@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:carroca"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "L C",
+      "PPP",
+      "P P"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:lead"
+      },
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "result": {
+      "item": "sp:carroca_spawn_egg",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:lead"
+      }
+    ]
+  }
+}

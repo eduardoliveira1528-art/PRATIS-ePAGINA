@@ -111,6 +111,23 @@ function povoarVila(dim, obra, v, saida, semente) {
       /* nada */
     }
   }
+  // carroças paradas na entrada e na rua circular; botes ao lado da coca no cais
+  for (const c of saida.carrocas || []) {
+    try {
+      const x = obra.o.x + c.x, z = obra.o.z + c.z;
+      const g = chao(dim, x, z);
+      if (g && !g.id.includes("water")) dim.spawnEntity("sp:carroca", { x: x + 0.5, y: g.y + 1, z: z + 0.5 });
+    } catch (e) {
+      /* nada */
+    }
+  }
+  for (const b of saida.botes || []) {
+    try {
+      dim.spawnEntity("minecraft:boat", abs(b));
+    } catch (e) {
+      /* nada */
+    }
+  }
   if (rnd() < 0.5) {
     try {
       dim.spawnEntity("minecraft:iron_golem", abs({ x: 0, y: 0, z: 4 }));

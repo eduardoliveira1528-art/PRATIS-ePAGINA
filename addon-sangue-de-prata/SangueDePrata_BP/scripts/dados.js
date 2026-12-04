@@ -2317,6 +2317,22 @@ export const DADOS = {
    }
   },
   {
+   "res": "sp:carroca_spawn_egg",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L C",
+    "PPP",
+    "P P"
+   ],
+   "chave": {
+    "L": "minecraft:lead",
+    "C": "minecraft:chest",
+    "P": "minecraft:planks"
+   }
+  },
+  {
    "res": "sp:colar_garca",
    "n": 1,
    "tipo": "formato",

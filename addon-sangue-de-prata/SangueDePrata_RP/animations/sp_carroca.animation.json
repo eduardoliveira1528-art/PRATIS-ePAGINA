@@ -1,0 +1,120 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sp.carroca.andar": {
+      "loop": true,
+      "bones": {
+        "roda_fe": {
+          "rotation": [
+            "q.modified_distance_moved * 152.8",
+            0,
+            0
+          ]
+        },
+        "roda_fd": {
+          "rotation": [
+            "q.modified_distance_moved * 152.8",
+            0,
+            0
+          ]
+        },
+        "roda_te": {
+          "rotation": [
+            "q.modified_distance_moved * 114.6",
+            0,
+            0
+          ]
+        },
+        "roda_td": {
+          "rotation": [
+            "q.modified_distance_moved * 114.6",
+            0,
+            0
+          ]
+        },
+        "perna_fe": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 38) * 32 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "perna_td": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 38) * 32 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "perna_fd": {
+          "rotation": [
+            "-math.cos(q.modified_distance_moved * 38) * 32 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "perna_te": {
+          "rotation": [
+            "-math.cos(q.modified_distance_moved * 38) * 32 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pescoco": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 76) * 4 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "carroca": {
+          "rotation": [
+            "math.sin(q.modified_distance_moved * 60) * 0.8 * q.modified_move_speed",
+            0,
+            "math.sin(q.modified_distance_moved * 47) * 1.2 * q.modified_move_speed"
+          ]
+        }
+      }
+    },
+    "animation.sp.carroca.vida": {
+      "loop": true,
+      "bones": {
+        "cavalo": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 70) * 0.15",
+            0
+          ]
+        },
+        "cauda": {
+          "rotation": [
+            "math.sin(q.life_time * 90) * 4",
+            "math.sin(q.life_time * 55) * 14",
+            0
+          ]
+        },
+        "orelha_e": {
+          "rotation": [
+            0,
+            0,
+            "-math.max(0, math.sin(q.life_time * 41) - 0.85) * 160"
+          ]
+        },
+        "orelha_d": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.sin(q.life_time * 37 + 50) - 0.85) * 160"
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.max(0, math.sin(q.life_time * 13) - 0.8) * 60",
+            "math.sin(q.life_time * 17) * 6",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

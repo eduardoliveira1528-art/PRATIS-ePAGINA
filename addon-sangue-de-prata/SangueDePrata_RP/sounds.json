@@ -428,6 +428,25 @@
           "hurt": "mob.vindicator.hurt",
           "death": "mob.vindicator.death"
         }
+      },
+      "sp:carroca": {
+        "volume": 1.0,
+        "pitch": [
+          0.9,
+          1.05
+        ],
+        "events": {
+          "ambient": "mob.horse.breathe",
+          "hurt": {
+            "sound": "random.wood_click",
+            "pitch": 0.6
+          },
+          "death": "mob.horse.death",
+          "step": {
+            "sound": "mob.horse.wood",
+            "volume": 0.55
+          }
+        }
       }
     }
   }
