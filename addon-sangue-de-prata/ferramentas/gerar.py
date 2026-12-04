@@ -28,7 +28,7 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 1, 0]
+VERSAO = [1, 2, 0]
 MIN_ENGINE = [1, 21, 50]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"

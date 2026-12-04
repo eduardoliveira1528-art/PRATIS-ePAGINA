@@ -6,6 +6,7 @@ import { st, nivel, totalAbates, vigorMax, toxMax, nomeEscola, setCompleto } fro
 import { darItem, contarItem, removerItem, som, dist } from "./util.js";
 import { telaEscolhaInicial, irParaFortaleza, infoFortaleza } from "./fortaleza.js";
 import { vilaMaisProxima, listaVilas } from "./vilas.js";
+import { telaMeditacao } from "./meditacao.js";
 
 const nome = (id) => DADOS.nomes[id] || id;
 
@@ -303,6 +304,13 @@ const AJUDA = [
     "• §lÓleos§r: use para cobrir a lâmina — +50% de dano contra uma categoria por 40 golpes.\n" +
     "• §lBombas§r: arremesse como bola de neve.\n" +
     "• §lRituais§r: invocam chefes.\n\nIngredientes: partes de monstros + itens comuns."],
+  ["Meditação",
+    "Para meditar: §lagache e use o Diário§r, agache e use uma §ffogueira§r com a mão vazia, ou escolha §lMeditar§r no Diário.\n\n" +
+    "Escolha quanto tempo meditar (1, 3 ou 6 horas, ou até o amanhecer, o meio-dia ou o anoitecer). Ao terminar:\n" +
+    "• vida e vigor cheios e toxicidade zerada;\n" +
+    "• os §lelixires que estão no seu inventário§r voltam a ter 3 doses (5 na Escola da Mantícora).\n\n" +
+    "§cElixires que você não carrega não são recuperados.§r Guarde ao menos 1 dose de cada para poder reabastecer.\n" +
+    "Não é possível meditar com inimigos por perto, logo depois de lutar ou dentro d'água. Andar interrompe a meditação."],
   ["Contratos, loja e chefes",
     "No §lQuadro de Contratos§r aceite uma caçada; ao concluí-la você recebe §eflorins§r automaticamente.\n" +
     "Gaste florins com o Mercador ou venda partes de monstros.\n\n" +
@@ -343,11 +351,12 @@ export async function abrirDiario(p) {
     .button("Bestiário")
     .button("Quadro de Contratos")
     .button("Mercador")
+    .button("Meditar")
     .button("Mapa: Fortalezas e Povoados")
     .button("Guia do Caçador");
   const r = await f.show(p);
   if (r.canceled || r.selection === undefined) return;
-  const telas = [telaStatus, telaEscolha, telaBestiario, telaContratos, telaLoja, telaMapa, telaAjuda];
+  const telas = [telaStatus, telaEscolha, telaBestiario, telaContratos, telaLoja, telaMeditacao, telaMapa, telaAjuda];
   return telas[r.selection](p);
 }
 

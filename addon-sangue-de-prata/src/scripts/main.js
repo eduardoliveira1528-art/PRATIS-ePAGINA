@@ -13,6 +13,7 @@ import { tickHabilidades, usarRitual } from "./chefes.js";
 import { abrirDiario, telaEscolha, progressoContrato, abrirComTentativas, telaContratos, telaLoja } from "./ui.js";
 import { telaEscolhaInicial, tickNpcs, falarComMestre, falarComBruxo } from "./fortaleza.js";
 import { tickVilas, tickRegioes, esquecerRegiao } from "./vilas.js";
+import { telaMeditacao, marcarCombate, esquecerMeditacao } from "./meditacao.js";
 
 // ---------------------------------------------------------------------------
 // Uso de itens
@@ -23,7 +24,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
   const id = ev.itemStack.typeId;
   if (!id.startsWith("sp:")) return;
 
-  if (id === "sp:diario") return abrirComTentativas(p, abrirDiario);
+  if (id === "sp:diario") return abrirComTentativas(p, p.isSneaking ? telaMeditacao : abrirDiario);
   if (id === "sp:gravura_runas") return p.isSneaking ? trocarRuna(p) : lancarRuna(p);
   if (id.startsWith("sp:oleo_")) return aplicarOleo(p, id);
   if (id.startsWith("sp:ritual_")) return usarRitual(p, id);
@@ -44,7 +45,9 @@ world.afterEvents.entityHurt.subscribe((ev) => {
   if (processando.has(alvo.id)) return;
   const fonte = ev.damageSource;
   const atk = fonte.damagingEntity;
+  if (alvo instanceof Player) marcarCombate(alvo);
   if (!atk) return;
+  if (atk instanceof Player) marcarCombate(atk);
   try {
     if (alvo instanceof Player && fonte.cause === "entityAttack" && esquivaGato(alvo, ev.damage)) return;
     if (atk instanceof Player && fonte.cause === "entityAttack") {
@@ -178,6 +181,19 @@ world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
   if (tipo === "sp:mercador") return abrirComTentativas(p, telaLoja);
 });
 
+// Meditar junto a uma fogueira: agache e use a fogueira com a mão vazia
+world.afterEvents.playerInteractWithBlock.subscribe((ev) => {
+  const p = ev.player;
+  let tipo;
+  try {
+    tipo = ev.block.typeId;
+  } catch (e) {
+    return;
+  }
+  if (!tipo.includes("campfire") || !p.isSneaking || ev.itemStack) return;
+  abrirComTentativas(p, telaMeditacao);
+});
+
 world.beforeEvents.worldInitialize.subscribe((ev) => {
   ev.blockComponentRegistry.registerCustomComponent("sp:quadro", {
     onPlayerInteract: (e) => {
@@ -189,6 +205,7 @@ world.beforeEvents.worldInitialize.subscribe((ev) => {
 world.afterEvents.playerLeave.subscribe((ev) => {
   esquecer(ev.playerId);
   esquecerRegiao(ev.playerId);
+  esquecerMeditacao(ev.playerId);
 });
 world.beforeEvents.playerLeave.subscribe((ev) => {
   try {

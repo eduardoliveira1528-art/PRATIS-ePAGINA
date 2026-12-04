@@ -51,6 +51,17 @@ um bestiário que vai sendo preenchido conforme você caça.
 7. **Mercador.** Fale com o mercador dos povoados (ou use o Diário). Gaste florins com elixires, bombas, prata e mutágenos, ou venda partes de monstros.
 8. **Chefes.** Prepare um item de ritual e use-o: o chefe surge à sua frente depois de 3 segundos.
 
+### Meditação
+- **Como meditar:** agache e use o **Diário**, agache e use uma **fogueira** com a mão vazia, ou escolha
+  *Meditar* no Diário.
+- **Duração:** 1, 3 ou 6 horas, ou até o amanhecer, o meio-dia ou o anoitecer. O tempo do mundo avança.
+- **Ao terminar:** vida e vigor cheios, toxicidade zerada e efeitos negativos removidos.
+- **Elixires:** **só os que estão no seu inventário** são reabastecidos, até **3 doses** de cada
+  (**5** na Escola da Mantícora). Se você bebeu a última dose de um elixir, ele não volta: guarde sempre
+  ao menos 1. O Elixir da Mutação nunca é reabastecido.
+- **Restrições:** não dá para meditar com inimigos por perto, logo depois de uma luta ou dentro d'água.
+  Se você se mexer ou um monstro chegar, a meditação é interrompida.
+
 ### Barra de ação (HUD)
 `Vigor ||||||||  Tox ||||  | Runa da Brasa | Óleo 32 (!) Colar vibra: 3`
 
