@@ -128,6 +128,9 @@ suprimentos, Quadro de Avisos, pátio de treino com bonecos, além de **4 bruxos
 - **Bruxos**: falas da escola e conselhos sobre monstros. Eles andam pelo pátio, mas não saem da fortaleza.
 - No Diário, *Minha Escola → Viajar para a Fortaleza* leva você de volta (espera de 2 minutos entre viagens).
 
+Visual das 8 fortalezas (gerado a partir do código de construção):
+`previews/construcoes/fortalezas_1.png` e `previews/construcoes/fortalezas_2.png`.
+
 ### Povoados e regiões
 Enquanto você explora, **povoados** aparecem pelo mapa (aproximadamente um a cada 300 blocos). O estilo de
 cada um depende do terreno onde ele surge:
@@ -140,6 +143,8 @@ cada um depende do terreno onde ele surge:
 | Campos do Pomar | Vila do Pomar | planícies |
 | Costa das Brumas | Porto dos Pescadores | praias e litoral (palafitas) |
 | Bosques Antigos | Aldeia dos Lenhadores | florestas densas |
+
+Visual dos 6 povoados: `previews/construcoes/povoados.png`.
 
 Cada povoado tem praça com **Quadro de Avisos** (contratos), casas, aldeões, plantações e um **mercador**.
 Ao entrar em cada tipo de terreno, o nome da região aparece na tela. O *Mapa* do Diário mostra as
