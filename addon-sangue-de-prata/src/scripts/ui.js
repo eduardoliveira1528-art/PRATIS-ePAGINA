@@ -7,6 +7,7 @@ import { darItem, contarItem, removerItem, som, dist } from "./util.js";
 import { telaEscolhaInicial, irParaFortaleza, infoFortaleza } from "./fortaleza.js";
 import { vilaMaisProxima, listaVilas } from "./vilas.js";
 import { telaMeditacao } from "./meditacao.js";
+import { abrirLivro } from "./livro.js";
 
 const nome = (id) => DADOS.nomes[id] || id;
 
@@ -353,10 +354,11 @@ export async function abrirDiario(p) {
     .button("Mercador")
     .button("Meditar")
     .button("Mapa: Fortalezas e Povoados")
-    .button("Guia do Caçador");
+    .button("Guia do Caçador")
+    .button("§1Livro do Caçador (manual)");
   const r = await f.show(p);
   if (r.canceled || r.selection === undefined) return;
-  const telas = [telaStatus, telaEscolha, telaBestiario, telaContratos, telaLoja, telaMeditacao, telaMapa, telaAjuda];
+  const telas = [telaStatus, telaEscolha, telaBestiario, telaContratos, telaLoja, telaMeditacao, telaMapa, telaAjuda, abrirLivro];
   return telas[r.selection](p);
 }
 

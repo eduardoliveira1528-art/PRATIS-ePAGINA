@@ -15,6 +15,29 @@ um bestiário que vai sendo preenchido conforme você caça.
 
 ---
 
+## Arquivos prontos (pasta `dist/`)
+
+| Arquivo | O que é |
+|---|---|
+| `SangueDePrata.mcaddon` | O addon. Abra o arquivo para importar no Minecraft. |
+| `SangueDePrata_MundoDeTeste.mcworld` | Mundo de teste já com o addon ativado (sobrevivência, comandos ligados, coordenadas visíveis e inventário mantido ao morrer). |
+| `Livro_do_Cacador.pdf` | Manual ilustrado: escolas, combate, alquimia, todas as receitas com ícones, bestiário, mapa e símbolos da tela. |
+
+## Livro do Caçador (dentro do jogo)
+Você recebe o **Livro do Caçador** ao entrar no mundo. Ele também está no Diário e tem receita própria:
+livro + pepita de ferro. O livro tem 9 capítulos com ícones:
+- primeiros passos;
+- as 8 escolas, com as peças de cada uma;
+- combate;
+- runas;
+- alquimia e meditação;
+- **todas as receitas** (grade com letras coloridas, legenda e botões com o ícone de cada ingrediente);
+- monstros e fraquezas;
+- fortalezas e povoados;
+- símbolos da tela.
+
+Ao tocar num ingrediente, o livro abre a receita dele ou mostra onde consegui-lo.
+
 ## Instalação
 
 1. Baixe **`dist/SangueDePrata.mcaddon`** e abra o arquivo no dispositivo onde o Minecraft está
@@ -234,6 +257,12 @@ Para mudar monstros, valores, receitas ou textos, edite `ferramentas/dados.py` (
 pip install pillow
 python3 ferramentas/gerar.py
 ```
+Depois de `gerar.py`, gere o livro em PDF e o mundo de teste:
+```bash
+python3 ferramentas/livro_pdf.py   # dist/Livro_do_Cacador.pdf (precisa do Playwright/Chromium)
+python3 ferramentas/mundo.py       # dist/SangueDePrata_MundoDeTeste.mcworld
+```
+
 
 Os modelos 3D, as texturas, os ícones, as entidades, as regras de spawn, os loots, as receitas e
 os pacotes `.mcaddon` são todos recriados.

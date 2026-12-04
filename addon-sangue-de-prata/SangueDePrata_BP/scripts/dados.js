@@ -1621,6 +1621,7 @@ export const DADOS = {
   "sp:ritual_dragao": "Ovo de Brasas",
   "sp:ritual_rainha": "Casulo da Rainha",
   "sp:diario": "Diário do Caçador",
+  "sp:livro_cacador": "Livro do Caçador",
   "sp:gravura_runas": "Gravura de Runas",
   "sp:colar_lobo": "Colar da Escola do Lobo",
   "sp:colar_gato": "Colar da Escola do Gato",
@@ -1810,5 +1811,1474 @@ export const DADOS = {
    ],
    "palafita": false
   }
+ },
+ "receitas": [
+  {
+   "res": "sp:antidoto",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "minecraft:honeycomb",
+    "minecraft:sweet_berries"
+   ]
+  },
+  {
+   "res": "sp:bancada_alquimia",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "GBG",
+    "PPP",
+    "P P"
+   ],
+   "chave": {
+    "G": "minecraft:glass_bottle",
+    "B": "minecraft:brewing_stand",
+    "P": "minecraft:planks"
+   }
+  },
+  {
+   "res": "sp:bomba_estilhaco",
+   "n": 2,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:gunpowder",
+    "minecraft:gunpowder",
+    "minecraft:flint",
+    "minecraft:iron_nugget"
+   ]
+  },
+  {
+   "res": "sp:bomba_fogo",
+   "n": 2,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:gunpowder",
+    "minecraft:blaze_powder"
+   ]
+  },
+  {
+   "res": "sp:bomba_gelo",
+   "n": 2,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:gunpowder",
+    "minecraft:snowball",
+    "minecraft:ice"
+   ]
+  },
+  {
+   "res": "sp:bomba_prata",
+   "n": 2,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:gunpowder",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:botas_garca",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "I I",
+    "E E"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:prismarine_shard"
+   }
+  },
+  {
+   "res": "sp:botas_gato",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "I I",
+    "E E"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:string"
+   }
+  },
+  {
+   "res": "sp:botas_grifo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "I I",
+    "E E"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:feather"
+   }
+  },
+  {
+   "res": "sp:botas_lince",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "I I",
+    "E E"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:rabbit_foot"
+   }
+  },
+  {
+   "res": "sp:botas_lobo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "I I",
+    "E E"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:bone"
+   }
+  },
+  {
+   "res": "sp:botas_manticora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "I I",
+    "E E"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:glowstone_dust"
+   }
+  },
+  {
+   "res": "sp:botas_urso",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "I I",
+    "E E"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:leather"
+   }
+  },
+  {
+   "res": "sp:botas_vibora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "I I",
+    "E E"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:spider_eye"
+   }
+  },
+  {
+   "res": "sp:calcas_garca",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:prismarine_shard"
+   }
+  },
+  {
+   "res": "sp:calcas_gato",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:string"
+   }
+  },
+  {
+   "res": "sp:calcas_grifo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:feather"
+   }
+  },
+  {
+   "res": "sp:calcas_lince",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:rabbit_foot"
+   }
+  },
+  {
+   "res": "sp:calcas_lobo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:bone"
+   }
+  },
+  {
+   "res": "sp:calcas_manticora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:glowstone_dust"
+   }
+  },
+  {
+   "res": "sp:calcas_urso",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:leather"
+   }
+  },
+  {
+   "res": "sp:calcas_vibora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:spider_eye"
+   }
+  },
+  {
+   "res": "sp:capacete_garca",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:prismarine_shard"
+   }
+  },
+  {
+   "res": "sp:capacete_gato",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:string"
+   }
+  },
+  {
+   "res": "sp:capacete_grifo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:feather"
+   }
+  },
+  {
+   "res": "sp:capacete_lince",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:rabbit_foot"
+   }
+  },
+  {
+   "res": "sp:capacete_lobo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:bone"
+   }
+  },
+  {
+   "res": "sp:capacete_manticora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:glowstone_dust"
+   }
+  },
+  {
+   "res": "sp:capacete_urso",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:leather"
+   }
+  },
+  {
+   "res": "sp:capacete_vibora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "IEI",
+    "L L"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:spider_eye"
+   }
+  },
+  {
+   "res": "sp:colar_garca",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " C ",
+    "SES",
+    " S "
+   ],
+   "chave": {
+    "C": "minecraft:chain",
+    "S": "sp:lingote_prata",
+    "E": "minecraft:prismarine_shard"
+   }
+  },
+  {
+   "res": "sp:colar_gato",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " C ",
+    "SES",
+    " S "
+   ],
+   "chave": {
+    "C": "minecraft:chain",
+    "S": "sp:lingote_prata",
+    "E": "minecraft:string"
+   }
+  },
+  {
+   "res": "sp:colar_grifo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " C ",
+    "SES",
+    " S "
+   ],
+   "chave": {
+    "C": "minecraft:chain",
+    "S": "sp:lingote_prata",
+    "E": "minecraft:feather"
+   }
+  },
+  {
+   "res": "sp:colar_lince",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " C ",
+    "SES",
+    " S "
+   ],
+   "chave": {
+    "C": "minecraft:chain",
+    "S": "sp:lingote_prata",
+    "E": "minecraft:rabbit_foot"
+   }
+  },
+  {
+   "res": "sp:colar_lobo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " C ",
+    "SES",
+    " S "
+   ],
+   "chave": {
+    "C": "minecraft:chain",
+    "S": "sp:lingote_prata",
+    "E": "minecraft:bone"
+   }
+  },
+  {
+   "res": "sp:colar_manticora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " C ",
+    "SES",
+    " S "
+   ],
+   "chave": {
+    "C": "minecraft:chain",
+    "S": "sp:lingote_prata",
+    "E": "minecraft:glowstone_dust"
+   }
+  },
+  {
+   "res": "sp:colar_urso",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " C ",
+    "SES",
+    " S "
+   ],
+   "chave": {
+    "C": "minecraft:chain",
+    "S": "sp:lingote_prata",
+    "E": "minecraft:leather"
+   }
+  },
+  {
+   "res": "sp:colar_vibora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " C ",
+    "SES",
+    " S "
+   ],
+   "chave": {
+    "C": "minecraft:chain",
+    "S": "sp:lingote_prata",
+    "E": "minecraft:spider_eye"
+   }
+  },
+  {
+   "res": "sp:diario",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "minecraft:book",
+    "minecraft:feather",
+    "minecraft:ink_sac"
+   ]
+  },
+  {
+   "res": "sp:elixir_carvalho",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "minecraft:golden_apple",
+    "sp:garra_fera"
+   ]
+  },
+  {
+   "res": "sp:elixir_furia",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "minecraft:blaze_powder",
+    "sp:pelo_amaldicoado"
+   ]
+  },
+  {
+   "res": "sp:elixir_mare",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "minecraft:pufferfish",
+    "minecraft:kelp"
+   ]
+  },
+  {
+   "res": "sp:elixir_mutacao",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:mutageno",
+    "sp:mutageno",
+    "minecraft:nether_wart",
+    "minecraft:ghast_tear"
+   ]
+  },
+  {
+   "res": "sp:elixir_olho_coruja",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "minecraft:glow_berries",
+    "minecraft:feather"
+   ]
+  },
+  {
+   "res": "sp:elixir_pele_pedra",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:couro_ogroide",
+    "minecraft:iron_ingot"
+   ]
+  },
+  {
+   "res": "sp:elixir_salamandra",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:nucleo_elemental",
+    "minecraft:magma_cream"
+   ]
+  },
+  {
+   "res": "sp:elixir_sangue",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:sangue_vampirico",
+    "minecraft:redstone"
+   ]
+  },
+  {
+   "res": "sp:elixir_seiva",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "minecraft:glistering_melon_slice",
+    "minecraft:sweet_berries"
+   ]
+  },
+  {
+   "res": "sp:elixir_sombra",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:essencia_espectral",
+    "minecraft:fermented_spider_eye"
+   ]
+  },
+  {
+   "res": "sp:elixir_vento",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "minecraft:sugar",
+    "sp:pena_hibrida"
+   ]
+  },
+  {
+   "res": "sp:espada_aco",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "  I",
+    " I ",
+    "S  "
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+   }
+  },
+  {
+   "res": "sp:espada_aco_garca",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_aco",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_shard",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:espada_aco_gato",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_aco",
+    "minecraft:string",
+    "minecraft:string",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:espada_aco_grifo",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_aco",
+    "minecraft:feather",
+    "minecraft:feather",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:espada_aco_lince",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_aco",
+    "minecraft:rabbit_foot",
+    "minecraft:rabbit_foot",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:espada_aco_lobo",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_aco",
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:espada_aco_manticora",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_aco",
+    "minecraft:glowstone_dust",
+    "minecraft:glowstone_dust",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:espada_aco_urso",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_aco",
+    "minecraft:leather",
+    "minecraft:leather",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:espada_aco_vibora",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_aco",
+    "minecraft:spider_eye",
+    "minecraft:spider_eye",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:espada_prata",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "  I",
+    " I ",
+    "S  "
+   ],
+   "chave": {
+    "I": "sp:lingote_prata",
+    "S": "minecraft:stick"
+   }
+  },
+  {
+   "res": "sp:espada_prata_garca",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_prata",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_shard",
+    "sp:lingote_prata",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:espada_prata_gato",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_prata",
+    "minecraft:string",
+    "minecraft:string",
+    "sp:lingote_prata",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:espada_prata_grifo",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_prata",
+    "minecraft:feather",
+    "minecraft:feather",
+    "sp:lingote_prata",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:espada_prata_lince",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_prata",
+    "minecraft:rabbit_foot",
+    "minecraft:rabbit_foot",
+    "sp:lingote_prata",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:espada_prata_lobo",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_prata",
+    "minecraft:bone",
+    "minecraft:bone",
+    "sp:lingote_prata",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:espada_prata_manticora",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_prata",
+    "minecraft:glowstone_dust",
+    "minecraft:glowstone_dust",
+    "sp:lingote_prata",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:espada_prata_urso",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_prata",
+    "minecraft:leather",
+    "minecraft:leather",
+    "sp:lingote_prata",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:espada_prata_vibora",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "sp:espada_prata",
+    "minecraft:spider_eye",
+    "minecraft:spider_eye",
+    "sp:lingote_prata",
+    "sp:lingote_prata"
+   ]
+  },
+  {
+   "res": "sp:lingote_prata",
+   "n": 1,
+   "tipo": "forno",
+   "ing": [
+    "sp:prata_bruta"
+   ]
+  },
+  {
+   "res": "sp:gravura_runas",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " A ",
+    "ASA",
+    " A "
+   ],
+   "chave": {
+    "A": "minecraft:amethyst_shard",
+    "S": "sp:lingote_prata"
+   }
+  },
+  {
+   "res": "sp:livro_cacador",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "mesa",
+   "ing": [
+    "minecraft:book",
+    "minecraft:iron_nugget"
+   ]
+  },
+  {
+   "res": "sp:oleo_amaldicoado",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:pelo_amaldicoado",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_draconico",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:escama_draconica",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_elemental",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:nucleo_elemental",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_espectro",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:essencia_espectral",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_fera",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:garra_fera",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_hibrido",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:pena_hibrida",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_insetoide",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:quitina",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_necrofago",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:presa_necrofago",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_ogroide",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:couro_ogroide",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:oleo_vampirico",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "minecraft:glass_bottle",
+    "sp:sangue_vampirico",
+    "minecraft:bone_meal"
+   ]
+  },
+  {
+   "res": "sp:peitoral_garca",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L L",
+    "IEI",
+    "ILI"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:prismarine_shard"
+   }
+  },
+  {
+   "res": "sp:peitoral_gato",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L L",
+    "IEI",
+    "ILI"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:string"
+   }
+  },
+  {
+   "res": "sp:peitoral_grifo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L L",
+    "IEI",
+    "ILI"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:feather"
+   }
+  },
+  {
+   "res": "sp:peitoral_lince",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L L",
+    "IEI",
+    "ILI"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:rabbit_foot"
+   }
+  },
+  {
+   "res": "sp:peitoral_lobo",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L L",
+    "IEI",
+    "ILI"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:bone"
+   }
+  },
+  {
+   "res": "sp:peitoral_manticora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L L",
+    "IEI",
+    "ILI"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:glowstone_dust"
+   }
+  },
+  {
+   "res": "sp:peitoral_urso",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L L",
+    "IEI",
+    "ILI"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:leather"
+   }
+  },
+  {
+   "res": "sp:peitoral_vibora",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "L L",
+    "IEI",
+    "ILI"
+   ],
+   "chave": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "E": "minecraft:spider_eye"
+   }
+  },
+  {
+   "res": "sp:quadro_avisos",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    "AAA",
+    "PPP",
+    "S S"
+   ],
+   "chave": {
+    "A": "minecraft:paper",
+    "P": "minecraft:planks",
+    "S": "minecraft:stick"
+   }
+  },
+  {
+   "res": "sp:ritual_dragao",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "sp:escama_draconica",
+    "sp:escama_draconica",
+    "sp:escama_draconica",
+    "minecraft:blaze_rod",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "res": "sp:ritual_guardiao",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "sp:garra_fera",
+    "sp:garra_fera",
+    "minecraft:moss_block",
+    "minecraft:bone",
+    "minecraft:oak_sapling"
+   ]
+  },
+  {
+   "res": "sp:ritual_rainha",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "sp:quitina",
+    "sp:quitina",
+    "sp:quitina",
+    "minecraft:cobweb",
+    "minecraft:spider_eye"
+   ]
+  },
+  {
+   "res": "sp:ritual_vampiro",
+   "n": 1,
+   "tipo": "livre",
+   "bancada": "alquimia",
+   "ing": [
+    "sp:sangue_vampirico",
+    "sp:sangue_vampirico",
+    "sp:sangue_vampirico",
+    "minecraft:gold_ingot",
+    "minecraft:redstone_block"
+   ]
+  }
+ ],
+ "icones": {
+  "sp:prata_bruta": "textures/items/sp/prata_bruta",
+  "sp:lingote_prata": "textures/items/sp/lingote_prata",
+  "sp:florim": "textures/items/sp/florim",
+  "sp:mutageno": "textures/items/sp/mutageno",
+  "sp:presa_necrofago": "textures/items/sp/presa_necrofago",
+  "sp:essencia_espectral": "textures/items/sp/essencia_espectral",
+  "sp:pelo_amaldicoado": "textures/items/sp/pelo_amaldicoado",
+  "sp:pena_hibrida": "textures/items/sp/pena_hibrida",
+  "sp:escama_draconica": "textures/items/sp/escama_draconica",
+  "sp:quitina": "textures/items/sp/quitina",
+  "sp:couro_ogroide": "textures/items/sp/couro_ogroide",
+  "sp:nucleo_elemental": "textures/items/sp/nucleo_elemental",
+  "sp:sangue_vampirico": "textures/items/sp/sangue_vampirico",
+  "sp:garra_fera": "textures/items/sp/garra_fera",
+  "sp:elixir_seiva": "textures/items/sp/elixir_seiva",
+  "sp:elixir_olho_coruja": "textures/items/sp/elixir_olho_coruja",
+  "sp:elixir_furia": "textures/items/sp/elixir_furia",
+  "sp:elixir_pele_pedra": "textures/items/sp/elixir_pele_pedra",
+  "sp:elixir_vento": "textures/items/sp/elixir_vento",
+  "sp:elixir_carvalho": "textures/items/sp/elixir_carvalho",
+  "sp:elixir_sombra": "textures/items/sp/elixir_sombra",
+  "sp:elixir_sangue": "textures/items/sp/elixir_sangue",
+  "sp:elixir_mare": "textures/items/sp/elixir_mare",
+  "sp:elixir_salamandra": "textures/items/sp/elixir_salamandra",
+  "sp:antidoto": "textures/items/sp/antidoto",
+  "sp:elixir_mutacao": "textures/items/sp/elixir_mutacao",
+  "sp:oleo_necrofago": "textures/items/sp/oleo_necrofago",
+  "sp:oleo_espectro": "textures/items/sp/oleo_espectro",
+  "sp:oleo_amaldicoado": "textures/items/sp/oleo_amaldicoado",
+  "sp:oleo_hibrido": "textures/items/sp/oleo_hibrido",
+  "sp:oleo_draconico": "textures/items/sp/oleo_draconico",
+  "sp:oleo_insetoide": "textures/items/sp/oleo_insetoide",
+  "sp:oleo_ogroide": "textures/items/sp/oleo_ogroide",
+  "sp:oleo_elemental": "textures/items/sp/oleo_elemental",
+  "sp:oleo_vampirico": "textures/items/sp/oleo_vampirico",
+  "sp:oleo_fera": "textures/items/sp/oleo_fera",
+  "sp:bomba_prata": "textures/items/sp/bomba_prata",
+  "sp:bomba_fogo": "textures/items/sp/bomba_fogo",
+  "sp:bomba_gelo": "textures/items/sp/bomba_gelo",
+  "sp:bomba_estilhaco": "textures/items/sp/bomba_estilhaco",
+  "sp:trofeu_guardiao": "textures/items/sp/trofeu_guardiao",
+  "sp:trofeu_vampiro": "textures/items/sp/trofeu_vampiro",
+  "sp:trofeu_dragao": "textures/items/sp/trofeu_dragao",
+  "sp:trofeu_rainha": "textures/items/sp/trofeu_rainha",
+  "sp:ritual_guardiao": "textures/items/sp/ritual_guardiao",
+  "sp:ritual_vampiro": "textures/items/sp/ritual_vampiro",
+  "sp:ritual_dragao": "textures/items/sp/ritual_dragao",
+  "sp:ritual_rainha": "textures/items/sp/ritual_rainha",
+  "sp:diario": "textures/items/sp/diario",
+  "sp:livro_cacador": "textures/items/sp/livro_cacador",
+  "sp:gravura_runas": "textures/items/sp/gravura_runas",
+  "sp:colar_lobo": "textures/items/sp/colar_lobo",
+  "sp:colar_gato": "textures/items/sp/colar_gato",
+  "sp:colar_grifo": "textures/items/sp/colar_grifo",
+  "sp:colar_urso": "textures/items/sp/colar_urso",
+  "sp:colar_vibora": "textures/items/sp/colar_vibora",
+  "sp:colar_manticora": "textures/items/sp/colar_manticora",
+  "sp:colar_garca": "textures/items/sp/colar_garca",
+  "sp:colar_lince": "textures/items/sp/colar_lince",
+  "sp:espada_aco": "textures/items/sp/espada_aco",
+  "sp:espada_prata": "textures/items/sp/espada_prata",
+  "sp:espada_aco_lobo": "textures/items/sp/espada_aco_lobo",
+  "sp:espada_prata_lobo": "textures/items/sp/espada_prata_lobo",
+  "sp:espada_aco_gato": "textures/items/sp/espada_aco_gato",
+  "sp:espada_prata_gato": "textures/items/sp/espada_prata_gato",
+  "sp:espada_aco_grifo": "textures/items/sp/espada_aco_grifo",
+  "sp:espada_prata_grifo": "textures/items/sp/espada_prata_grifo",
+  "sp:espada_aco_urso": "textures/items/sp/espada_aco_urso",
+  "sp:espada_prata_urso": "textures/items/sp/espada_prata_urso",
+  "sp:espada_aco_vibora": "textures/items/sp/espada_aco_vibora",
+  "sp:espada_prata_vibora": "textures/items/sp/espada_prata_vibora",
+  "sp:espada_aco_manticora": "textures/items/sp/espada_aco_manticora",
+  "sp:espada_prata_manticora": "textures/items/sp/espada_prata_manticora",
+  "sp:espada_aco_garca": "textures/items/sp/espada_aco_garca",
+  "sp:espada_prata_garca": "textures/items/sp/espada_prata_garca",
+  "sp:espada_aco_lince": "textures/items/sp/espada_aco_lince",
+  "sp:espada_prata_lince": "textures/items/sp/espada_prata_lince",
+  "sp:capacete_lobo": "textures/items/sp/capacete_lobo",
+  "sp:peitoral_lobo": "textures/items/sp/peitoral_lobo",
+  "sp:calcas_lobo": "textures/items/sp/calcas_lobo",
+  "sp:botas_lobo": "textures/items/sp/botas_lobo",
+  "sp:capacete_gato": "textures/items/sp/capacete_gato",
+  "sp:peitoral_gato": "textures/items/sp/peitoral_gato",
+  "sp:calcas_gato": "textures/items/sp/calcas_gato",
+  "sp:botas_gato": "textures/items/sp/botas_gato",
+  "sp:capacete_grifo": "textures/items/sp/capacete_grifo",
+  "sp:peitoral_grifo": "textures/items/sp/peitoral_grifo",
+  "sp:calcas_grifo": "textures/items/sp/calcas_grifo",
+  "sp:botas_grifo": "textures/items/sp/botas_grifo",
+  "sp:capacete_urso": "textures/items/sp/capacete_urso",
+  "sp:peitoral_urso": "textures/items/sp/peitoral_urso",
+  "sp:calcas_urso": "textures/items/sp/calcas_urso",
+  "sp:botas_urso": "textures/items/sp/botas_urso",
+  "sp:capacete_vibora": "textures/items/sp/capacete_vibora",
+  "sp:peitoral_vibora": "textures/items/sp/peitoral_vibora",
+  "sp:calcas_vibora": "textures/items/sp/calcas_vibora",
+  "sp:botas_vibora": "textures/items/sp/botas_vibora",
+  "sp:capacete_manticora": "textures/items/sp/capacete_manticora",
+  "sp:peitoral_manticora": "textures/items/sp/peitoral_manticora",
+  "sp:calcas_manticora": "textures/items/sp/calcas_manticora",
+  "sp:botas_manticora": "textures/items/sp/botas_manticora",
+  "sp:capacete_garca": "textures/items/sp/capacete_garca",
+  "sp:peitoral_garca": "textures/items/sp/peitoral_garca",
+  "sp:calcas_garca": "textures/items/sp/calcas_garca",
+  "sp:botas_garca": "textures/items/sp/botas_garca",
+  "sp:capacete_lince": "textures/items/sp/capacete_lince",
+  "sp:peitoral_lince": "textures/items/sp/peitoral_lince",
+  "sp:calcas_lince": "textures/items/sp/calcas_lince",
+  "sp:botas_lince": "textures/items/sp/botas_lince",
+  "sp:minerio_prata": "textures/blocks/sp/minerio_prata",
+  "sp:bancada_alquimia": "textures/blocks/sp/bancada_lado",
+  "sp:quadro_avisos": "textures/blocks/sp/quadro_avisos",
+  "minecraft:amethyst_shard": "textures/items/amethyst_shard",
+  "minecraft:blaze_powder": "textures/items/blaze_powder",
+  "minecraft:blaze_rod": "textures/items/blaze_rod",
+  "minecraft:bone": "textures/items/bone",
+  "minecraft:bone_meal": "textures/items/dye_powder_white_new",
+  "minecraft:book": "textures/items/book_normal",
+  "minecraft:brewing_stand": "textures/items/brewing_stand",
+  "minecraft:chain": "textures/items/chain",
+  "minecraft:cobweb": "textures/blocks/web",
+  "minecraft:diamond": "textures/items/diamond",
+  "minecraft:feather": "textures/items/feather",
+  "minecraft:fermented_spider_eye": "textures/items/spider_eye_fermented",
+  "minecraft:flint": "textures/items/flint",
+  "minecraft:ghast_tear": "textures/items/ghast_tear",
+  "minecraft:glass_bottle": "textures/items/potion_bottle_empty",
+  "minecraft:glistering_melon_slice": "textures/items/melon_speckled",
+  "minecraft:glow_berries": "textures/items/glow_berries",
+  "minecraft:glowstone_dust": "textures/items/glowstone_dust",
+  "minecraft:gold_ingot": "textures/items/gold_ingot",
+  "minecraft:golden_apple": "textures/items/apple_golden",
+  "minecraft:gunpowder": "textures/items/gunpowder",
+  "minecraft:honeycomb": "textures/items/honeycomb",
+  "minecraft:ice": "textures/blocks/ice",
+  "minecraft:ink_sac": "textures/items/dye_powder_black",
+  "minecraft:iron_ingot": "textures/items/iron_ingot",
+  "minecraft:iron_nugget": "textures/items/iron_nugget",
+  "minecraft:kelp": "textures/items/kelp",
+  "minecraft:leather": "textures/items/leather",
+  "minecraft:magma_cream": "textures/items/magma_cream",
+  "minecraft:moss_block": "textures/blocks/moss_block",
+  "minecraft:nether_wart": "textures/items/nether_wart",
+  "minecraft:oak_sapling": "textures/blocks/sapling_oak",
+  "minecraft:paper": "textures/items/paper",
+  "minecraft:planks": "textures/blocks/planks_oak",
+  "minecraft:prismarine_shard": "textures/items/prismarine_shard",
+  "minecraft:pufferfish": "textures/items/fish_pufferfish_raw",
+  "minecraft:rabbit_foot": "textures/items/rabbit_foot",
+  "minecraft:redstone": "textures/items/redstone_dust",
+  "minecraft:redstone_block": "textures/blocks/redstone_block",
+  "minecraft:snowball": "textures/items/snowball",
+  "minecraft:spider_eye": "textures/items/spider_eye",
+  "minecraft:stick": "textures/items/stick",
+  "minecraft:string": "textures/items/string",
+  "minecraft:sugar": "textures/items/sugar",
+  "minecraft:sweet_berries": "textures/items/sweet_berries"
+ },
+ "vanilla": {
+  "minecraft:amethyst_shard": "Fragmento de Ametista",
+  "minecraft:blaze_powder": "Pó de Blaze",
+  "minecraft:blaze_rod": "Vara de Blaze",
+  "minecraft:bone": "Osso",
+  "minecraft:bone_meal": "Farinha de Osso",
+  "minecraft:book": "Livro",
+  "minecraft:brewing_stand": "Suporte de Poções",
+  "minecraft:chain": "Corrente",
+  "minecraft:cobweb": "Teia",
+  "minecraft:diamond": "Diamante",
+  "minecraft:feather": "Pena",
+  "minecraft:fermented_spider_eye": "Olho de Aranha Fermentado",
+  "minecraft:flint": "Sílex",
+  "minecraft:ghast_tear": "Lágrima de Ghast",
+  "minecraft:glass_bottle": "Garrafa de Vidro",
+  "minecraft:glistering_melon_slice": "Fatia de Melancia Reluzente",
+  "minecraft:glow_berries": "Bagas Brilhantes",
+  "minecraft:glowstone_dust": "Pó de Pedra Luminosa",
+  "minecraft:gold_ingot": "Barra de Ouro",
+  "minecraft:golden_apple": "Maçã Dourada",
+  "minecraft:gunpowder": "Pólvora",
+  "minecraft:honeycomb": "Favo de Mel",
+  "minecraft:ice": "Gelo",
+  "minecraft:ink_sac": "Bolsa de Tinta",
+  "minecraft:iron_ingot": "Barra de Ferro",
+  "minecraft:iron_nugget": "Pepita de Ferro",
+  "minecraft:kelp": "Alga",
+  "minecraft:leather": "Couro",
+  "minecraft:magma_cream": "Creme de Magma",
+  "minecraft:moss_block": "Bloco de Musgo",
+  "minecraft:nether_wart": "Fungo do Nether",
+  "minecraft:oak_sapling": "Muda de Carvalho",
+  "minecraft:paper": "Papel",
+  "minecraft:planks": "Tábuas (qualquer)",
+  "minecraft:prismarine_shard": "Fragmento de Prismarinho",
+  "minecraft:pufferfish": "Baiacu",
+  "minecraft:rabbit_foot": "Pé de Coelho",
+  "minecraft:redstone": "Redstone",
+  "minecraft:redstone_block": "Bloco de Redstone",
+  "minecraft:snowball": "Bola de Neve",
+  "minecraft:spider_eye": "Olho de Aranha",
+  "minecraft:stick": "Graveto",
+  "minecraft:string": "Linha",
+  "minecraft:sugar": "Açúcar",
+  "minecraft:sweet_berries": "Frutas Doces"
  }
 };

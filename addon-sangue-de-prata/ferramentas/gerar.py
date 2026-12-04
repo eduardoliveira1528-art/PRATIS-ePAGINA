@@ -20,6 +20,7 @@ from dados import (NS, ESCOLAS, CATEGORIAS, RUNAS, MONSTROS, AO_ACERTAR, ROUBO_V
 import modelos  # noqa: E402
 import icones  # noqa: E402
 import npcs  # noqa: E402
+from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
 
 RAIZ = os.path.dirname(AQUI)
@@ -28,7 +29,7 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 2, 0]
+VERSAO = [1, 3, 0]
 MIN_ENGINE = [1, 21, 50]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
@@ -238,6 +239,9 @@ def gerar_itens():
     item_simples("diario", "Diário do Caçador", desenhar("livro", {"1": "#6b3f22", "2": "#3b2213", "3": "#d8dee8",
                                                                    "4": "#e8dcc0", "5": "#c9a26b"}),
                  stack=1, cat="equipment")
+    item_simples("livro_cacador", "Livro do Caçador", desenhar("livro", {"1": "#2a2f3a", "2": "#14171e", "3": "#c9ced6",
+                                                                        "4": "#d8cfb8", "5": "#9fb3c8"}),
+                 stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
     item_simples("gravura_runas", "Gravura de Runas", desenhar("runa", {"1": "#6a6d74", "2": "#3d3f45", "3": "#4fe3ff"}),
                  stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
     for esc in ESCOLAS:
@@ -475,6 +479,7 @@ def gerar_receitas():
                    "sp:bancada_alquimia")
     RECEITAS_TXT.append(("Bancada de Alquimia", "Garrafa + Suporte de Poções + Garrafa / 3 Tábuas / Tábua _ Tábua"))
     receita_shapeless("diario", ["minecraft:book", "minecraft:feather", "minecraft:ink_sac"], "sp:diario")
+    receita_shapeless("livro_cacador", ["minecraft:book", "minecraft:iron_nugget"], "sp:livro_cacador")
     RECEITAS_TXT.append(("Diário do Caçador", "Livro + Pena + Bolsa de Tinta"))
     receita_shaped("gravura_runas", [" A ", "ASA", " A "], {"A": "minecraft:amethyst_shard", "S": "sp:lingote_prata"},
                    "sp:gravura_runas")
@@ -1080,6 +1085,40 @@ def gerar_npcs():
                    {"A": "minecraft:paper", "P": "tag:minecraft:planks", "S": "minecraft:stick"}, "sp:quadro_avisos")
 
 
+def receitas_para_livro():
+    """Lê as receitas geradas e devolve uma lista simples para o Livro do Caçador."""
+    out = []
+    pasta = os.path.join(BP, "recipes")
+    for nome in sorted(os.listdir(pasta)):
+        j = json.load(open(os.path.join(pasta, nome), encoding="utf-8"))
+        tipo = [k for k in j if k.startswith("minecraft:recipe")][0]
+        r = j[tipo]
+
+        def iid(v):
+            if isinstance(v, str):
+                return v
+            return v.get("item") or v.get("tag")
+        if tipo == "minecraft:recipe_furnace":
+            out.append({"res": r["output"], "n": 1, "tipo": "forno", "ing": [r["input"]]})
+            continue
+        bancada = "alquimia" if "sp_alquimia" in r["tags"] else "mesa"
+        res = r["result"]["item"]
+        n = r["result"].get("count", 1)
+        if tipo == "minecraft:recipe_shaped":
+            out.append({"res": res, "n": n, "tipo": "formato", "bancada": bancada,
+                        "padrao": r["pattern"], "chave": {k: iid(v) for k, v in r["key"].items()}})
+        else:
+            out.append({"res": res, "n": n, "tipo": "livre", "bancada": bancada, "ing": [iid(v) for v in r["ingredients"]]})
+    return out
+
+
+def icones_para_livro():
+    ic = {f"{NS}:{k[len(NS) + 1:]}": v["textures"] for k, v in ITEM_TEX.items()}
+    ic.update(ICONES_BLOCOS)
+    ic.update({k: v[1] for k, v in VANILLA.items()})
+    return ic
+
+
 def dados_script():
     monstros = {}
     for mon in MONSTROS:
@@ -1107,6 +1146,9 @@ def dados_script():
         "partes": {f"sp:{c['parte']}": cid for cid, c in CATEGORIAS.items()},
         "nomes": NOMES_ITENS,
         "vilas": VILAS,
+        "receitas": receitas_para_livro(),
+        "icones": icones_para_livro(),
+        "vanilla": {k: v[0] for k, v in VANILLA.items()},
     }
     js = ("// Arquivo gerado automaticamente por ferramentas/gerar.py — não edite à mão.\n"
           "export const DADOS = " + json.dumps(dados, ensure_ascii=False, indent=1) + ";\n")

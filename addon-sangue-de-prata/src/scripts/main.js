@@ -14,6 +14,7 @@ import { abrirDiario, telaEscolha, progressoContrato, abrirComTentativas, telaCo
 import { telaEscolhaInicial, tickNpcs, falarComMestre, falarComBruxo } from "./fortaleza.js";
 import { tickVilas, tickRegioes, esquecerRegiao } from "./vilas.js";
 import { telaMeditacao, marcarCombate, esquecerMeditacao } from "./meditacao.js";
+import { abrirLivro } from "./livro.js";
 
 // ---------------------------------------------------------------------------
 // Uso de itens
@@ -24,6 +25,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
   const id = ev.itemStack.typeId;
   if (!id.startsWith("sp:")) return;
 
+  if (id === "sp:livro_cacador") return abrirComTentativas(p, abrirLivro);
   if (id === "sp:diario") return abrirComTentativas(p, p.isSneaking ? telaMeditacao : abrirDiario);
   if (id === "sp:gravura_runas") return p.isSneaking ? trocarRuna(p) : lancarRuna(p);
   if (id.startsWith("sp:oleo_")) return aplicarOleo(p, id);
@@ -151,8 +153,9 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
     p.setDynamicProperty("sp:recebeu", true);
     system.runTimeout(() => {
       darItem(p, "sp:diario", 1);
+      darItem(p, "sp:livro_cacador", 1);
       p.sendMessage("§7§l=== Sangue de Prata ===");
-      p.sendMessage("§fVocê recebeu o §6Diário do Caçador§f: bestiário, contratos, mapa e guia.");
+      p.sendMessage("§fVocê recebeu o §6Diário do Caçador§f (bestiário, contratos, mapa) e o §bLivro do Caçador§f, o manual com receitas e símbolos.");
     }, 40);
   }
   // Sem escola: a Prova das Mutações aparece logo que o jogador entra
