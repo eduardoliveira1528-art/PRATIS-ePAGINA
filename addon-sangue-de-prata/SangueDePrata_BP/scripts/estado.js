@@ -19,6 +19,11 @@ function json(v, padrao) {
   }
 }
 
+/** Escolas de versões antigas do addon deixam de existir: o jogador escolhe de novo. */
+function escolaValida(id) {
+  return DADOS.escolas[id] ? id : "";
+}
+
 /**
  * @typedef {{
  *  escola: string, vigor: number, tox: number, runa: number, oleo: string, oleoCargas: number,
@@ -32,7 +37,7 @@ export function st(p) {
   let s = cache.get(p.id);
   if (!s) {
     s = {
-      escola: str(p.getDynamicProperty("sp:escola"), ""),
+      escola: escolaValida(str(p.getDynamicProperty("sp:escola"), "")),
       vigor: num(p.getDynamicProperty("sp:vigor"), 100),
       tox: num(p.getDynamicProperty("sp:tox"), 0),
       runa: num(p.getDynamicProperty("sp:runa"), 0),
