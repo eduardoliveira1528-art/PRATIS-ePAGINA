@@ -981,8 +981,8 @@ def animacoes():
         "corpo": {"rotation": [0, f"math.sin({t} * 50) * 5", 0]},
     }}
     A["animation.sp.povo.ouvir"] = {"loop": True, "bones": {
-        "braco_d": {"rotation": ["v.idx % 3 == 0 ? -62 : -10", "v.idx % 3 == 0 ? 40 : 0", "v.idx % 3 == 0 ? 0 : 6"]},
-        "braco_e": {"rotation": ["v.idx % 3 == 0 ? -58 : -14", "v.idx % 3 == 0 ? -40 : 0", "v.idx % 3 == 0 ? 0 : -6"]},
+        "braco_d": {"rotation": ["math.mod(v.idx, 3) == 0 ? -62 : -10", "math.mod(v.idx, 3) == 0 ? 40 : 0", "math.mod(v.idx, 3) == 0 ? 0 : 6"]},
+        "braco_e": {"rotation": ["math.mod(v.idx, 3) == 0 ? -58 : -14", "math.mod(v.idx, 3) == 0 ? -40 : 0", "math.mod(v.idx, 3) == 0 ? 0 : -6"]},
         "cabeca": {"rotation": [f"math.max(0, math.sin({t} * 70)) * 8", 0, 7]},
     }}
     A["animation.sp.povo.acenar"] = {"loop": True, "bones": {

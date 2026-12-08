@@ -666,7 +666,7 @@ RITUAIS = {
     "ritual_dragao": dict(nome="Ovo de Brasas", chefe="dragao_anciao", cor="#e0b040",
                           receita=["sp:escama_draconica", "sp:escama_draconica", "sp:escama_draconica", "minecraft:blaze_rod", "minecraft:diamond"]),
     "ritual_rainha": dict(nome="Casulo da Rainha", chefe="rainha_cripta", cor="#c04cff",
-                          receita=["sp:quitina", "sp:quitina", "sp:quitina", "minecraft:cobweb", "minecraft:spider_eye"]),
+                          receita=["sp:quitina", "sp:quitina", "sp:quitina", "minecraft:web", "minecraft:spider_eye"]),
 }
 
 # Loja do Diário: (item, quantidade, preço em florins)

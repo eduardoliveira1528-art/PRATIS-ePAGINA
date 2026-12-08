@@ -9,7 +9,7 @@ VANILLA = {
     "minecraft:book": ("Livro", "textures/items/book_normal", "#7a4a2a"),
     "minecraft:brewing_stand": ("Suporte de Poções", "textures/items/brewing_stand", "#c9a040"),
     "minecraft:chain": ("Corrente", "textures/items/chain", "#5a6070"),
-    "minecraft:cobweb": ("Teia", "textures/blocks/web", "#e0e0e0"),
+    "minecraft:web": ("Teia", "textures/blocks/web", "#e0e0e0"),
     "minecraft:diamond": ("Diamante", "textures/items/diamond", "#5fe0e0"),
     "minecraft:feather": ("Pena", "textures/items/feather", "#f4f4f4"),
     "minecraft:fermented_spider_eye": ("Olho de Aranha Fermentado", "textures/items/spider_eye_fermented", "#b04050"),

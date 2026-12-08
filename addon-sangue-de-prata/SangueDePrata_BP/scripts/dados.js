@@ -3146,7 +3146,7 @@ export const DADOS = {
     "sp:quitina",
     "sp:quitina",
     "sp:quitina",
-    "minecraft:cobweb",
+    "minecraft:web",
     "minecraft:spider_eye"
    ]
   },
@@ -3294,7 +3294,7 @@ export const DADOS = {
   "minecraft:book": "textures/items/book_normal",
   "minecraft:brewing_stand": "textures/items/brewing_stand",
   "minecraft:chain": "textures/items/chain",
-  "minecraft:cobweb": "textures/blocks/web",
+  "minecraft:web": "textures/blocks/web",
   "minecraft:diamond": "textures/items/diamond",
   "minecraft:feather": "textures/items/feather",
   "minecraft:fermented_spider_eye": "textures/items/spider_eye_fermented",
@@ -3341,7 +3341,7 @@ export const DADOS = {
   "minecraft:book": "Livro",
   "minecraft:brewing_stand": "Suporte de Poções",
   "minecraft:chain": "Corrente",
-  "minecraft:cobweb": "Teia",
+  "minecraft:web": "Teia",
   "minecraft:diamond": "Diamante",
   "minecraft:feather": "Pena",
   "minecraft:fermented_spider_eye": "Olho de Aranha Fermentado",

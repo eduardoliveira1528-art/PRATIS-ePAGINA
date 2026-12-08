@@ -527,16 +527,16 @@
       "bones": {
         "braco_d": {
           "rotation": [
-            "v.idx % 3 == 0 ? -62 : -10",
-            "v.idx % 3 == 0 ? 40 : 0",
-            "v.idx % 3 == 0 ? 0 : 6"
+            "math.mod(v.idx, 3) == 0 ? -62 : -10",
+            "math.mod(v.idx, 3) == 0 ? 40 : 0",
+            "math.mod(v.idx, 3) == 0 ? 0 : 6"
           ]
         },
         "braco_e": {
           "rotation": [
-            "v.idx % 3 == 0 ? -58 : -14",
-            "v.idx % 3 == 0 ? -40 : 0",
-            "v.idx % 3 == 0 ? 0 : -6"
+            "math.mod(v.idx, 3) == 0 ? -58 : -14",
+            "math.mod(v.idx, 3) == 0 ? -40 : 0",
+            "math.mod(v.idx, 3) == 0 ? 0 : -6"
           ]
         },
         "cabeca": {
