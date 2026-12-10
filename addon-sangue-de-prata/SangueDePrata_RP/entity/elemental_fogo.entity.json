@@ -13,17 +13,15 @@
         "default": "geometry.sp.elemental_fogo"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle"
+        "vivo": "animation.sp.cri.elemental_fogo.vivo",
+        "anda": "animation.sp.cri.elemental_fogo.anda",
+        "golpe": "animation.sp.cri.elemental_fogo.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

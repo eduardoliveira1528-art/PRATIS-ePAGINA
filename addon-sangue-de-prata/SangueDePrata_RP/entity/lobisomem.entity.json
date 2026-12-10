@@ -13,19 +13,15 @@
         "default": "geometry.sp.lobisomem"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle",
-        "tail": "animation.sp.tail"
+        "vivo": "animation.sp.cri.lobisomem.vivo",
+        "anda": "animation.sp.cri.lobisomem.anda",
+        "golpe": "animation.sp.cri.lobisomem.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle",
-          "tail"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

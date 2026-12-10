@@ -13,15 +13,15 @@
         "default": "geometry.sp.aranha_cripta"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.arach.walk",
-        "attack": "animation.sp.quad.attack"
+        "vivo": "animation.sp.cri.aranha_cripta.vivo",
+        "anda": "animation.sp.cri.aranha_cripta.anda",
+        "golpe": "animation.sp.cri.aranha_cripta.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

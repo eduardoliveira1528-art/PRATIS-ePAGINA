@@ -13,15 +13,15 @@
         "default": "geometry.sp.banshee"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "float": "animation.sp.float",
-        "attack": "animation.sp.biped.attack"
+        "vivo": "animation.sp.cri.banshee.vivo",
+        "anda": "animation.sp.cri.banshee.anda",
+        "golpe": "animation.sp.cri.banshee.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "float",
-          "attack"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

@@ -13,17 +13,15 @@
         "default": "geometry.sp.sereia"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "float": "animation.sp.float",
-        "attack": "animation.sp.biped.attack",
-        "wings": "animation.sp.wings.v"
+        "vivo": "animation.sp.cri.sereia.vivo",
+        "anda": "animation.sp.cri.sereia.anda",
+        "golpe": "animation.sp.cri.sereia.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "float",
-          "attack",
-          "wings"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

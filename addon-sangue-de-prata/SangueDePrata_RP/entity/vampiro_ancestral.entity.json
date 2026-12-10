@@ -13,23 +13,21 @@
         "default": "geometry.sp.vampiro_ancestral"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle",
-        "wings": "animation.sp.wings.v",
-        "ruge": "animation.sp.chefe.ruge",
-        "conjura": "animation.sp.chefe.conjura"
+        "vivo": "animation.sp.cri.vampiro_ancestral.vivo",
+        "anda": "animation.sp.cri.vampiro_ancestral.anda",
+        "golpe": "animation.sp.cri.vampiro_ancestral.golpe",
+        "asas": "animation.sp.cri.vampiro_ancestral.asas",
+        "rugido": "animation.sp.cri.vampiro_ancestral.rugido",
+        "conjura": "animation.sp.cri.vampiro_ancestral.conjura"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle",
-          "wings",
+          "vivo",
+          "golpe",
+          "anda",
+          "asas",
           {
-            "ruge": "q.property('sp:poder') == 2"
+            "rugido": "q.property('sp:poder') == 2"
           },
           {
             "conjura": "q.property('sp:poder') == 3"

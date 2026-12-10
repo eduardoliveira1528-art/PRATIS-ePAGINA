@@ -13,17 +13,15 @@
         "default": "geometry.sp.golem_runas"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle"
+        "vivo": "animation.sp.cri.golem_runas.vivo",
+        "anda": "animation.sp.cri.golem_runas.anda",
+        "golpe": "animation.sp.cri.golem_runas.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

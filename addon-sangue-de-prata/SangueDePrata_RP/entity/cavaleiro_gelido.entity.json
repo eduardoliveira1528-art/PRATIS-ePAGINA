@@ -13,17 +13,15 @@
         "default": "geometry.sp.cavaleiro_gelido"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle"
+        "vivo": "animation.sp.cri.cavaleiro_gelido.vivo",
+        "anda": "animation.sp.cri.cavaleiro_gelido.anda",
+        "golpe": "animation.sp.cri.cavaleiro_gelido.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

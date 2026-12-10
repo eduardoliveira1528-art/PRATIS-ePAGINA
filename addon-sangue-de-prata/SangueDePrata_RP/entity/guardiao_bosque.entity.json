@@ -13,21 +13,19 @@
         "default": "geometry.sp.guardiao_bosque"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle",
-        "ruge": "animation.sp.chefe.ruge",
-        "conjura": "animation.sp.chefe.conjura"
+        "vivo": "animation.sp.cri.guardiao_bosque.vivo",
+        "anda": "animation.sp.cri.guardiao_bosque.anda",
+        "golpe": "animation.sp.cri.guardiao_bosque.golpe",
+        "rugido": "animation.sp.cri.guardiao_bosque.rugido",
+        "conjura": "animation.sp.cri.guardiao_bosque.conjura"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle",
+          "vivo",
+          "golpe",
+          "anda",
           {
-            "ruge": "q.property('sp:poder') == 2"
+            "rugido": "q.property('sp:poder') == 2"
           },
           {
             "conjura": "q.property('sp:poder') == 3"

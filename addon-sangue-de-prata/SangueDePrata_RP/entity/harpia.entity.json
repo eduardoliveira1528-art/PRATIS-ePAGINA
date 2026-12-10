@@ -13,21 +13,21 @@
         "default": "geometry.sp.harpia"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle",
-        "float": "animation.sp.float",
-        "wings": "animation.sp.wings.v"
+        "vivo": "animation.sp.cri.harpia.vivo",
+        "anda": "animation.sp.cri.harpia.anda",
+        "golpe": "animation.sp.cri.harpia.golpe",
+        "voo": "animation.sp.cri.harpia.voo"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle",
-          "float",
-          "wings"
+          "vivo",
+          "golpe",
+          {
+            "anda": "q.is_on_ground"
+          },
+          {
+            "voo": "!q.is_on_ground"
+          }
         ]
       },
       "render_controllers": [

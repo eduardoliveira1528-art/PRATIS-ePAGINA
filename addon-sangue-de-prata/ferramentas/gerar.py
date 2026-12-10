@@ -28,6 +28,7 @@ import armaduras3d  # noqa: E402
 import personagens3d  # noqa: E402
 import espadas3d  # noqa: E402
 import dragoes  # noqa: E402
+import criaturas  # noqa: E402
 from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
 from historia import MUNDO, NACOES, REINOS, CAPITULOS, FINAIS, PERSONAGENS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
@@ -885,8 +886,11 @@ def cliente_monstro(mon, geo):
     rig = mon["rig"]
     anims = {"look": "animation.sp.look"}
     animate = ["look"]
+    novo = mon["id"] in criaturas.ESPECIES
     if rig == "dragao":
         anims, animate = dragoes.cliente(mon)
+    elif novo:
+        anims, animate = criaturas.cliente(mon)
     elif rig == "biped":
         anims.update(walk="animation.sp.biped.walk", attack="animation.sp.biped.attack", idle="animation.sp.biped.idle")
         animate += ["walk", "attack", "idle"]
@@ -899,11 +903,11 @@ def cliente_monstro(mon, geo):
     elif rig == "specter":
         anims.update(float="animation.sp.float", attack="animation.sp.biped.attack")
         animate += ["float", "attack"]
-    if mon.get("voa") and rig != "specter":
+    if mon.get("voa") and rig != "specter" and not novo:
         if rig == "biped":
             anims["float"] = "animation.sp.float"
             animate.append("float")
-    P = mon.get("P", {}) if rig != "dragao" else {}
+    P = mon.get("P", {}) if rig != "dragao" and not novo else {}
     if P.get("wings"):
         if rig == "quad":
             anims["wings"] = "animation.sp.wings.h"
@@ -913,7 +917,7 @@ def cliente_monstro(mon, geo):
     if P.get("tail") or P.get("cauda"):
         anims["tail"] = "animation.sp.tail"
         animate.append("tail")
-    if mon.get("chefe") and rig != "dragao":
+    if mon.get("chefe") and rig != "dragao" and not novo:
         anims.update(ruge="animation.sp.chefe.ruge", conjura="animation.sp.chefe.conjura")
         animate += [{"ruge": "q.property('sp:poder') == 2"}, {"conjura": "q.property('sp:poder') == 3"}]
     alfa = mon.get("alfa", 255) < 255
@@ -947,7 +951,7 @@ def gerar_monstros():
         },
     })
     sons = {}
-    anim_drag, ctrl_drag = {}, {}
+    anim_drag, ctrl_drag, anim_cri = {}, {}, {}
     for mon in MONSTROS:
         if mon["rig"] == "dragao":
             # dracônicos articulados (pescoço, mandíbula, cauda e asas em vários ossos)
@@ -957,6 +961,12 @@ def gerar_monstros():
             if dragoes.ESPECIES[mon["id"]]["asas"]:
                 ctrl_drag.update(dragoes.controlador(mon)[0])
             salvar_png(dragoes.preview(m, img, az=30, el=20, alvo_px=300), os.path.join(PREV, f"{mon['id']}.png"))
+        elif mon["id"] in criaturas.ESPECIES:
+            # criaturas articuladas (esqueleto próprio por espécie, trapos, cabelos e chamas recortados)
+            m, img = criaturas.gerar(mon)
+            npcs.sombrio(img, 0.5, len(mon["id"]))
+            anim_cri.update(criaturas.animacoes(mon, m))
+            salvar_png(criaturas.preview(m, img), os.path.join(PREV, f"{mon['id']}.png"))
         else:
             m, img = modelos.gerar_monstro(mon)
             npcs.sombrio(img, 0.8, len(mon["id"]))
@@ -981,6 +991,7 @@ def gerar_monstros():
         sons[f"sp:{mon['id']}"] = {"volume": 1.0, "pitch": pitch, "events": ev}
 
     escrever(os.path.join(RP, "animations", "sp_dragoes.animation.json"), {"format_version": "1.8.0", "animations": anim_drag})
+    escrever(os.path.join(RP, "animations", "sp_criaturas.animation.json"), {"format_version": "1.8.0", "animations": anim_cri})
     escrever(os.path.join(RP, "animation_controllers", "sp_dragoes.animation_controllers.json"),
              {"format_version": "1.10.0", "animation_controllers": ctrl_drag})
 

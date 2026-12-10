@@ -13,19 +13,19 @@
         "default": "geometry.sp.rainha_cripta"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.arach.walk",
-        "attack": "animation.sp.quad.attack",
-        "ruge": "animation.sp.chefe.ruge",
-        "conjura": "animation.sp.chefe.conjura"
+        "vivo": "animation.sp.cri.rainha_cripta.vivo",
+        "anda": "animation.sp.cri.rainha_cripta.anda",
+        "golpe": "animation.sp.cri.rainha_cripta.golpe",
+        "rugido": "animation.sp.cri.rainha_cripta.rugido",
+        "conjura": "animation.sp.cri.rainha_cripta.conjura"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
+          "vivo",
+          "golpe",
+          "anda",
           {
-            "ruge": "q.property('sp:poder') == 2"
+            "rugido": "q.property('sp:poder') == 2"
           },
           {
             "conjura": "q.property('sp:poder') == 3"

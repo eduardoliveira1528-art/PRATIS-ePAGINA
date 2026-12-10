@@ -13,17 +13,21 @@
         "default": "geometry.sp.morcego_vampiro"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.quad.walk",
-        "attack": "animation.sp.quad.attack",
-        "wings": "animation.sp.wings.h"
+        "vivo": "animation.sp.cri.morcego_vampiro.vivo",
+        "anda": "animation.sp.cri.morcego_vampiro.anda",
+        "golpe": "animation.sp.cri.morcego_vampiro.golpe",
+        "voo": "animation.sp.cri.morcego_vampiro.voo"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "wings"
+          "vivo",
+          "golpe",
+          {
+            "anda": "q.is_on_ground"
+          },
+          {
+            "voo": "!q.is_on_ground"
+          }
         ]
       },
       "render_controllers": [

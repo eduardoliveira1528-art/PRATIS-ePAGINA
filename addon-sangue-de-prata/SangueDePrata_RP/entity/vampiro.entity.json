@@ -13,17 +13,15 @@
         "default": "geometry.sp.vampiro"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle"
+        "vivo": "animation.sp.cri.vampiro.vivo",
+        "anda": "animation.sp.cri.vampiro.anda",
+        "golpe": "animation.sp.cri.vampiro.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

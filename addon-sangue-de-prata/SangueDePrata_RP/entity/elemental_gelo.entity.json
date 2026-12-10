@@ -13,17 +13,15 @@
         "default": "geometry.sp.elemental_gelo"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle"
+        "vivo": "animation.sp.cri.elemental_gelo.vivo",
+        "anda": "animation.sp.cri.elemental_gelo.anda",
+        "golpe": "animation.sp.cri.elemental_gelo.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

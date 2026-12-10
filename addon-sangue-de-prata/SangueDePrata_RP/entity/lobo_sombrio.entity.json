@@ -13,17 +13,15 @@
         "default": "geometry.sp.lobo_sombrio"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.quad.walk",
-        "attack": "animation.sp.quad.attack",
-        "tail": "animation.sp.tail"
+        "vivo": "animation.sp.cri.lobo_sombrio.vivo",
+        "anda": "animation.sp.cri.lobo_sombrio.anda",
+        "golpe": "animation.sp.cri.lobo_sombrio.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "tail"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

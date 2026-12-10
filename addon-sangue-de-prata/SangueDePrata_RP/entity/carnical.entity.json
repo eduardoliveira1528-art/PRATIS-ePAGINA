@@ -13,15 +13,15 @@
         "default": "geometry.sp.carnical"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.quad.walk",
-        "attack": "animation.sp.quad.attack"
+        "vivo": "animation.sp.cri.carnical.vivo",
+        "anda": "animation.sp.cri.carnical.anda",
+        "golpe": "animation.sp.cri.carnical.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

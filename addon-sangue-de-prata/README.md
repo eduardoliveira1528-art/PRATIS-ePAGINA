@@ -315,6 +315,12 @@ Cada região tem os seus caçados. Fora delas (cavernas, mares, picos e Nether),
 | Cânions de Ferrugem | Escorpião Gigante, Harpia |
 | Rio de Ermeria | Afogador, Troll de Pedra |
 
+### Modelos novos
+
+Todos os 30 monstros têm modelos articulados novos, com esqueleto próprio, mandíbula, membros em partes, caudas, mantos e trapos que balançam, além de animações de cada espécie (andar, flutuar, voar, atacar, rugir e conjurar).
+
+![Criaturas](previews/criaturas/_todas.png)
+
 ### Chefes maiores
 
 Os chefes cresceram: o **Dragão Ancião** tem 2,4× o tamanho (cerca de 7 blocos de envergadura no chão) e o sopro sai da boca com alcance de 20 blocos. A Rainha da Cripta tem 1,7×, o Guardião do Bosque 1,6×, o Rei Espectro 1,5×, o Vampiro Ancestral 1,4× e o Renegado 1,3×.
@@ -391,6 +397,7 @@ addon-sangue-de-prata/
 │   ├── modelos.py           # geometria e texturas procedurais dos monstros
 │   ├── icones.py            # pixel art dos itens, blocos e armaduras
 │   ├── dragoes.py           # rig articulado dos dracônicos
+│   ├── criaturas.py         # modelos e animações dos outros 26 monstros
 │   ├── biomas.py            # regiões de Ermeria: biomas, névoas, decoração e partículas
 │   ├── biomas_vanilla.py    # relevo, clima e tags dos biomas substituídos
 │   └── gerar.py             # monta os pacotes

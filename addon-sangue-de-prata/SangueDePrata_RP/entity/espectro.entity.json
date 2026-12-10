@@ -13,15 +13,15 @@
         "default": "geometry.sp.espectro"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "float": "animation.sp.float",
-        "attack": "animation.sp.biped.attack"
+        "vivo": "animation.sp.cri.espectro.vivo",
+        "anda": "animation.sp.cri.espectro.anda",
+        "golpe": "animation.sp.cri.espectro.golpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "float",
-          "attack"
+          "vivo",
+          "golpe",
+          "anda"
         ]
       },
       "render_controllers": [

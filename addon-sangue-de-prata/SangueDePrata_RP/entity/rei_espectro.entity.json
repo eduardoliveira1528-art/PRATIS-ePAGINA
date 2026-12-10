@@ -13,21 +13,19 @@
         "default": "geometry.sp.rei_espectro"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.biped.walk",
-        "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle",
-        "ruge": "animation.sp.chefe.ruge",
-        "conjura": "animation.sp.chefe.conjura"
+        "vivo": "animation.sp.cri.rei_espectro.vivo",
+        "anda": "animation.sp.cri.rei_espectro.anda",
+        "golpe": "animation.sp.cri.rei_espectro.golpe",
+        "rugido": "animation.sp.cri.rei_espectro.rugido",
+        "conjura": "animation.sp.cri.rei_espectro.conjura"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "idle",
+          "vivo",
+          "golpe",
+          "anda",
           {
-            "ruge": "q.property('sp:poder') == 2"
+            "rugido": "q.property('sp:poder') == 2"
           },
           {
             "conjura": "q.property('sp:poder') == 3"
