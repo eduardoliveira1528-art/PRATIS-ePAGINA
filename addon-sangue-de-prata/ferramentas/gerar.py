@@ -22,6 +22,7 @@ import icones  # noqa: E402
 import npcs  # noqa: E402
 import biomas  # noqa: E402
 import efeitos  # noqa: E402
+import ilustracoes  # noqa: E402
 biomas_mod = biomas
 import veiculos  # noqa: E402
 import povo  # noqa: E402
@@ -1708,8 +1709,12 @@ def main():
     copiar_scripts()
     textos()
     folha_previews()
+    n_ilus = ilustracoes.gerar(RP, BP, MONSTROS)
+    ilustracoes.folha(RP, os.path.join(PREV, "_ilustracoes.png"),
+                      ["abertura", "cap_runas", "cap_alquimia", "m_dragao_anciao", "m_troll_pedra", "s_vampiro",
+                       "m_elemental_fogo", "m_banshee", "e_lobo"])
     empacotar()
-    print("Itens:", len(NOMES_ITENS), "| Monstros:", len(MONSTROS), "| Biomas:", info, "| Efeitos:", info_fx)
+    print("Itens:", len(NOMES_ITENS), "| Monstros:", len(MONSTROS), "| Biomas:", info, "| Efeitos:", info_fx, "| Ilustrações:", n_ilus)
     print("Pacotes em", DIST)
 
 

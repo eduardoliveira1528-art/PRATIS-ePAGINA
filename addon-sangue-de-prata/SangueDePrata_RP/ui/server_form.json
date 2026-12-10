@@ -1,0 +1,1635 @@
+{
+  "namespace": "server_form",
+  "long_form_scrolling_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "sp_ilustracao@server_form.sp_ilustracao": {}
+          }
+        ]
+      }
+    ]
+  },
+  "sp_ilustracao": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "sp_ilus_m_carnical": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_carnical",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§1') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_carnical": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_carnical",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§2') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_afogador": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_afogador",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§3') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_afogador": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_afogador",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§4') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_devorador_tumulos": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_devorador_tumulos",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§5') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_devorador_tumulos": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_devorador_tumulos",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§6') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_espectro": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_espectro",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§7') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_espectro": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_espectro",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§8') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_dama_meio_dia": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_dama_meio_dia",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§0§9') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_dama_meio_dia": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_dama_meio_dia",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§0') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_banshee": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_banshee",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§1') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_banshee": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_banshee",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§2') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_lobisomem": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_lobisomem",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§3') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_lobisomem": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_lobisomem",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§4') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_grifo": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_grifo",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§5') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_grifo": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_grifo",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§6') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_harpia": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_harpia",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§7') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_harpia": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_harpia",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§8') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_sereia": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_sereia",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§1§9') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_sereia": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_sereia",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§0') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_serpe": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_serpe",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§1') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_serpe": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_serpe",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§2') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_basilisco": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_basilisco",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§3') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_basilisco": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_basilisco",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§4') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_aranha_cripta": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_aranha_cripta",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§5') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_aranha_cripta": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_aranha_cripta",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§6') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_escorpiao_gigante": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_escorpiao_gigante",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§7') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_escorpiao_gigante": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_escorpiao_gigante",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§8') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_goblin_toca": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_goblin_toca",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§2§9') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_goblin_toca": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_goblin_toca",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§0') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_troll_pedra": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_troll_pedra",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§1') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_troll_pedra": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_troll_pedra",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§2') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_ciclope": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_ciclope",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§3') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_ciclope": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_ciclope",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§4') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_golem_runas": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_golem_runas",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§5') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_golem_runas": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_golem_runas",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§6') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_elemental_fogo": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_elemental_fogo",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§7') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_elemental_fogo": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_elemental_fogo",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§8') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_elemental_gelo": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_elemental_gelo",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§3§9') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_elemental_gelo": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_elemental_gelo",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§0') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_morcego_vampiro": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_morcego_vampiro",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§1') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_morcego_vampiro": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_morcego_vampiro",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§2') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_vampiro": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_vampiro",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§3') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_vampiro": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_vampiro",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§4') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_lobo_sombrio": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_lobo_sombrio",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§5') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_lobo_sombrio": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_lobo_sombrio",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§6') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_guardiao_bosque": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_guardiao_bosque",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§7') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_guardiao_bosque": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_guardiao_bosque",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§8') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_vampiro_ancestral": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_vampiro_ancestral",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§4§9') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_vampiro_ancestral": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_vampiro_ancestral",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§0') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_dragao_anciao": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_dragao_anciao",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§1') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_dragao_anciao": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_dragao_anciao",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§2') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_rainha_cripta": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_rainha_cripta",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§3') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_rainha_cripta": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_rainha_cripta",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§4') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_cavaleiro_gelido": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_cavaleiro_gelido",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§5') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_cavaleiro_gelido": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_cavaleiro_gelido",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§6') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_rei_espectro": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_rei_espectro",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§7') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_rei_espectro": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_rei_espectro",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§8') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_m_renegado": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/m_renegado",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§5§9') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_s_renegado": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/s_renegado",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§0') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_abertura": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/abertura",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§1') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_mapa": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/mapa",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§2') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_passos": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_passos",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§3') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_escolas": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_escolas",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§4') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_combate": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_combate",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§5') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_runas": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_runas",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§6') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_alquimia": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_alquimia",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§7') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_receitas": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_receitas",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§8') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_monstros": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_monstros",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§6§9') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_fortalezas": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_fortalezas",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§0') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_cap_magia": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/cap_magia",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§1') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_terras": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/terras",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§2') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_e_lobo": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/e_lobo",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§3') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_e_gato": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/e_gato",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§4') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_e_grifo": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/e_grifo",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§5') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_e_urso": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/e_urso",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§6') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_e_vibora": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/e_vibora",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§7') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_e_manticora": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/e_manticora",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§8') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_e_garca": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/e_garca",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§7§9') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_e_lince": {
+          "type": "image",
+          "texture": "textures/ui/sp_ilus/e_lince",
+          "size": [
+            "100%",
+            106
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§i§l§u§0§8§0') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "sp_ilus_espaco": {
+          "type": "panel",
+          "size": [
+            "100%",
+            3
+          ]
+        }
+      }
+    ]
+  }
+}

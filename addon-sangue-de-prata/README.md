@@ -349,6 +349,20 @@ Todos os 30 monstros têm modelos articulados novos, com esqueleto próprio, man
 
 Os chefes cresceram: o **Dragão Ancião** tem 2,4× o tamanho (cerca de 7 blocos de envergadura no chão) e o sopro sai da boca com alcance de 20 blocos. A Rainha da Cripta tem 1,7×, o Guardião do Bosque 1,6×, o Rei Espectro 1,5×, o Vampiro Ancestral 1,4× e o Renegado 1,3×.
 
+## Livro ilustrado
+
+As telas do **Livro do Caçador** e do **Diário** mostram ilustrações grandes no alto da página, como um livro de verdade:
+- cada **capítulo** tem a sua capa: mapa, escolas, espadas, círculo de runas, bancada de alquimia, receitas, monstros, fortalezas e a torre dos magos;
+- cada **escola** mostra a própria fortaleza;
+- cada **monstro do Bestiário** aparece no cenário da sua região. Antes de abater o primeiro, você só vê a **silhueta escura com um "?"**;
+- as páginas das **Terras de Ermeria** mostram as paisagens das regiões, e o **Mapa** do Diário mostra o mapa do continente.
+
+![Livro ilustrado](previews/_livro_ilustrado.png)
+
+> Como funciona: o Bedrock não deixa um script pôr imagens grandes num formulário. Por isso o pacote de recursos
+> acrescenta um painel de imagem à tela de formulários (`ui/server_form.json`, sem substituir o arquivo original),
+> e o script marca o título de cada tela com um código invisível que escolhe a ilustração. Outros formulários não mudam.
+
 ## Caminhos de magia
 
 Além da caça, há dois caminhos de poder. O jogador escolhe **um**, nunca os dois. Nos dois, use o livro
@@ -424,6 +438,9 @@ addon-sangue-de-prata/
 │   ├── criaturas.py         # modelos e animações dos outros 26 monstros
 │   ├── biomas.py            # regiões de Ermeria: biomas, névoas, decoração e partículas
 │   ├── biomas_vanilla.py    # relevo, clima e tags dos biomas substituídos
+│   ├── efeitos.py           # partículas e efeitos especiais de cada monstro
+│   ├── ilustracoes.py       # ilustrações do livro e do bestiário (JSON UI)
+│   ├── arte/criaturas/      # renders das criaturas usados nas ilustrações
 │   └── gerar.py             # monta os pacotes
 └── previews/                # imagens de pré-visualização dos modelos
 ```

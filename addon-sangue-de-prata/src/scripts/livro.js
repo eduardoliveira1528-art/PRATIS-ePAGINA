@@ -1,5 +1,6 @@
 // Livro do Caçador: manual ilustrado do addon (capítulos, símbolos e receitas com ícones)
 import { ActionFormData } from "@minecraft/server-ui";
+import { ilus } from "./ilustracoes.js";
 import { DADOS } from "./dados.js";
 import { dosesMax } from "./meditacao.js";
 import { st } from "./estado.js";
@@ -189,7 +190,7 @@ const CAPITULOS = [
 /** @param {import("@minecraft/server").Player} p */
 export async function abrirLivro(p) {
   const f = new ActionFormData()
-    .title("§l§0Livro do Caçador")
+    .title(ilus("§l§0Livro do Caçador", "abertura"))
     .body("§o\"Conheça o monstro antes de sacar a lâmina.\"§r\n\n§7Escolha um capítulo:");
   /** @type {[string, string, () => any][]} */
   const itens = [
@@ -211,10 +212,19 @@ export async function abrirLivro(p) {
   return itens[r.selection][2]();
 }
 
+// ilustração de cada capítulo (primeira página) e das páginas especiais
+const ILUS_CAP = { I: "cap_passos", III: "cap_combate", IV: "cap_runas", V: "cap_alquimia", VIII: "cap_fortalezas", IX: "cap_magia" };
+
+function ilusPagina(cap, pag) {
+  if (cap.paginas[pag].includes("Terras de Ermeria")) return "terras";
+  if (pag > 0) return "";
+  return ILUS_CAP[cap.titulo.split(".")[0]] || "";
+}
+
 /** @param {import("@minecraft/server").Player} p */
 async function capitulo(p, cap, pag = 0) {
   const n = cap.paginas.length;
-  const f = new ActionFormData().title(`${cap.titulo} §8(${pag + 1}/${n})`).body(cap.paginas[pag]);
+  const f = new ActionFormData().title(ilus(`${cap.titulo} §8(${pag + 1}/${n})`, ilusPagina(cap, pag))).body(cap.paginas[pag]);
   const acoes = [];
   if (pag < n - 1) {
     f.button("Próxima página ►");
@@ -239,7 +249,7 @@ const PECAS = ["colar", "espada_aco", "espada_prata", "capacete", "peitoral", "c
 
 /** @param {import("@minecraft/server").Player} p */
 async function escolas(p) {
-  const f = new ActionFormData().title("II. As Oito Escolas").body("§7Cada escola tem estilo, passiva, fortaleza, mestre e equipamento próprios.");
+  const f = new ActionFormData().title(ilus("II. As Oito Escolas", "cap_escolas")).body("§7Cada escola tem estilo, passiva, fortaleza, mestre e equipamento próprios.");
   for (const id of DADOS.ordemEscolas) botao(f, `§l${DADOS.escolas[id].nome}§r\n§8${DADOS.escolas[id].titulo}`, "sp:colar_" + id);
   f.button("Índice");
   const r = await f.show(p);
@@ -252,7 +262,7 @@ async function escolas(p) {
 async function escola(p, id) {
   const e = DADOS.escolas[id];
   const f = new ActionFormData()
-    .title(e.nome)
+    .title(ilus(e.nome, "e_" + id))
     .body(
       `§l${e.titulo}§r\n§o"${e.lema}"§r\n\n${e.descricao}\n\n§e★ Passiva: §f${e.passiva}\n§b★ ${e.conjunto}\n\n` +
         `§6♜ Fortaleza: §f${e.fortaleza.nome}\n§6☺ Mestre: §f${e.mestre}\n§7◆ Emblema das receitas: §f${e.emblema_nome}\n\n` +
@@ -284,7 +294,7 @@ const GRUPOS = [
 /** @param {import("@minecraft/server").Player} p */
 async function receitas(p) {
   const f = new ActionFormData()
-    .title("VI. Receitas")
+    .title(ilus("VI. Receitas", "cap_receitas"))
     .body(
       "§7Onde criar:\n§f► §lMesa de Trabalho§r§f: equipamentos e ferramentas\n" +
         "§a► §lBancada de Alquimia§r§f: elixires, óleos, bombas e rituais\n§6► §lFornalha§r§f: Prata Bruta → Lingote de Prata",
@@ -387,7 +397,7 @@ async function receita(p, res, voltar) {
 /** @param {import("@minecraft/server").Player} p */
 async function monstros(p) {
   const cats = Object.keys(DADOS.categorias);
-  const f = new ActionFormData().title("VII. Monstros e Fraquezas").body("§7Cada categoria tem um óleo, uma bomba e uma runa que funcionam melhor.");
+  const f = new ActionFormData().title(ilus("VII. Monstros e Fraquezas", "cap_monstros")).body("§7Cada categoria tem um óleo, uma bomba e uma runa que funcionam melhor.");
   for (const c of cats) botao(f, `§l${DADOS.categorias[c].nome}`, "sp:oleo_" + c);
   f.button("Índice");
   const r = await f.show(p);
@@ -400,6 +410,7 @@ async function monstros(p) {
   const corpo =
     `${c.desc}\n\n§a◆ Óleo: §f${nome("sp:oleo_" + cid)}\n§c◆ Bomba: §f${nome("sp:" + c.bomba)}\n§b◆ Runa: §f${runa ? runa.nome : "-"}\n\n` +
     ms.map((m) => `${m.chefe ? "§4☠ " : "§c• "}§l${m.nome}§r\n§7  ${m.habitat}`).join("\n");
-  await new ActionFormData().title(c.nome).body(corpo).button("Voltar").show(p);
+  const capa = ms.find((m) => !m.chefe) || ms[0];
+  await new ActionFormData().title(ilus(c.nome, capa ? "m_" + capa.id : "")).body(corpo).button("Voltar").show(p);
   return monstros(p);
 }

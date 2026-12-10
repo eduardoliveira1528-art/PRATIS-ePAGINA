@@ -794,6 +794,84 @@ def mapa_cores(caminho):
     img.save(caminho)
 
 
+def cena(b, W=360, H=170, seed=None):
+    """Paisagem simplificada de um bioma (dict com ceu, nevoa, nevoa_dist, grama, folhagem, agua, amb)."""
+    rnd = random.Random(seed or b["id"])
+    img = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(img)
+    ini, fim = b["nevoa_dist"]
+    nev = _hex(b["nevoa"])
+
+    def nevoar(c, dist):
+        f = max(0.0, min(1.0, (dist - ini) / (fim - ini)))
+        return tuple(round(x + (y - x) * f) for x, y in zip(c, nev))
+
+    for y in range(H):
+        t = y / H
+        d.line([(0, y), (W, y)], fill=nevoar(_hex(b["ceu"]), 40 + (fim - 40) * min(1, t * 1.8)))
+    # camadas de relevo, da mais longe para a mais perto
+    montanha = any(k in b["id"] for k in ("charneca", "canions", "ermos", "pinhal"))
+    for camada, dist in enumerate((fim * 0.9, fim * 0.6, fim * 0.35, fim * 0.15, 14)):
+        base = 70 + camada * 20
+        amp = (34 if montanha else 16) * (1.2 - camada * 0.15)
+        fase = rnd.random() * 10
+        pts = [(0, H)]
+        for x in range(0, W + 1, 4):
+            yy = base - amp * (0.6 * math.sin(x / 47 + fase) + 0.4 * math.sin(x / 19 + fase * 2))
+            pts.append((x, yy))
+        pts.append((W, H))
+        chao = _hex(b["grama"]) if camada >= 2 else _mix_hex(b["grama"], "#5A5E66", 0.35 if montanha else 0.1)
+        if b["id"] in ("dunas_ocre",):
+            chao = _hex("#D8C27E")
+        if b["id"] in ("canions_ferrugem",):
+            chao = _hex(["#B5653A", "#C9814E", "#A85A33", "#C77A45", "#B86B3E"][camada])
+        if b["id"] in ("ermos_gelados", "pinhal_geada"):
+            chao = _hex("#E6EEF4") if camada != 4 else _hex("#D8E3EC")
+        d.polygon(pts, fill=nevoar(chao if isinstance(chao, tuple) else _hex(chao), dist))
+        # árvores
+        dens = {"mata_antiga": 9, "bosque_prata": 9, "floresta_sombria": 12, "taiga_cinzenta": 9,
+                "pinhal_geada": 7, "selva_esmeralda": 12, "pantano_brumas": 5, "campos_ermeria": 1,
+                "terras_rubras": 2, "charneca_uivante": 2}.get(b["id"], 0)
+        if camada >= 1:
+            esc = 0.35 + camada * 0.3
+            for _ in range(int(dens * (1 + camada * 0.4))):
+                x = rnd.uniform(0, W)
+                yy = base - amp * (0.6 * math.sin(x / 47 + fase) + 0.4 * math.sin(x / 19 + fase * 2)) + 2
+                folha_c = _hex(b["folhagem"])
+                tronco = (90, 70, 50) if b["id"] != "bosque_prata" else (225, 225, 220)
+                h = 18 * esc
+                d.rectangle([x - 1 * esc, yy - h * 0.5, x + 1 * esc, yy], fill=nevoar(tronco, dist))
+                if "taiga" in b["id"] or "pinhal" in b["id"]:
+                    d.polygon([(x - 6 * esc, yy - h * 0.35), (x, yy - h * 1.35), (x + 6 * esc, yy - h * 0.35)],
+                              fill=nevoar(folha_c, dist))
+                else:
+                    r = 6 * esc
+                    d.ellipse([x - r, yy - h * 0.5 - r * 1.4, x + r, yy - h * 0.5 + r * 0.4],
+                              fill=nevoar(folha_c, dist))
+        if camada == 2 and b["id"] in ("pantano_brumas", "rio_ermeria", "campos_ermeria", "selva_esmeralda"):
+            y0 = base + 8
+            d.rectangle([W * 0.15, y0, W * 0.75, y0 + 10], fill=nevoar(_hex(b["agua"]), dist))
+    # partículas desenhadas por cima
+    cores = {"folhas_prata": (230, 236, 240), "folhas_ouro": (220, 160, 70), "vagalumes": (220, 255, 120),
+             "polen": (255, 245, 170), "poeira": (220, 190, 140), "neve": (255, 255, 255),
+             "esporos": (190, 150, 255), "nevoa": None}
+    for a in b["amb"]:
+        if a == "nevoa":
+            camada_n = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            dn = ImageDraw.Draw(camada_n)
+            for _ in range(18):
+                x, y = rnd.uniform(-40, W), rnd.uniform(H * 0.6, H * 0.95)
+                dn.ellipse([x, y, x + rnd.uniform(60, 120), y + rnd.uniform(10, 22)], fill=(225, 230, 228, 46))
+            img = Image.alpha_composite(img.convert("RGBA"), camada_n).convert("RGB")
+            d = ImageDraw.Draw(img)
+            continue
+        for _ in range(26):
+            x, y = rnd.uniform(0, W), rnd.uniform(H * 0.2, H)
+            r = 1.6 if a != "folhas_prata" and a != "folhas_ouro" else 2.2
+            d.ellipse([x - r, y - r, x + r, y + r], fill=cores[a])
+    return img
+
+
 def cenas(caminho):
     """Paisagem simplificada de cada bioma: o relevo some na névoa colorida conforme a distância."""
     from PIL import ImageFont
@@ -805,79 +883,7 @@ def cenas(caminho):
     except OSError:
         fonte = ImageFont.load_default()
     for i, b in enumerate(BIOMAS):
-        rnd = random.Random(b["id"])
-        img = Image.new("RGB", (W, H))
-        d = ImageDraw.Draw(img)
-        ini, fim = b["nevoa_dist"]
-        nev = _hex(b["nevoa"])
-
-        def nevoar(c, dist):
-            f = max(0.0, min(1.0, (dist - ini) / (fim - ini)))
-            return tuple(round(x + (y - x) * f) for x, y in zip(c, nev))
-
-        for y in range(H):
-            t = y / H
-            d.line([(0, y), (W, y)], fill=nevoar(_hex(b["ceu"]), 40 + (fim - 40) * min(1, t * 1.8)))
-        # camadas de relevo, da mais longe para a mais perto
-        montanha = any(k in b["id"] for k in ("charneca", "canions", "ermos", "pinhal"))
-        for camada, dist in enumerate((fim * 0.9, fim * 0.6, fim * 0.35, fim * 0.15, 14)):
-            base = 70 + camada * 20
-            amp = (34 if montanha else 16) * (1.2 - camada * 0.15)
-            fase = rnd.random() * 10
-            pts = [(0, H)]
-            for x in range(0, W + 1, 4):
-                yy = base - amp * (0.6 * math.sin(x / 47 + fase) + 0.4 * math.sin(x / 19 + fase * 2))
-                pts.append((x, yy))
-            pts.append((W, H))
-            chao = _hex(b["grama"]) if camada >= 2 else _mix_hex(b["grama"], "#5A5E66", 0.35 if montanha else 0.1)
-            if b["id"] in ("dunas_ocre",):
-                chao = _hex("#D8C27E")
-            if b["id"] in ("canions_ferrugem",):
-                chao = _hex(["#B5653A", "#C9814E", "#A85A33", "#C77A45", "#B86B3E"][camada])
-            if b["id"] in ("ermos_gelados", "pinhal_geada"):
-                chao = _hex("#E6EEF4") if camada != 4 else _hex("#D8E3EC")
-            d.polygon(pts, fill=nevoar(chao if isinstance(chao, tuple) else _hex(chao), dist))
-            # árvores
-            dens = {"mata_antiga": 9, "bosque_prata": 9, "floresta_sombria": 12, "taiga_cinzenta": 9,
-                    "pinhal_geada": 7, "selva_esmeralda": 12, "pantano_brumas": 5, "campos_ermeria": 1,
-                    "terras_rubras": 2, "charneca_uivante": 2}.get(b["id"], 0)
-            if camada >= 1:
-                esc = 0.35 + camada * 0.3
-                for _ in range(int(dens * (1 + camada * 0.4))):
-                    x = rnd.uniform(0, W)
-                    yy = base - amp * (0.6 * math.sin(x / 47 + fase) + 0.4 * math.sin(x / 19 + fase * 2)) + 2
-                    folha_c = _hex(b["folhagem"])
-                    tronco = (90, 70, 50) if b["id"] != "bosque_prata" else (225, 225, 220)
-                    h = 18 * esc
-                    d.rectangle([x - 1 * esc, yy - h * 0.5, x + 1 * esc, yy], fill=nevoar(tronco, dist))
-                    if "taiga" in b["id"] or "pinhal" in b["id"]:
-                        d.polygon([(x - 6 * esc, yy - h * 0.35), (x, yy - h * 1.35), (x + 6 * esc, yy - h * 0.35)],
-                                  fill=nevoar(folha_c, dist))
-                    else:
-                        r = 6 * esc
-                        d.ellipse([x - r, yy - h * 0.5 - r * 1.4, x + r, yy - h * 0.5 + r * 0.4],
-                                  fill=nevoar(folha_c, dist))
-            if camada == 2 and b["id"] in ("pantano_brumas", "rio_ermeria", "campos_ermeria", "selva_esmeralda"):
-                y0 = base + 8
-                d.rectangle([W * 0.15, y0, W * 0.75, y0 + 10], fill=nevoar(_hex(b["agua"]), dist))
-        # partículas desenhadas por cima
-        cores = {"folhas_prata": (230, 236, 240), "folhas_ouro": (220, 160, 70), "vagalumes": (220, 255, 120),
-                 "polen": (255, 245, 170), "poeira": (220, 190, 140), "neve": (255, 255, 255),
-                 "esporos": (190, 150, 255), "nevoa": None}
-        for a in b["amb"]:
-            if a == "nevoa":
-                camada_n = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                dn = ImageDraw.Draw(camada_n)
-                for _ in range(18):
-                    x, y = rnd.uniform(-40, W), rnd.uniform(H * 0.6, H * 0.95)
-                    dn.ellipse([x, y, x + rnd.uniform(60, 120), y + rnd.uniform(10, 22)], fill=(225, 230, 228, 46))
-                img = Image.alpha_composite(img.convert("RGBA"), camada_n).convert("RGB")
-                d = ImageDraw.Draw(img)
-                continue
-            for _ in range(26):
-                x, y = rnd.uniform(0, W), rnd.uniform(H * 0.2, H)
-                r = 1.6 if a != "folhas_prata" and a != "folhas_ouro" else 2.2
-                d.ellipse([x - r, y - r, x + r, y + r], fill=cores[a])
+        img = cena(b, W, H)
         ox = 10 + (i % col) * (W + 10)
         oy = 10 + (i // col) * (H + 26)
         folha.paste(img, (ox, oy))

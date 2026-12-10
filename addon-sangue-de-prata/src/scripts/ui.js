@@ -1,4 +1,5 @@
 // Interfaces: Diário do Caçador (status, escola, bestiário, contratos, loja e ajuda)
+import { ilus } from "./ilustracoes.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { DADOS } from "./dados.js";
@@ -178,7 +179,7 @@ async function telaMapa(p) {
     (v ? `§7Mais próximo: §f${v.nome} §7(${v.regiao}) — §e${v.x}, ${v.y}, ${v.z} §8(${Math.round(v.d)} blocos)` : "§7Nenhum povoado descoberto. Explore o mundo!") +
     "\n\n§7Nações: Valmora ao norte (neve), Tharnvale a leste (bosques e pomares), Solcárdia ao sul (areias) e Brumária a oeste (pântanos e costa). As estradas ligam tudo à Encruzilhada.";
   const r = await new ActionFormData()
-    .title("§lMapa de Ermeria")
+    .title(ilus("§lMapa de Ermeria", "mapa"))
     .body(corpo)
     .button("Voltar")
     .button(paisagem ? "Paisagens de Ermeria: §2ligadas" : "Paisagens de Ermeria: §4desligadas")
@@ -241,7 +242,7 @@ async function telaCategoria(p, cat) {
   } else {
     corpo += "§8???\n\nAbata uma destas criaturas para revelar a história, os atributos e as fraquezas.";
   }
-  await new ActionFormData().title(m.nome).body(corpo).button("Voltar").show(p);
+  await new ActionFormData().title(ilus(m.nome, (k > 0 ? "m_" : "s_") + t.replace("sp:", ""))).body(corpo).button("Voltar").show(p);
   return telaCategoria(p, cat);
 }
 
