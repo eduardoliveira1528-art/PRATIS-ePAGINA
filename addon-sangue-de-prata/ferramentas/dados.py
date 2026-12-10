@@ -437,7 +437,7 @@ MONSTROS = [
          spawn=dict(biomas=["overworld"], subterraneo=True, **NOITE, peso=30, grupo=(1, 2)),
          lore="Aracnídeo das cavernas e criptas. Sua teia pegajosa deixa as presas lentas "
               "enquanto o veneno faz o resto."),
-    dict(id="escorpiao_gigante", nome="Escorpião Gigante", cat="insetoide", rig="arach",
+    dict(id="escorpiao_gigante", nome="Escorpião Gigante", cat="insetoide", habilidade=True, rig="arach",
          P=dict(thorax=(8, 4, 10), abdomen=(8, 5, 10), head=(6, 4, 4), leg_len=7, leg_h=4,
                 cauda=True, pincas=True),
          cores=("#b9864a", "#7a5530", "#3a2414", "#ff4400"), padrao="quitina",
@@ -478,7 +478,7 @@ MONSTROS = [
          spawn=dict(biomas=["mountains", "extreme_hills"], subterraneo=True, luz_max=7, peso=3, grupo=(1, 1)),
          lore="Constructo de pedra animado por runas esquecidas. Guarda ruínas antigas e "
               "golpeia o chão com força sísmica."),
-    dict(id="elemental_fogo", nome="Elemental de Fogo", cat="elemental", rig="biped", fogo=True, atira=True,
+    dict(id="elemental_fogo", nome="Elemental de Fogo", cat="elemental", habilidade=True, rig="biped", fogo=True, atira=True,
          P=dict(leg_h=11, leg_w=4, body=(8, 12, 5), arm=(4, 12), head=(8, 8, 8)),
          cores=("#ff7a1a", "#b23b0a", "#ffe066", "#ffffff"), padrao="fogo",
          vida=40, dano=6, vel=0.26, caixa=(0.7, 2.0), som="blaze", florins=12,
@@ -486,7 +486,7 @@ MONSTROS = [
          spawn=dict(biomas=["nether"], luz_min=0, peso=12, grupo=(1, 2), nether=True),
          lore="Chama viva do Nether. Lança bolas de fogo à distância. Bombas de gelo o "
               "apagam com facilidade."),
-    dict(id="elemental_gelo", nome="Elemental de Gelo", cat="elemental", rig="biped",
+    dict(id="elemental_gelo", nome="Elemental de Gelo", cat="elemental", habilidade=True, rig="biped",
          P=dict(leg_h=13, leg_w=5, body=(12, 14, 8), arm=(5, 18), head=(8, 8, 8)),
          cores=("#a8dcf0", "#5c9ac0", "#ffffff", "#2050ff"), padrao="gelo",
          vida=70, dano=9, vel=0.22, caixa=(1.1, 2.5), som="irongolem", florins=20,
@@ -554,7 +554,7 @@ MONSTROS = [
               "crias para defendê-la."),
 
     # ---------------- Inimigos do modo história ----------------
-    dict(id="cavaleiro_gelido", nome="Cavaleiro Gélido", cat="espectro", rig="biped", local="Gelo Eterno e ataques da Hoste Gélida (modo história)",
+    dict(id="cavaleiro_gelido", nome="Cavaleiro Gélido", cat="espectro", habilidade=True, rig="biped", local="Gelo Eterno e ataques da Hoste Gélida (modo história)",
          P=dict(leg_h=14, leg_w=3, body=(8, 12, 5), arm=(3, 14), head=(7, 8, 7), horns=True, capa=True),
          cores=("#b8c8dc", "#1c2433", "#6aa0d8", "#9fe8ff"), padrao="nobre",
          vida=45, dano=7, vel=0.30, caixa=(0.7, 2.3), som="evoker", florins=12, kb=0.4,

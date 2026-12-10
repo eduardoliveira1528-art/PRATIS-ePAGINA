@@ -18,13 +18,17 @@
         "morde": "animation.sp.drag.grifo.morde",
         "voo": "animation.sp.drag.grifo.voo",
         "recolhe": "animation.sp.drag.grifo.recolhe",
-        "movimento": "controller.animation.sp.drag.grifo"
+        "movimento": "controller.animation.sp.drag.grifo",
+        "fx_aura": "controller.animation.sp.fx.grifo.aura",
+        "fx_ataque": "controller.animation.sp.fx.grifo.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "morde",
-          "movimento"
+          "movimento",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -33,6 +37,10 @@
       "spawn_egg": {
         "base_color": "#b08a52",
         "overlay_color": "#ffef9a"
+      },
+      "particle_effects": {
+        "fx_pena_pena": "sp:fx_pena_pena",
+        "fx_penas_pena": "sp:fx_penas_pena"
       }
     }
   }

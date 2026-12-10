@@ -1,0 +1,1565 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sp.fx.carnical.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_gota_sangue",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_fumaca_podre",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.carnical.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_sangue",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.afogador.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_gota_agua",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_gota_agua",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_bolha_agua",
+              "locator": "fx_cabeca"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.afogador.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_agua",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.devorador_tumulos.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_fumaca_podre",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_esporo_veneno",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.devorador_tumulos.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_veneno",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.espectro.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_alma_alma",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_fumaca_sombra",
+              "locator": "fx_pes"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.espectro.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_explosao_alma",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.dama_meio_dia.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_brilho_ouro",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_poeira_ouro",
+              "locator": "fx_pes"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.dama_meio_dia.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_faiscas_ouro",
+              "locator": "fx_arma"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.banshee.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_alma_branco",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_floco_gelo",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.banshee.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_grito_branco",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.lobisomem.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_bafo_branco",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_fumaca_sombra",
+              "locator": "fx_pes"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.lobisomem.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_sangue",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.grifo.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_pena_pena",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.grifo.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_penas_pena",
+              "locator": "fx_corpo"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.harpia.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_pena_pena",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.harpia.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_penas_pena",
+              "locator": "fx_corpo"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.sereia.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_gota_agua",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_bolha_agua",
+              "locator": "fx_cabeca"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.sereia.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_agua",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.serpe.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_gota_veneno",
+              "locator": "fx_cauda"
+            },
+            {
+              "effect": "fx_gota_veneno",
+              "locator": "fx_cabeca"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.serpe.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_veneno",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.basilisco.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_fumaca_podre",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_esporo_veneno",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.basilisco.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_explosao_veneno",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.aranha_cripta.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_gota_veneno",
+              "locator": "fx_cabeca"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.aranha_cripta.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_veneno",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.escorpiao_gigante.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_gota_veneno",
+              "locator": "fx_cauda"
+            },
+            {
+              "effect": "fx_poeira_terra",
+              "locator": "fx_pes"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.escorpiao_gigante.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_veneno",
+              "locator": "fx_cauda"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.goblin_toca.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_poeira_terra",
+              "locator": "fx_pes"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.goblin_toca.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_faiscas_ouro",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.troll_pedra.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_poeira_pedra",
+              "locator": "fx_pes"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.troll_pedra.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_estilhaco_pedra",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.ciclope.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_poeira_terra",
+              "locator": "fx_pes"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.ciclope.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_estilhaco_terra",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.golem_runas.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_runa_runa",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_runa_runa",
+              "locator": "fx_mao_r"
+            },
+            {
+              "effect": "fx_runa_runa",
+              "locator": "fx_mao_l"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.golem_runas.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_explosao_runa",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.elemental_fogo.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_chama_fogo",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_chama_fogo",
+              "locator": "fx_mao_r"
+            },
+            {
+              "effect": "fx_chama_fogo",
+              "locator": "fx_mao_l"
+            },
+            {
+              "effect": "fx_brasa_fogo",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.elemental_fogo.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_explosao_fogo",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.elemental_gelo.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_floco_gelo",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_nevoa_gelo",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_floco_gelo",
+              "locator": "fx_mao_r"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.elemental_gelo.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_estilhaco_gelo",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.morcego_vampiro.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_gota_sangue",
+              "locator": "fx_cabeca"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.morcego_vampiro.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_sangue",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.vampiro.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_fumaca_sombra",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_gota_sangue",
+              "locator": "fx_cabeca"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.vampiro.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_sangue",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.lobo_sombrio.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_fumaca_sombra",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_bafo_branco",
+              "locator": "fx_cabeca"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.lobo_sombrio.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_explosao_sombra",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.guardiao_bosque.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_folha_folha",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_esporo_alma_verde",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.guardiao_bosque.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_folhas_folha",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.guardiao_bosque.poder": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "ruge": "q.property('sp:poder') == 2"
+            },
+            {
+              "conjura": "q.property('sp:poder') == 3"
+            }
+          ]
+        },
+        "ruge": {
+          "particle_effects": [
+            {
+              "effect": "fx_onda_folha",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_explosao_folha",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 2"
+            }
+          ]
+        },
+        "conjura": {
+          "particle_effects": [
+            {
+              "effect": "fx_coluna_folha",
+              "locator": "fx_pes"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 3"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.vampiro_ancestral.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_fumaca_sombra",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_gota_sangue",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_fumaca_roxo",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.vampiro_ancestral.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_sangue",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.vampiro_ancestral.poder": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "ruge": "q.property('sp:poder') == 2"
+            },
+            {
+              "conjura": "q.property('sp:poder') == 3"
+            }
+          ]
+        },
+        "ruge": {
+          "particle_effects": [
+            {
+              "effect": "fx_onda_sangue",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_explosao_sangue",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 2"
+            }
+          ]
+        },
+        "conjura": {
+          "particle_effects": [
+            {
+              "effect": "fx_coluna_sangue",
+              "locator": "fx_pes"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 3"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.dragao_anciao.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_fumaca_cinza",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_brasa_fogo",
+              "locator": "fx_cabeca"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.dragao_anciao.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_explosao_fogo",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.dragao_anciao.poder": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "ruge": "q.property('sp:poder') == 2"
+            },
+            {
+              "conjura": "q.property('sp:poder') == 3"
+            }
+          ]
+        },
+        "ruge": {
+          "particle_effects": [
+            {
+              "effect": "fx_onda_fogo",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_explosao_fogo",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 2"
+            }
+          ]
+        },
+        "conjura": {
+          "particle_effects": [
+            {
+              "effect": "fx_coluna_fogo",
+              "locator": "fx_pes"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 3"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.rainha_cripta.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_gota_veneno",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_fumaca_roxo",
+              "locator": "fx_corpo"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.rainha_cripta.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_respingo_veneno",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.rainha_cripta.poder": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "ruge": "q.property('sp:poder') == 2"
+            },
+            {
+              "conjura": "q.property('sp:poder') == 3"
+            }
+          ]
+        },
+        "ruge": {
+          "particle_effects": [
+            {
+              "effect": "fx_onda_veneno",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_explosao_veneno",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 2"
+            }
+          ]
+        },
+        "conjura": {
+          "particle_effects": [
+            {
+              "effect": "fx_coluna_veneno",
+              "locator": "fx_pes"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 3"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.cavaleiro_gelido.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_floco_gelo",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_nevoa_gelo",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_floco_gelo",
+              "locator": "fx_arma"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.cavaleiro_gelido.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_estilhaco_gelo",
+              "locator": "fx_arma"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.rei_espectro.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_floco_gelo",
+              "locator": "fx_cabeca"
+            },
+            {
+              "effect": "fx_alma_alma",
+              "locator": "fx_corpo"
+            },
+            {
+              "effect": "fx_nevoa_gelo",
+              "locator": "fx_pes"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.rei_espectro.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_estilhaco_gelo",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.rei_espectro.poder": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "ruge": "q.property('sp:poder') == 2"
+            },
+            {
+              "conjura": "q.property('sp:poder') == 3"
+            }
+          ]
+        },
+        "ruge": {
+          "particle_effects": [
+            {
+              "effect": "fx_onda_gelo",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_explosao_gelo",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 2"
+            }
+          ]
+        },
+        "conjura": {
+          "particle_effects": [
+            {
+              "effect": "fx_coluna_gelo",
+              "locator": "fx_pes"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 3"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.renegado.aura": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "particle_effects": [
+            {
+              "effect": "fx_brasa_fogo",
+              "locator": "fx_mao_l"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.sp.fx.renegado.ataque": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "golpe": "v.attack_time > 0.05"
+            }
+          ]
+        },
+        "golpe": {
+          "particle_effects": [
+            {
+              "effect": "fx_faiscas_ouro",
+              "locator": "fx_mao_r"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "v.attack_time <= 0.05"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.sp.fx.renegado.poder": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "ruge": "q.property('sp:poder') == 2"
+            },
+            {
+              "conjura": "q.property('sp:poder') == 3"
+            }
+          ]
+        },
+        "ruge": {
+          "particle_effects": [
+            {
+              "effect": "fx_onda_fogo",
+              "locator": "fx_pes"
+            },
+            {
+              "effect": "fx_explosao_fogo",
+              "locator": "fx_cabeca"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 2"
+            }
+          ]
+        },
+        "conjura": {
+          "particle_effects": [
+            {
+              "effect": "fx_coluna_fogo",
+              "locator": "fx_pes"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "q.property('sp:poder') != 3"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

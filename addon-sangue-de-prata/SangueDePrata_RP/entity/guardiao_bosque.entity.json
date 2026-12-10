@@ -17,7 +17,10 @@
         "anda": "animation.sp.cri.guardiao_bosque.anda",
         "golpe": "animation.sp.cri.guardiao_bosque.golpe",
         "rugido": "animation.sp.cri.guardiao_bosque.rugido",
-        "conjura": "animation.sp.cri.guardiao_bosque.conjura"
+        "conjura": "animation.sp.cri.guardiao_bosque.conjura",
+        "fx_aura": "controller.animation.sp.fx.guardiao_bosque.aura",
+        "fx_ataque": "controller.animation.sp.fx.guardiao_bosque.ataque",
+        "fx_poder": "controller.animation.sp.fx.guardiao_bosque.poder"
       },
       "scripts": {
         "animate": [
@@ -29,7 +32,10 @@
           },
           {
             "conjura": "q.property('sp:poder') == 3"
-          }
+          },
+          "fx_aura",
+          "fx_ataque",
+          "fx_poder"
         ]
       },
       "render_controllers": [
@@ -38,6 +44,14 @@
       "spawn_egg": {
         "base_color": "#5a4630",
         "overlay_color": "#b6ff4d"
+      },
+      "particle_effects": {
+        "fx_folha_folha": "sp:fx_folha_folha",
+        "fx_esporo_alma_verde": "sp:fx_esporo_alma_verde",
+        "fx_folhas_folha": "sp:fx_folhas_folha",
+        "fx_onda_folha": "sp:fx_onda_folha",
+        "fx_explosao_folha": "sp:fx_explosao_folha",
+        "fx_coluna_folha": "sp:fx_coluna_folha"
       }
     }
   }

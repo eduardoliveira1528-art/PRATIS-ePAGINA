@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.escorpiao_gigante.vivo",
         "anda": "animation.sp.cri.escorpiao_gigante.anda",
-        "golpe": "animation.sp.cri.escorpiao_gigante.golpe"
+        "golpe": "animation.sp.cri.escorpiao_gigante.golpe",
+        "fx_aura": "controller.animation.sp.fx.escorpiao_gigante.aura",
+        "fx_ataque": "controller.animation.sp.fx.escorpiao_gigante.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,11 @@
       "spawn_egg": {
         "base_color": "#b9864a",
         "overlay_color": "#ff4400"
+      },
+      "particle_effects": {
+        "fx_gota_veneno": "sp:fx_gota_veneno",
+        "fx_poeira_terra": "sp:fx_poeira_terra",
+        "fx_respingo_veneno": "sp:fx_respingo_veneno"
       }
     }
   }

@@ -20,7 +20,10 @@
         "recolhe": "animation.sp.drag.dragao_anciao.recolhe",
         "movimento": "controller.animation.sp.drag.dragao_anciao",
         "sopro": "animation.sp.drag.dragao_anciao.sopro",
-        "rugido": "animation.sp.drag.dragao_anciao.rugido"
+        "rugido": "animation.sp.drag.dragao_anciao.rugido",
+        "fx_aura": "controller.animation.sp.fx.dragao_anciao.aura",
+        "fx_ataque": "controller.animation.sp.fx.dragao_anciao.ataque",
+        "fx_poder": "controller.animation.sp.fx.dragao_anciao.poder"
       },
       "scripts": {
         "animate": [
@@ -32,7 +35,10 @@
           },
           {
             "rugido": "q.property('sp:poder') == 2"
-          }
+          },
+          "fx_aura",
+          "fx_ataque",
+          "fx_poder"
         ]
       },
       "render_controllers": [
@@ -41,6 +47,13 @@
       "spawn_egg": {
         "base_color": "#7a1f1f",
         "overlay_color": "#ffd000"
+      },
+      "particle_effects": {
+        "fx_fumaca_cinza": "sp:fx_fumaca_cinza",
+        "fx_brasa_fogo": "sp:fx_brasa_fogo",
+        "fx_explosao_fogo": "sp:fx_explosao_fogo",
+        "fx_onda_fogo": "sp:fx_onda_fogo",
+        "fx_coluna_fogo": "sp:fx_coluna_fogo"
       }
     }
   }

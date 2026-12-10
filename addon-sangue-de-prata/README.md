@@ -321,6 +321,30 @@ Todos os 30 monstros têm modelos articulados novos, com esqueleto próprio, man
 
 ![Criaturas](previews/criaturas/_todas.png)
 
+### Efeitos especiais e impacto
+
+- **Cada monstro tem efeitos próprios presos ao corpo:**
+  - o elemental de fogo arde em chamas e solta brasas;
+  - o de gelo solta flocos e névoa fria;
+  - espectros e banshee deixam rastros de alma;
+  - vampiros soltam sombra e gotas de sangue;
+  - aranhas, escorpião e serpe pingam veneno;
+  - o golem brilha com runas;
+  - o guardião solta folhas e esporos;
+  - a harpia e o grifo perdem penas;
+  - o dragão solta fumaça e brasas pela boca.
+- **Todo ataque tem a sua rajada:** respingo, faíscas, estilhaços ou explosão.
+- **Os chefes** soltam uma onda do seu elemento quando rugem e uma coluna quando conjuram.
+- **Golpes pesados tremem a câmera:** dragão, ciclope, guardião, troll, golem, rainha, rei-espectro, elementais, cavaleiro gélido, escorpião, lobisomem e outros. Quanto mais forte a criatura e mais perto você estiver, mais forte o tremor.
+- **Pisões com onda de choque:**
+  - troll, ciclope, golem, elementais e cavaleiro gélido dão um aviso de poeira antes;
+  - a onda fere, empurra e treme a tela;
+  - quem pular a tempo escapa.
+- **As trocas de fase dos chefes** sacodem a tela de todos por perto.
+- **O carniçal estoura ao morrer:**
+  - o estouro fere e envenena quem estiver colado;
+  - fica uma nuvem de veneno no chão por 5 segundos.
+
 ### Chefes maiores
 
 Os chefes cresceram: o **Dragão Ancião** tem 2,4× o tamanho (cerca de 7 blocos de envergadura no chão) e o sopro sai da boca com alcance de 20 blocos. A Rainha da Cripta tem 1,7×, o Guardião do Bosque 1,6×, o Rei Espectro 1,5×, o Vampiro Ancestral 1,4× e o Renegado 1,3×.

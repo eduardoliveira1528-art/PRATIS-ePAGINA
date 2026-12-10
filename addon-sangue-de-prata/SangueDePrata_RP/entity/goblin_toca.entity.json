@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.goblin_toca.vivo",
         "anda": "animation.sp.cri.goblin_toca.anda",
-        "golpe": "animation.sp.cri.goblin_toca.golpe"
+        "golpe": "animation.sp.cri.goblin_toca.golpe",
+        "fx_aura": "controller.animation.sp.fx.goblin_toca.aura",
+        "fx_ataque": "controller.animation.sp.fx.goblin_toca.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,10 @@
       "spawn_egg": {
         "base_color": "#7d8a4b",
         "overlay_color": "#ffd000"
+      },
+      "particle_effects": {
+        "fx_poeira_terra": "sp:fx_poeira_terra",
+        "fx_faiscas_ouro": "sp:fx_faiscas_ouro"
       }
     }
   }

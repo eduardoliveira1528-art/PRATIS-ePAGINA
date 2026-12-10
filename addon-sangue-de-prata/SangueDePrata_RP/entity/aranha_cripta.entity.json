@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.aranha_cripta.vivo",
         "anda": "animation.sp.cri.aranha_cripta.anda",
-        "golpe": "animation.sp.cri.aranha_cripta.golpe"
+        "golpe": "animation.sp.cri.aranha_cripta.golpe",
+        "fx_aura": "controller.animation.sp.fx.aranha_cripta.aura",
+        "fx_ataque": "controller.animation.sp.fx.aranha_cripta.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,10 @@
       "spawn_egg": {
         "base_color": "#3b2f3f",
         "overlay_color": "#ff2020"
+      },
+      "particle_effects": {
+        "fx_gota_veneno": "sp:fx_gota_veneno",
+        "fx_respingo_veneno": "sp:fx_respingo_veneno"
       }
     }
   }

@@ -17,6 +17,7 @@ import { telaMeditacao, marcarCombate, esquecerMeditacao } from "./meditacao.js"
 import { abrirLivro } from "./livro.js";
 import { tickEstradas } from "./estradas.js";
 import { usarApito, tickMontarias, aoMorrer } from "./montaria.js";
+import { golpePesado, estourarCarnical, PESADOS } from "./impacto.js";
 import { tickAcademia, falarComArquimaga, falarComMaga } from "./academia.js";
 import { tickCidades, falarComRei, tickFronteiras } from "./cidades.js";
 import { tickPaisagem } from "./paisagem.js";
@@ -82,6 +83,7 @@ world.afterEvents.entityHurt.subscribe((ev) => {
   if (alvo instanceof Player) marcarCombate(alvo);
   if (!atk) return;
   if (alvo instanceof Player) espelhar(alvo, atk, ev.damage);
+  if (PESADOS[atk.typeId] && fonte.cause === "entityAttack") golpePesado(atk, alvo);
   if (atk instanceof Player) marcarCombate(atk);
   try {
     if (alvo instanceof Player && fonte.cause === "entityAttack" && esquivaGato(alvo, ev.damage)) return;
@@ -150,6 +152,7 @@ world.afterEvents.entityDie.subscribe((ev) => {
     /* sem localização */
   }
   if (["sp:renegado", "sp:rei_espectro", "sp:dragao_anciao"].includes(tipo) && loc && dim) chefeDerrotado(tipo, loc, dim.id);
+  if (tipo === "sp:carnical" && loc && dim) estourarCarnical(dim, loc);
   if (killer instanceof Player) {
     aoAbaterHistoria(killer, tipo);
     aoAbaterMagia(killer, info);

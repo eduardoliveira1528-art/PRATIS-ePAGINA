@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.golem_runas.vivo",
         "anda": "animation.sp.cri.golem_runas.anda",
-        "golpe": "animation.sp.cri.golem_runas.golpe"
+        "golpe": "animation.sp.cri.golem_runas.golpe",
+        "fx_aura": "controller.animation.sp.fx.golem_runas.aura",
+        "fx_ataque": "controller.animation.sp.fx.golem_runas.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,10 @@
       "spawn_egg": {
         "base_color": "#6a6d74",
         "overlay_color": "#4fe3ff"
+      },
+      "particle_effects": {
+        "fx_runa_runa": "sp:fx_runa_runa",
+        "fx_explosao_runa": "sp:fx_explosao_runa"
       }
     }
   }

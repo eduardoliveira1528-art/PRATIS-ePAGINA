@@ -17,7 +17,10 @@
         "anda": "animation.sp.cri.renegado.anda",
         "golpe": "animation.sp.cri.renegado.golpe",
         "rugido": "animation.sp.cri.renegado.rugido",
-        "conjura": "animation.sp.cri.renegado.conjura"
+        "conjura": "animation.sp.cri.renegado.conjura",
+        "fx_aura": "controller.animation.sp.fx.renegado.aura",
+        "fx_ataque": "controller.animation.sp.fx.renegado.ataque",
+        "fx_poder": "controller.animation.sp.fx.renegado.poder"
       },
       "scripts": {
         "animate": [
@@ -29,7 +32,10 @@
           },
           {
             "conjura": "q.property('sp:poder') == 3"
-          }
+          },
+          "fx_aura",
+          "fx_ataque",
+          "fx_poder"
         ]
       },
       "render_controllers": [
@@ -38,6 +44,13 @@
       "spawn_egg": {
         "base_color": "#c8a888",
         "overlay_color": "#ffcc33"
+      },
+      "particle_effects": {
+        "fx_brasa_fogo": "sp:fx_brasa_fogo",
+        "fx_faiscas_ouro": "sp:fx_faiscas_ouro",
+        "fx_onda_fogo": "sp:fx_onda_fogo",
+        "fx_explosao_fogo": "sp:fx_explosao_fogo",
+        "fx_coluna_fogo": "sp:fx_coluna_fogo"
       }
     }
   }

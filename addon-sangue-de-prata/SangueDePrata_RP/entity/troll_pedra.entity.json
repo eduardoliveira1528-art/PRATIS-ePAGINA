@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.troll_pedra.vivo",
         "anda": "animation.sp.cri.troll_pedra.anda",
-        "golpe": "animation.sp.cri.troll_pedra.golpe"
+        "golpe": "animation.sp.cri.troll_pedra.golpe",
+        "fx_aura": "controller.animation.sp.fx.troll_pedra.aura",
+        "fx_ataque": "controller.animation.sp.fx.troll_pedra.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,10 @@
       "spawn_egg": {
         "base_color": "#7d7f86",
         "overlay_color": "#ffb000"
+      },
+      "particle_effects": {
+        "fx_poeira_pedra": "sp:fx_poeira_pedra",
+        "fx_estilhaco_pedra": "sp:fx_estilhaco_pedra"
       }
     }
   }

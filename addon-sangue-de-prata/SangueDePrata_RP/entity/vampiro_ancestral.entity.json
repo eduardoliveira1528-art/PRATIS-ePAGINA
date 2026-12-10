@@ -18,7 +18,10 @@
         "golpe": "animation.sp.cri.vampiro_ancestral.golpe",
         "asas": "animation.sp.cri.vampiro_ancestral.asas",
         "rugido": "animation.sp.cri.vampiro_ancestral.rugido",
-        "conjura": "animation.sp.cri.vampiro_ancestral.conjura"
+        "conjura": "animation.sp.cri.vampiro_ancestral.conjura",
+        "fx_aura": "controller.animation.sp.fx.vampiro_ancestral.aura",
+        "fx_ataque": "controller.animation.sp.fx.vampiro_ancestral.ataque",
+        "fx_poder": "controller.animation.sp.fx.vampiro_ancestral.poder"
       },
       "scripts": {
         "animate": [
@@ -31,7 +34,10 @@
           },
           {
             "conjura": "q.property('sp:poder') == 3"
-          }
+          },
+          "fx_aura",
+          "fx_ataque",
+          "fx_poder"
         ]
       },
       "render_controllers": [
@@ -40,6 +46,15 @@
       "spawn_egg": {
         "base_color": "#b9a9b2",
         "overlay_color": "#ff0000"
+      },
+      "particle_effects": {
+        "fx_fumaca_sombra": "sp:fx_fumaca_sombra",
+        "fx_gota_sangue": "sp:fx_gota_sangue",
+        "fx_fumaca_roxo": "sp:fx_fumaca_roxo",
+        "fx_respingo_sangue": "sp:fx_respingo_sangue",
+        "fx_onda_sangue": "sp:fx_onda_sangue",
+        "fx_explosao_sangue": "sp:fx_explosao_sangue",
+        "fx_coluna_sangue": "sp:fx_coluna_sangue"
       }
     }
   }

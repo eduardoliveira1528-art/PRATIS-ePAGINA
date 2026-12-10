@@ -15,7 +15,8 @@
           "sp_monstro",
           "sp_espectro",
           "sp_cavaleiro_gelido",
-          "undead"
+          "undead",
+          "sp_hab"
         ]
       },
       "minecraft:health": {

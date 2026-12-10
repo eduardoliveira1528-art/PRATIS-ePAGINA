@@ -14,7 +14,8 @@
           "mob",
           "sp_monstro",
           "sp_elemental",
-          "sp_elemental_gelo"
+          "sp_elemental_gelo",
+          "sp_hab"
         ]
       },
       "minecraft:health": {

@@ -129,7 +129,14 @@
               ],
               "inflate": 0.3
             }
-          ]
+          ],
+          "locators": {
+            "fx_corpo": [
+              0.0,
+              12.25,
+              -2.5
+            ]
+          }
         },
         {
           "name": "quadril",

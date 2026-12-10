@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.elemental_fogo.vivo",
         "anda": "animation.sp.cri.elemental_fogo.anda",
-        "golpe": "animation.sp.cri.elemental_fogo.golpe"
+        "golpe": "animation.sp.cri.elemental_fogo.golpe",
+        "fx_aura": "controller.animation.sp.fx.elemental_fogo.aura",
+        "fx_ataque": "controller.animation.sp.fx.elemental_fogo.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,11 @@
       "spawn_egg": {
         "base_color": "#ff7a1a",
         "overlay_color": "#ffffff"
+      },
+      "particle_effects": {
+        "fx_chama_fogo": "sp:fx_chama_fogo",
+        "fx_brasa_fogo": "sp:fx_brasa_fogo",
+        "fx_explosao_fogo": "sp:fx_explosao_fogo"
       }
     }
   }

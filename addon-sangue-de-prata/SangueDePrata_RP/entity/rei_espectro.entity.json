@@ -17,7 +17,10 @@
         "anda": "animation.sp.cri.rei_espectro.anda",
         "golpe": "animation.sp.cri.rei_espectro.golpe",
         "rugido": "animation.sp.cri.rei_espectro.rugido",
-        "conjura": "animation.sp.cri.rei_espectro.conjura"
+        "conjura": "animation.sp.cri.rei_espectro.conjura",
+        "fx_aura": "controller.animation.sp.fx.rei_espectro.aura",
+        "fx_ataque": "controller.animation.sp.fx.rei_espectro.ataque",
+        "fx_poder": "controller.animation.sp.fx.rei_espectro.poder"
       },
       "scripts": {
         "animate": [
@@ -29,7 +32,10 @@
           },
           {
             "conjura": "q.property('sp:poder') == 3"
-          }
+          },
+          "fx_aura",
+          "fx_ataque",
+          "fx_poder"
         ]
       },
       "render_controllers": [
@@ -38,6 +44,15 @@
       "spawn_egg": {
         "base_color": "#d8e4f0",
         "overlay_color": "#bff4ff"
+      },
+      "particle_effects": {
+        "fx_floco_gelo": "sp:fx_floco_gelo",
+        "fx_alma_alma": "sp:fx_alma_alma",
+        "fx_nevoa_gelo": "sp:fx_nevoa_gelo",
+        "fx_estilhaco_gelo": "sp:fx_estilhaco_gelo",
+        "fx_onda_gelo": "sp:fx_onda_gelo",
+        "fx_explosao_gelo": "sp:fx_explosao_gelo",
+        "fx_coluna_gelo": "sp:fx_coluna_gelo"
       }
     }
   }

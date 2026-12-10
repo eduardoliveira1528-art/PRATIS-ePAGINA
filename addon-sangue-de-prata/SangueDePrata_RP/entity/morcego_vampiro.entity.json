@@ -16,7 +16,9 @@
         "vivo": "animation.sp.cri.morcego_vampiro.vivo",
         "anda": "animation.sp.cri.morcego_vampiro.anda",
         "golpe": "animation.sp.cri.morcego_vampiro.golpe",
-        "voo": "animation.sp.cri.morcego_vampiro.voo"
+        "voo": "animation.sp.cri.morcego_vampiro.voo",
+        "fx_aura": "controller.animation.sp.fx.morcego_vampiro.aura",
+        "fx_ataque": "controller.animation.sp.fx.morcego_vampiro.ataque"
       },
       "scripts": {
         "animate": [
@@ -27,7 +29,9 @@
           },
           {
             "voo": "!q.is_on_ground"
-          }
+          },
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -36,6 +40,10 @@
       "spawn_egg": {
         "base_color": "#3a2630",
         "overlay_color": "#ff2030"
+      },
+      "particle_effects": {
+        "fx_gota_sangue": "sp:fx_gota_sangue",
+        "fx_respingo_sangue": "sp:fx_respingo_sangue"
       }
     }
   }

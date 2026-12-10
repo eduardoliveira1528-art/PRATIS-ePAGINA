@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.drag.basilisco.vivo",
         "anda": "animation.sp.drag.basilisco.anda",
-        "morde": "animation.sp.drag.basilisco.morde"
+        "morde": "animation.sp.drag.basilisco.morde",
+        "fx_aura": "controller.animation.sp.fx.basilisco.aura",
+        "fx_ataque": "controller.animation.sp.fx.basilisco.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "morde",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,11 @@
       "spawn_egg": {
         "base_color": "#6e7a3a",
         "overlay_color": "#ff2a2a"
+      },
+      "particle_effects": {
+        "fx_fumaca_podre": "sp:fx_fumaca_podre",
+        "fx_esporo_veneno": "sp:fx_esporo_veneno",
+        "fx_explosao_veneno": "sp:fx_explosao_veneno"
       }
     }
   }

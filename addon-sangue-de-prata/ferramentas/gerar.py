@@ -21,6 +21,7 @@ import modelos  # noqa: E402
 import icones  # noqa: E402
 import npcs  # noqa: E402
 import biomas  # noqa: E402
+import efeitos  # noqa: E402
 biomas_mod = biomas
 import veiculos  # noqa: E402
 import povo  # noqa: E402
@@ -1695,6 +1696,7 @@ def main():
     gerar_blocos()
     gerar_receitas()
     gerar_monstros()
+    info_fx = efeitos.gerar(RP, MONSTROS)
     gerar_npcs()
     gerar_veiculos()
     gerar_povo()
@@ -1707,7 +1709,7 @@ def main():
     textos()
     folha_previews()
     empacotar()
-    print("Itens:", len(NOMES_ITENS), "| Monstros:", len(MONSTROS), "| Biomas:", info)
+    print("Itens:", len(NOMES_ITENS), "| Monstros:", len(MONSTROS), "| Biomas:", info, "| Efeitos:", info_fx)
     print("Pacotes em", DIST)
 
 

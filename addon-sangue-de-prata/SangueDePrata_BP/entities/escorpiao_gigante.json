@@ -14,7 +14,8 @@
           "mob",
           "sp_monstro",
           "sp_insetoide",
-          "sp_escorpiao_gigante"
+          "sp_escorpiao_gigante",
+          "sp_hab"
         ]
       },
       "minecraft:health": {

@@ -17,7 +17,10 @@
         "anda": "animation.sp.cri.rainha_cripta.anda",
         "golpe": "animation.sp.cri.rainha_cripta.golpe",
         "rugido": "animation.sp.cri.rainha_cripta.rugido",
-        "conjura": "animation.sp.cri.rainha_cripta.conjura"
+        "conjura": "animation.sp.cri.rainha_cripta.conjura",
+        "fx_aura": "controller.animation.sp.fx.rainha_cripta.aura",
+        "fx_ataque": "controller.animation.sp.fx.rainha_cripta.ataque",
+        "fx_poder": "controller.animation.sp.fx.rainha_cripta.poder"
       },
       "scripts": {
         "animate": [
@@ -29,7 +32,10 @@
           },
           {
             "conjura": "q.property('sp:poder') == 3"
-          }
+          },
+          "fx_aura",
+          "fx_ataque",
+          "fx_poder"
         ]
       },
       "render_controllers": [
@@ -38,6 +44,14 @@
       "spawn_egg": {
         "base_color": "#2b1f33",
         "overlay_color": "#ff00ff"
+      },
+      "particle_effects": {
+        "fx_gota_veneno": "sp:fx_gota_veneno",
+        "fx_fumaca_roxo": "sp:fx_fumaca_roxo",
+        "fx_respingo_veneno": "sp:fx_respingo_veneno",
+        "fx_onda_veneno": "sp:fx_onda_veneno",
+        "fx_explosao_veneno": "sp:fx_explosao_veneno",
+        "fx_coluna_veneno": "sp:fx_coluna_veneno"
       }
     }
   }

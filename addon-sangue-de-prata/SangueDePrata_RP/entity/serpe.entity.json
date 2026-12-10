@@ -18,13 +18,17 @@
         "morde": "animation.sp.drag.serpe.morde",
         "voo": "animation.sp.drag.serpe.voo",
         "recolhe": "animation.sp.drag.serpe.recolhe",
-        "movimento": "controller.animation.sp.drag.serpe"
+        "movimento": "controller.animation.sp.drag.serpe",
+        "fx_aura": "controller.animation.sp.fx.serpe.aura",
+        "fx_ataque": "controller.animation.sp.fx.serpe.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "morde",
-          "movimento"
+          "movimento",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -33,6 +37,10 @@
       "spawn_egg": {
         "base_color": "#5f6f2e",
         "overlay_color": "#ff5a1f"
+      },
+      "particle_effects": {
+        "fx_gota_veneno": "sp:fx_gota_veneno",
+        "fx_respingo_veneno": "sp:fx_respingo_veneno"
       }
     }
   }

@@ -2,6 +2,7 @@
 // (dá para desviar) e poderes próprios de cada chefe, que ficam mais rápidos a cada fase.
 import { system, GameMode, EntityDamageCause } from "@minecraft/server";
 import { DADOS } from "./dados.js";
+import { tremer, rugidoChefe } from "./impacto.js";
 import { particula, som, vivo, vida, curar, efeito, danoMagico, horizontal, dist, somar } from "./util.js";
 
 const ROMANO = ["", "I", "II", "III"];
@@ -117,6 +118,7 @@ function aviso(dim, c, raio, nome, ticks, fim) {
 
 /** Fere os jogadores dentro do círculo (altura parecida). */
 function atingir(e, dim, c, raio, dano, causa = EntityDamageCause.magic, extra) {
+  tremer(dim, c, raio + 8, 0.35 + raio * 0.08, 0.35);
   for (const p of dim.getPlayers({ location: c, maxDistance: raio + 3, excludeGameModes: SEM_CRIATIVO })) {
     if (Math.hypot(p.location.x - c.x, p.location.z - c.z) > raio || Math.abs(p.location.y - c.y) > 3) continue;
     danoMagico(p, dano, vivo(e) ? e : undefined, causa);
@@ -708,6 +710,7 @@ function mudarFase(e, L, s, f) {
   som(e.dimension, L.som, e.location, 3, 0.7);
   particula(e.dimension, "minecraft:huge_explosion_emitter", e.location);
   anel(e.dimension, e.location, 3, "minecraft:sonic_explosion", 6);
+  rugidoChefe(e);
   for (const p of jogadores(e, 8)) empurrar(p, e.location, 2.2, 0.6);
   if (f === 3) {
     efeito(e, "strength", 20000, 0, false);

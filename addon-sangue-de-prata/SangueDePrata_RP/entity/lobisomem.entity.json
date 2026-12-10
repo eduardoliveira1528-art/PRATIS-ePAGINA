@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.lobisomem.vivo",
         "anda": "animation.sp.cri.lobisomem.anda",
-        "golpe": "animation.sp.cri.lobisomem.golpe"
+        "golpe": "animation.sp.cri.lobisomem.golpe",
+        "fx_aura": "controller.animation.sp.fx.lobisomem.aura",
+        "fx_ataque": "controller.animation.sp.fx.lobisomem.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,11 @@
       "spawn_egg": {
         "base_color": "#4a3d33",
         "overlay_color": "#ffcc00"
+      },
+      "particle_effects": {
+        "fx_bafo_branco": "sp:fx_bafo_branco",
+        "fx_fumaca_sombra": "sp:fx_fumaca_sombra",
+        "fx_respingo_sangue": "sp:fx_respingo_sangue"
       }
     }
   }

@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.ciclope.vivo",
         "anda": "animation.sp.cri.ciclope.anda",
-        "golpe": "animation.sp.cri.ciclope.golpe"
+        "golpe": "animation.sp.cri.ciclope.golpe",
+        "fx_aura": "controller.animation.sp.fx.ciclope.aura",
+        "fx_ataque": "controller.animation.sp.fx.ciclope.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,10 @@
       "spawn_egg": {
         "base_color": "#b58b6a",
         "overlay_color": "#ffe23a"
+      },
+      "particle_effects": {
+        "fx_poeira_terra": "sp:fx_poeira_terra",
+        "fx_estilhaco_terra": "sp:fx_estilhaco_terra"
       }
     }
   }

@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.dama_meio_dia.vivo",
         "anda": "animation.sp.cri.dama_meio_dia.anda",
-        "golpe": "animation.sp.cri.dama_meio_dia.golpe"
+        "golpe": "animation.sp.cri.dama_meio_dia.golpe",
+        "fx_aura": "controller.animation.sp.fx.dama_meio_dia.aura",
+        "fx_ataque": "controller.animation.sp.fx.dama_meio_dia.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,11 @@
       "spawn_egg": {
         "base_color": "#e8dcc0",
         "overlay_color": "#ff3020"
+      },
+      "particle_effects": {
+        "fx_brilho_ouro": "sp:fx_brilho_ouro",
+        "fx_poeira_ouro": "sp:fx_poeira_ouro",
+        "fx_faiscas_ouro": "sp:fx_faiscas_ouro"
       }
     }
   }

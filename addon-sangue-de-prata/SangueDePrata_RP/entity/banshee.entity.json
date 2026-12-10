@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.banshee.vivo",
         "anda": "animation.sp.cri.banshee.anda",
-        "golpe": "animation.sp.cri.banshee.golpe"
+        "golpe": "animation.sp.cri.banshee.golpe",
+        "fx_aura": "controller.animation.sp.fx.banshee.aura",
+        "fx_ataque": "controller.animation.sp.fx.banshee.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,11 @@
       "spawn_egg": {
         "base_color": "#a6b5c4",
         "overlay_color": "#c0ffff"
+      },
+      "particle_effects": {
+        "fx_alma_branco": "sp:fx_alma_branco",
+        "fx_floco_gelo": "sp:fx_floco_gelo",
+        "fx_grito_branco": "sp:fx_grito_branco"
       }
     }
   }

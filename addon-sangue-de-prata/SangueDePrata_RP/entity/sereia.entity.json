@@ -15,13 +15,17 @@
       "animations": {
         "vivo": "animation.sp.cri.sereia.vivo",
         "anda": "animation.sp.cri.sereia.anda",
-        "golpe": "animation.sp.cri.sereia.golpe"
+        "golpe": "animation.sp.cri.sereia.golpe",
+        "fx_aura": "controller.animation.sp.fx.sereia.aura",
+        "fx_ataque": "controller.animation.sp.fx.sereia.ataque"
       },
       "scripts": {
         "animate": [
           "vivo",
           "golpe",
-          "anda"
+          "anda",
+          "fx_aura",
+          "fx_ataque"
         ]
       },
       "render_controllers": [
@@ -30,6 +34,11 @@
       "spawn_egg": {
         "base_color": "#3f7f8c",
         "overlay_color": "#fff36b"
+      },
+      "particle_effects": {
+        "fx_gota_agua": "sp:fx_gota_agua",
+        "fx_bolha_agua": "sp:fx_bolha_agua",
+        "fx_respingo_agua": "sp:fx_respingo_agua"
       }
     }
   }

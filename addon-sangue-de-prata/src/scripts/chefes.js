@@ -2,8 +2,9 @@
 import { world, system, GameMode, EntityDamageCause } from "@minecraft/server";
 import { DADOS } from "./dados.js";
 import { lutaChefe, esquecerLutas } from "./lutas.js";
+import { pisao } from "./impacto.js";
 import {
-  particula, som, vivo, vida, curar, efeito, danoMagico, horizontal, dist, somar, todasDimensoes, consumirMao,
+  particula, som, vivo, vida, curar, efeito, danoMagico, dist, somar, todasDimensoes, consumirMao,
 } from "./util.js";
 
 const recargas = new Map(); // id da entidade -> { chave: tick }
@@ -50,23 +51,6 @@ function maisProximo(e, raio) {
 }
 
 /** @param {import("@minecraft/server").Entity} e */
-function pancada(e, raio, dano, empurrao, altura, particulaNome) {
-  for (const p of jogadoresPerto(e, raio)) {
-    const h = horizontal(e.location, p.location);
-    danoMagico(p, dano, e, EntityDamageCause.entityAttack);
-    try {
-      p.applyKnockback(h.x, h.z, empurrao, altura);
-    } catch (err) {
-      /* nada */
-    }
-  }
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    particula(e.dimension, particulaNome, { x: e.location.x + Math.cos(a) * raio * 0.7, y: e.location.y + 0.2, z: e.location.z + Math.sin(a) * raio * 0.7 });
-  }
-  som(e.dimension, "random.explode", e.location, 0.7, 0.6);
-}
-
 /** @param {import("@minecraft/server").Entity} e @param {import("@minecraft/server").Entity} alvo */
 function teleportarAtras(e, alvo) {
   const d = alvo.getViewDirection();
@@ -113,18 +97,68 @@ function habilidade(e) {
       break;
     }
     case "sp:troll_pedra": {
-      if (maisProximo(e, 4.5) && pronto(e, "pancada", 140)) pancada(e, 4.5, 6, 1.2, 0.6, "minecraft:large_explosion");
+      if (maisProximo(e, 4.5) && pronto(e, "pancada", 140)) pisao(e, 4.5, 6, 1.2, 0.6);
       break;
     }
     case "sp:ciclope": {
       if (maisProximo(e, 6) && pronto(e, "pisao", 160)) {
-        pancada(e, 6, 8, 1.0, 1.0, "minecraft:huge_explosion_emitter");
+        pisao(e, 6, 8, 1.0, 1.0);
         for (const p of jogadoresPerto(e, 6)) efeito(p, "slowness", 80, 2);
       }
       break;
     }
     case "sp:golem_runas": {
-      if (maisProximo(e, 5) && pronto(e, "sismo", 140)) pancada(e, 5, 6, 1.6, 0.5, "minecraft:endrod");
+      if (maisProximo(e, 5) && pronto(e, "sismo", 140)) pisao(e, 5, 6, 1.6, 0.5);
+      break;
+    }
+    case "sp:elemental_fogo": {
+      if (maisProximo(e, 4.5) && pronto(e, "erupcao", 180)) {
+        pisao(e, 4.5, 5, 1.0, 0.5);
+        system.runTimeout(() => {
+          for (const p of jogadoresPerto(e, 4.5)) {
+            try {
+              p.setOnFire(3, true);
+            } catch (err) {
+              /* nada */
+            }
+          }
+        }, 13);
+      }
+      break;
+    }
+    case "sp:elemental_gelo": {
+      if (maisProximo(e, 5) && pronto(e, "geada", 180)) {
+        pisao(e, 5, 5, 0.8, 0.4);
+        system.runTimeout(() => {
+          for (const p of jogadoresPerto(e, 5)) efeito(p, "slowness", 100, 2);
+        }, 13);
+      }
+      break;
+    }
+    case "sp:cavaleiro_gelido": {
+      if (maisProximo(e, 4) && pronto(e, "golpe_gelo", 200)) {
+        pisao(e, 4, 6, 1.4, 0.5);
+        system.runTimeout(() => {
+          for (const p of jogadoresPerto(e, 4)) efeito(p, "slowness", 60, 1);
+        }, 13);
+      }
+      break;
+    }
+    case "sp:escorpiao_gigante": {
+      const alvo = maisProximo(e, 3.5);
+      if (alvo && pronto(e, "ferrao", 160)) {
+        som(e.dimension, "mob.spider.say", e.location, 1, 0.6);
+        system.runTimeout(() => {
+          try {
+            if (!e.isValid() || !alvo.isValid() || dist(alvo.location, e.location) > 4) return;
+            danoMagico(alvo, 3, e, EntityDamageCause.entityAttack);
+            efeito(alvo, "poison", 120, 1);
+            particula(e.dimension, "sp:fx_respingo_veneno", { x: alvo.location.x, y: alvo.location.y + 1, z: alvo.location.z });
+          } catch (err) {
+            /* sumiu */
+          }
+        }, 10);
+      }
       break;
     }
     case "sp:vampiro": {
