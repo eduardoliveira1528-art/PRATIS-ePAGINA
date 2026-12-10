@@ -193,6 +193,65 @@
         }
       }
     },
+    "animation.sp.chefe.ruge": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            -28,
+            "math.sin(q.life_time * 900) * 4",
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            -35,
+            0,
+            55
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            -35,
+            0,
+            -55
+          ]
+        },
+        "body": {
+          "rotation": [
+            -8,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.chefe.conjura": {
+      "loop": true,
+      "bones": {
+        "arm_r": {
+          "rotation": [
+            "-150 + math.sin(q.life_time * 720) * 8",
+            0,
+            18
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "-150 - math.sin(q.life_time * 720) * 8",
+            0,
+            -18
+          ]
+        },
+        "head": {
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        }
+      }
+    },
     "animation.sp.tail": {
       "loop": true,
       "bones": {

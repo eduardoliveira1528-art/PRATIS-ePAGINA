@@ -1,0 +1,89 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.sp.drag.grifo": {
+      "initial_state": "chao",
+      "states": {
+        "chao": {
+          "animations": [
+            "anda",
+            "recolhe"
+          ],
+          "transitions": [
+            {
+              "voo": "!q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.4
+        },
+        "voo": {
+          "animations": [
+            "voo"
+          ],
+          "transitions": [
+            {
+              "chao": "q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.4
+        }
+      }
+    },
+    "controller.animation.sp.drag.serpe": {
+      "initial_state": "chao",
+      "states": {
+        "chao": {
+          "animations": [
+            "anda",
+            "recolhe"
+          ],
+          "transitions": [
+            {
+              "voo": "!q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.4
+        },
+        "voo": {
+          "animations": [
+            "voo"
+          ],
+          "transitions": [
+            {
+              "chao": "q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.4
+        }
+      }
+    },
+    "controller.animation.sp.drag.dragao_anciao": {
+      "initial_state": "chao",
+      "states": {
+        "chao": {
+          "animations": [
+            "anda",
+            "recolhe"
+          ],
+          "transitions": [
+            {
+              "voo": "!q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.4
+        },
+        "voo": {
+          "animations": [
+            "voo"
+          ],
+          "transitions": [
+            {
+              "chao": "q.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.4
+        }
+      }
+    }
+  }
+}

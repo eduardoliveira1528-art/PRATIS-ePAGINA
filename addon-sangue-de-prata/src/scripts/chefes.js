@@ -1,6 +1,7 @@
 // Habilidades especiais de monstros e chefes + rituais de invocação
 import { world, system, GameMode, EntityDamageCause } from "@minecraft/server";
 import { DADOS } from "./dados.js";
+import { lutaChefe, esquecerLutas } from "./lutas.js";
 import {
   particula, som, vivo, vida, curar, efeito, danoMagico, horizontal, dist, somar, todasDimensoes, consumirMao,
 } from "./util.js";
@@ -49,25 +50,6 @@ function maisProximo(e, raio) {
 }
 
 /** @param {import("@minecraft/server").Entity} e */
-function contar(e, tipo, raio) {
-  return e.dimension.getEntities({ location: e.location, maxDistance: raio, type: tipo }).length;
-}
-
-/** @param {import("@minecraft/server").Entity} e */
-function invocar(e, tipo, qtd, raio = 3) {
-  for (let i = 0; i < qtd; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const loc = { x: e.location.x + Math.cos(a) * raio, y: e.location.y + 0.5, z: e.location.z + Math.sin(a) * raio };
-    try {
-      e.dimension.spawnEntity(tipo, loc);
-      particula(e.dimension, "minecraft:huge_explosion_emitter", loc);
-    } catch (err) {
-      /* local inválido */
-    }
-  }
-}
-
-/** @param {import("@minecraft/server").Entity} e */
 function pancada(e, raio, dano, empurrao, altura, particulaNome) {
   for (const p of jogadoresPerto(e, raio)) {
     const h = horizontal(e.location, p.location);
@@ -100,81 +82,11 @@ function teleportarAtras(e, alvo) {
   som(e.dimension, "mob.endermen.portal", destino, 1, 0.6);
 }
 
-/** @param {import("@minecraft/server").Entity} e @param {import("@minecraft/server").Entity} alvo */
-function sopro(e, alvo, alcance, dano) {
-  const o = somar(e.location, { x: 0, y: 2, z: 0 });
-  const dx = alvo.location.x - o.x, dy = alvo.location.y + 1 - o.y, dz = alvo.location.z - o.z;
-  const l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-  const dir = { x: dx / l, y: dy / l, z: dz / l };
-  for (let i = 1; i <= alcance; i++) {
-    const pt = somar(o, dir, i);
-    particula(e.dimension, "minecraft:basic_flame_particle", pt);
-    particula(e.dimension, "minecraft:mobflame_single", pt);
-  }
-  som(e.dimension, "mob.enderdragon.growl", e.location, 1, 1.2);
-  for (const p of jogadoresPerto(e, alcance + 2)) {
-    // distância do jogador à linha do sopro
-    const vx = p.location.x - o.x, vy = p.location.y + 1 - o.y, vz = p.location.z - o.z;
-    const proj = vx * dir.x + vy * dir.y + vz * dir.z;
-    if (proj < 0 || proj > alcance + 1) continue;
-    const px = vx - dir.x * proj, py = vy - dir.y * proj, pz = vz - dir.z * proj;
-    if (Math.sqrt(px * px + py * py + pz * pz) <= 3) {
-      try {
-        p.setOnFire(5, true);
-      } catch (err) {
-        /* resistente */
-      }
-      danoMagico(p, dano, e, EntityDamageCause.fire);
-    }
-  }
-}
-
-/** @param {import("@minecraft/server").Entity} e @param {import("@minecraft/server").Entity} alvo */
-function bolaDeFogo(e, alvo) {
-  const o = somar(e.location, { x: 0, y: 2.5, z: 0 });
-  const dx = alvo.location.x - o.x, dy = alvo.location.y + 1 - o.y, dz = alvo.location.z - o.z;
-  const l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-  try {
-    const fb = e.dimension.spawnEntity("minecraft:small_fireball", somar(o, { x: dx / l, y: dy / l, z: dz / l }, 2));
-    /** @type {import("@minecraft/server").EntityProjectileComponent} */
-    const proj = /** @type {any} */ (fb.getComponent("minecraft:projectile"));
-    if (proj) {
-      proj.owner = e;
-      proj.shoot({ x: (dx / l) * 1.4, y: (dy / l) * 1.4, z: (dz / l) * 1.4 });
-    }
-  } catch (err) {
-    /* nada */
-  }
-}
-
-/** @param {import("@minecraft/server").Entity} alvo */
-function teia(alvo) {
-  const loc = { x: Math.floor(alvo.location.x), y: Math.floor(alvo.location.y), z: Math.floor(alvo.location.z) };
-  efeito(alvo, "slowness", 80, 4);
-  for (let i = 0; i < 8; i++) particula(alvo.dimension, "minecraft:white_smoke_particle", somar(alvo.location, { x: 0, y: i * 0.25, z: 0 }));
-  try {
-    const bl = alvo.dimension.getBlock(loc);
-    if (bl && bl.isAir) {
-      bl.setType("minecraft:web");
-      system.runTimeout(() => {
-        try {
-          const b2 = alvo.dimension.getBlock(loc);
-          if (b2 && b2.typeId === "minecraft:web") b2.setType("minecraft:air");
-        } catch (err) {
-          /* chunk descarregado */
-        }
-      }, 100);
-    }
-  } catch (err) {
-    /* fora do mundo */
-  }
-}
-
 /** Executa as habilidades de uma entidade com a família sp_hab. */
 function habilidade(e) {
+  if (lutaChefe(e)) return; // chefes: lutas em fases (lutas.js)
   const t = e.typeId;
   const h = vida(e);
-  const metade = h ? h.currentValue < h.effectiveMax * 0.5 : false;
 
   switch (t) {
     case "sp:banshee": {
@@ -223,77 +135,6 @@ function habilidade(e) {
       }
       break;
     }
-    case "sp:guardiao_bosque": {
-      const alvo = maisProximo(e, 24);
-      if (!alvo) break;
-      if (pronto(e, "lobos", 240) && contar(e, "sp:lobo_sombrio", 24) < 6) {
-        som(e.dimension, "mob.wolf.howl", e.location, 2, 0.5);
-        invocar(e, "sp:lobo_sombrio", 2);
-      }
-      if (pronto(e, "raizes", 140)) {
-        som(e.dimension, "dig.grass", e.location, 2, 0.5);
-        for (const p of jogadoresPerto(e, 12)) {
-          efeito(p, "slowness", 60, 3);
-          danoMagico(p, 3, e);
-          for (let i = 0; i < 6; i++) particula(e.dimension, "minecraft:villager_happy", somar(p.location, { x: Math.random() - 0.5, y: i * 0.3, z: Math.random() - 0.5 }));
-        }
-      }
-      if (metade && pronto(e, "cura", 200)) {
-        curar(e, 20);
-        particula(e.dimension, "minecraft:totem_particle", somar(e.location, { x: 0, y: 2, z: 0 }));
-      }
-      break;
-    }
-    case "sp:vampiro_ancestral": {
-      const alvo = maisProximo(e, 24);
-      if (!alvo) break;
-      if (pronto(e, "teleporte", 180)) teleportarAtras(e, alvo);
-      if (pronto(e, "morcegos", 280) && contar(e, "sp:morcego_vampiro", 24) < 8) invocar(e, "sp:morcego_vampiro", 3);
-      if (metade && pronto(e, "dreno", 120)) {
-        som(e.dimension, "mob.evocation_illager.prepare_attack", e.location, 1.5, 0.6);
-        let drenado = 0;
-        for (const p of jogadoresPerto(e, 8)) {
-          danoMagico(p, 4, e);
-          drenado += 4;
-          for (let i = 0; i < 6; i++) particula(e.dimension, "minecraft:heart_particle", somar(p.location, { x: 0, y: 1 + i * 0.2, z: 0 }));
-        }
-        curar(e, drenado * 2);
-      }
-      break;
-    }
-    case "sp:dragao_anciao": {
-      const alvo = maisProximo(e, 28);
-      if (!alvo) break;
-      const d = dist(alvo.location, e.location);
-      if (d < 16 && pronto(e, "sopro", 100)) sopro(e, alvo, Math.min(14, Math.ceil(d) + 2), 6);
-      if (d > 6 && pronto(e, "bolas", 180)) {
-        bolaDeFogo(e, alvo);
-        system.runTimeout(() => vivo(e) && vivo(alvo) && bolaDeFogo(e, alvo), 8);
-        system.runTimeout(() => vivo(e) && vivo(alvo) && bolaDeFogo(e, alvo), 16);
-      }
-      if (pronto(e, "asas", 260)) {
-        som(e.dimension, "mob.enderdragon.flap", e.location, 2, 0.6);
-        for (const p of jogadoresPerto(e, 10)) {
-          const hz = horizontal(e.location, p.location);
-          try {
-            p.applyKnockback(hz.x, hz.z, 2.5, 0.7);
-          } catch (err) {
-            /* nada */
-          }
-        }
-      }
-      break;
-    }
-    case "sp:rainha_cripta": {
-      const alvo = maisProximo(e, 20);
-      if (!alvo) break;
-      if (pronto(e, "crias", 200) && contar(e, "sp:aranha_cripta", 24) < 6) {
-        som(e.dimension, "mob.spider.say", e.location, 2, 0.5);
-        invocar(e, "sp:aranha_cripta", 2);
-      }
-      if (pronto(e, "teia", 120)) teia(alvo);
-      break;
-    }
   }
 }
 
@@ -318,6 +159,7 @@ export function tickHabilidades() {
     for (const id of recargas.keys()) {
       if (!world.getEntity(id)) recargas.delete(id);
     }
+    esquecerLutas((id) => !!world.getEntity(id));
   }
 }
 

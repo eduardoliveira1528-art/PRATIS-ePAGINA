@@ -388,7 +388,7 @@ MONSTROS = [
               "feridas rapidamente; fogo e prata interrompem a cura."),
 
     # ---------------- Híbridos ----------------
-    dict(id="grifo", nome="Grifo", cat="hibrido", rig="quad", voa=True,
+    dict(id="grifo", nome="Grifo", cat="hibrido", rig="dragao", voa=True,
          P=dict(leg_h=9, leg_w=3, body=(10, 9, 18), head=(7, 8, 8), snout=(3, 3, 4), wings=(22, 14),
                 tail=10, ears=True, head_y=3),
          cores=("#b08a52", "#f2ead8", "#e0a82e", "#ffef9a"), padrao="penas",
@@ -412,7 +412,7 @@ MONSTROS = [
               "e asas membranosas."),
 
     # ---------------- Dracônicos ----------------
-    dict(id="serpe", nome="Serpe Venenosa", cat="draconico", rig="quad", voa=True,
+    dict(id="serpe", nome="Serpe Venenosa", cat="draconico", rig="dragao", voa=True,
          P=dict(leg_h=8, leg_w=3, body=(8, 8, 16), neck=6, head=(6, 6, 8), snout=(4, 3, 4), horns=True,
                 wings=(24, 14), tail=16, head_y=3),
          cores=("#5f6f2e", "#3a4519", "#c9b44a", "#ff5a1f"), padrao="escamas",
@@ -420,7 +420,7 @@ MONSTROS = [
          spawn=dict(biomas=["jungle", "mesa", "savanna"], luz_min=0, peso=4, grupo=(1, 1)),
          lore="Pequeno parente dos dragões com a cauda carregada de veneno. Caça em voo "
               "rasante sobre selvas e planaltos."),
-    dict(id="basilisco", nome="Basilisco", cat="draconico", rig="quad",
+    dict(id="basilisco", nome="Basilisco", cat="draconico", rig="dragao",
          P=dict(leg_h=5, leg_w=3, body=(9, 7, 20), neck=4, head=(7, 6, 8), snout=(5, 3, 4), horns=True,
                 tail=18, head_y=1),
          cores=("#6e7a3a", "#3e4721", "#d4c24e", "#ff2a2a"), padrao="escamas",
@@ -535,7 +535,7 @@ MONSTROS = [
          ritual="ritual_vampiro", trofeu="trofeu_vampiro",
          lore="O mais antigo dos vampiros, senhor de uma cripta esquecida. Teleporta-se, "
               "convoca morcegos e rouba vida a cada golpe."),
-    dict(id="dragao_anciao", nome="Dragão Ancião", cat="draconico", rig="quad", chefe=True, habilidade=True, voa=True,
+    dict(id="dragao_anciao", nome="Dragão Ancião", cat="draconico", rig="dragao", chefe=True, habilidade=True, voa=True,
          fogo=True,
          P=dict(leg_h=12, leg_w=6, body=(18, 16, 32), neck=10, head=(12, 10, 14), snout=(8, 6, 8), horns=True,
                 wings=(40, 26), tail=30, head_y=6),

@@ -24,6 +24,7 @@ import { tickHistoria, eventoHistoria, aoAbaterHistoria, chefeDerrotado, linhaRa
 import { tickReinos, aoRenascerReinos } from "./reinos.js";
 import { abrirAtlas } from "./atlas.js";
 import { tickPovo, falarComMorador } from "./povo.js";
+import { usarLivroMagia, aoAbaterMagia, espelhar, tickMagia } from "./magia.js";
 
 // ---------------------------------------------------------------------------
 // Uso de itens
@@ -39,6 +40,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
   if (id === "sp:atlas") return abrirComTentativas(p, abrirAtlas);
   if (id === "sp:diario") return abrirComTentativas(p, p.isSneaking ? telaMeditacao : abrirDiario);
   if (id === "sp:gravura_runas") return p.isSneaking ? trocarRuna(p) : lancarRuna(p);
+  if (id === "sp:grimorio_violeta" || id === "sp:tomo_sombrio") return usarLivroMagia(p, id);
   if (id.startsWith("sp:oleo_")) return aplicarOleo(p, id);
   if (id.startsWith("sp:ritual_")) return usarRitual(p, id);
   if (id.startsWith("sp:colar_")) return sentidos(p);
@@ -53,13 +55,33 @@ world.afterEvents.itemCompleteUse.subscribe((ev) => {
 // Combate
 // ---------------------------------------------------------------------------
 
+// NPCs importantes (bruxos, mestres, mercadores, magas, reis, Elowen) apanham dos monstros, mas não morrem:
+// quando a vida chega à metade eles recuam, ganham resistência e se recuperam. Moradores e guardas podem cair.
+const ESSENCIAL = /^sp:(bruxo_|mestre_|mercador|maga|arquimaga|rei_|elowen)/;
+
+function protegerNpc(npc) {
+  const vida = npc.getComponent("minecraft:health");
+  if (!vida || vida.currentValue > vida.effectiveMax * 0.5) return;
+  try {
+    vida.setCurrentValue(vida.effectiveMax * 0.75);
+    npc.addEffect("resistance", 200, { amplifier: 2, showParticles: true });
+    npc.addEffect("regeneration", 200, { amplifier: 1, showParticles: false });
+    for (let i = 0; i < 8; i++)
+      particula(npc.dimension, "minecraft:villager_happy", somar(npc.location, { x: Math.random() - 0.5, y: 0.4 + i * 0.2, z: Math.random() - 0.5 }));
+  } catch (e) {
+    /* NPC deixou de existir */
+  }
+}
+
 world.afterEvents.entityHurt.subscribe((ev) => {
   const alvo = ev.hurtEntity;
   if (processando.has(alvo.id)) return;
+  if (ESSENCIAL.test(alvo.typeId)) return protegerNpc(alvo);
   const fonte = ev.damageSource;
   const atk = fonte.damagingEntity;
   if (alvo instanceof Player) marcarCombate(alvo);
   if (!atk) return;
+  if (alvo instanceof Player) espelhar(alvo, atk, ev.damage);
   if (atk instanceof Player) marcarCombate(atk);
   try {
     if (alvo instanceof Player && fonte.cause === "entityAttack" && esquivaGato(alvo, ev.damage)) return;
@@ -130,6 +152,7 @@ world.afterEvents.entityDie.subscribe((ev) => {
   if (["sp:renegado", "sp:rei_espectro", "sp:dragao_anciao"].includes(tipo) && loc && dim) chefeDerrotado(tipo, loc, dim.id);
   if (killer instanceof Player) {
     aoAbaterHistoria(killer, tipo);
+    aoAbaterMagia(killer, info);
     const s = st(killer);
     const novo = !s.kills[tipo];
     s.kills[tipo] = (s.kills[tipo] || 0) + 1;
@@ -403,6 +426,7 @@ system.runInterval(() => {
   if (ciclo % 2 === 1) seguro(tickReinos);
   if (ciclo % 6 === 2) seguro(tickFronteiras);
   if (ciclo % 2 === 0) seguro(tickPovo);
+  if (ciclo % 10 === 4) seguro(tickMagia);
 
   for (const p of world.getAllPlayers()) {
     try {

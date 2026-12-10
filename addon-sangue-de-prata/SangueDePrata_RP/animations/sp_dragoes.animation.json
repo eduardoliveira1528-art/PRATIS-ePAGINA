@@ -1,0 +1,1882 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sp.drag.grifo.vivo": {
+      "loop": true,
+      "bones": {
+        "pescoco0": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 0) * 1.6 + q.target_x_rotation * 0.117",
+            "q.target_y_rotation * 0.200",
+            0
+          ]
+        },
+        "pescoco1": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 25) * 1.6 + q.target_x_rotation * 0.117",
+            "q.target_y_rotation * 0.200",
+            0
+          ]
+        },
+        "pescoco2": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 50) * 1.6 + q.target_x_rotation * 0.117",
+            "q.target_y_rotation * 0.200",
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 75) * 2 + q.target_x_rotation * 0.5",
+            "q.target_y_rotation * 0.4",
+            0
+          ]
+        },
+        "mandibula": {
+          "rotation": [
+            "math.max(0, math.sin(q.life_time * 80)) * 4",
+            0,
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 0) * 1.5",
+            "math.sin(q.life_time * 70 - 0) * 3.0",
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 28) * 1.5",
+            "math.sin(q.life_time * 70 - 32) * 4.1",
+            0
+          ]
+        },
+        "cauda2": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 56) * 1.5",
+            "math.sin(q.life_time * 70 - 64) * 5.2",
+            0
+          ]
+        },
+        "cauda3": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 84) * 1.5",
+            "math.sin(q.life_time * 70 - 96) * 6.3",
+            0
+          ]
+        },
+        "cauda4": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 112) * 1.5",
+            "math.sin(q.life_time * 70 - 128) * 7.4",
+            0
+          ]
+        },
+        "corpo": {
+          "scale": [
+            "1 + math.sin(q.life_time * 80) * 0.012",
+            "1 + math.sin(q.life_time * 80) * 0.018",
+            1
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.grifo.anda": {
+      "loop": true,
+      "bones": {
+        "braco_f_r": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 0) * 26 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "antebraco_f_r": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 34 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "mao_f_r": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "coxa_t_l": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 0) * 28 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "canela_t_l": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 30 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pe_t_l": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "braco_f_l": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 180) * 26 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "antebraco_f_l": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 34 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "mao_f_l": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "coxa_t_r": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 180) * 28 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "canela_t_r": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 30 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pe_t_r": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "corpo": {
+          "rotation": [
+            0,
+            0,
+            "math.cos(q.modified_distance_moved * 30) * 3 * q.modified_move_speed"
+          ],
+          "position": [
+            0,
+            "math.abs(math.sin(q.modified_distance_moved * 30)) * 0.8 * q.modified_move_speed",
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30) * 4 * q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 0) * 4* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 40) * 5* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda2": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 80) * 6* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda3": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 120) * 7* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda4": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 160) * 8* q.modified_move_speed",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.grifo.morde": {
+      "loop": true,
+      "bones": {
+        "mandibula": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 38",
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * -14",
+            0,
+            0
+          ]
+        },
+        "pescoco2": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 16",
+            0,
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 10",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.grifo.voo": {
+      "loop": true,
+      "bones": {
+        "asa_r": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 330) * 6 * 1",
+            "math.sin(q.life_time * 330) * 40 * 1 + 6"
+          ]
+        },
+        "asa2_r": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 330 - 30) * 8 * 1",
+            "math.sin(q.life_time * 330 - 50) * 24 * 1"
+          ]
+        },
+        "asa3_r": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 330 - 100) * 22 * 1"
+          ]
+        },
+        "braco_f_r": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "antebraco_f_r": {
+          "rotation": [
+            -60,
+            0,
+            0
+          ]
+        },
+        "coxa_t_r": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "canela_t_r": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "pe_t_r": {
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        "asa_l": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 330) * 6 * -1",
+            "math.sin(q.life_time * 330) * 40 * -1 + -6"
+          ]
+        },
+        "asa2_l": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 330 - 30) * 8 * -1",
+            "math.sin(q.life_time * 330 - 50) * 24 * -1"
+          ]
+        },
+        "asa3_l": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 330 - 100) * 22 * -1"
+          ]
+        },
+        "braco_f_l": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "antebraco_f_l": {
+          "rotation": [
+            -60,
+            0,
+            0
+          ]
+        },
+        "coxa_t_l": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "canela_t_l": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "pe_t_l": {
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        "raiz": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 330 + 60) * 1.4",
+            0
+          ]
+        },
+        "corpo": {
+          "rotation": [
+            "math.sin(q.life_time * 330 + 60) * 2",
+            0,
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            20,
+            0,
+            0
+          ]
+        },
+        "pescoco1": {
+          "rotation": [
+            8,
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            12,
+            0,
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            6,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.grifo.recolhe": {
+      "loop": true,
+      "bones": {
+        "asa_r": {
+          "rotation": [
+            0,
+            "-65",
+            "-40 + math.sin(q.life_time * 80) * 2 * 1"
+          ]
+        },
+        "asa2_r": {
+          "rotation": [
+            0,
+            "155",
+            "15"
+          ]
+        },
+        "asa3_r": {
+          "rotation": [
+            0,
+            "-160",
+            0
+          ]
+        },
+        "asa_l": {
+          "rotation": [
+            0,
+            "65",
+            "40 + math.sin(q.life_time * 80) * 2 * -1"
+          ]
+        },
+        "asa2_l": {
+          "rotation": [
+            0,
+            "-155",
+            "-15"
+          ]
+        },
+        "asa3_l": {
+          "rotation": [
+            0,
+            "160",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.serpe.vivo": {
+      "loop": true,
+      "bones": {
+        "pescoco0": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 0) * 1.6 + q.target_x_rotation * 0.087",
+            "q.target_y_rotation * 0.150",
+            0
+          ]
+        },
+        "pescoco1": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 25) * 1.6 + q.target_x_rotation * 0.087",
+            "q.target_y_rotation * 0.150",
+            0
+          ]
+        },
+        "pescoco2": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 50) * 1.6 + q.target_x_rotation * 0.087",
+            "q.target_y_rotation * 0.150",
+            0
+          ]
+        },
+        "pescoco3": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 75) * 1.6 + q.target_x_rotation * 0.087",
+            "q.target_y_rotation * 0.150",
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 100) * 2 + q.target_x_rotation * 0.5",
+            "q.target_y_rotation * 0.4",
+            0
+          ]
+        },
+        "mandibula": {
+          "rotation": [
+            "math.max(0, math.sin(q.life_time * 80)) * 4",
+            0,
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 0) * 1.5",
+            "math.sin(q.life_time * 70 - 0) * 3.0",
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 28) * 1.5",
+            "math.sin(q.life_time * 70 - 32) * 4.1",
+            0
+          ]
+        },
+        "cauda2": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 56) * 1.5",
+            "math.sin(q.life_time * 70 - 64) * 5.2",
+            0
+          ]
+        },
+        "cauda3": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 84) * 1.5",
+            "math.sin(q.life_time * 70 - 96) * 6.3",
+            0
+          ]
+        },
+        "cauda4": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 112) * 1.5",
+            "math.sin(q.life_time * 70 - 128) * 7.4",
+            0
+          ]
+        },
+        "cauda5": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 140) * 1.5",
+            "math.sin(q.life_time * 70 - 160) * 8.5",
+            0
+          ]
+        },
+        "cauda6": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 168) * 1.5",
+            "math.sin(q.life_time * 70 - 192) * 9.6",
+            0
+          ]
+        },
+        "cauda7": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 196) * 1.5",
+            "math.sin(q.life_time * 70 - 224) * 10.7",
+            0
+          ]
+        },
+        "corpo": {
+          "scale": [
+            "1 + math.sin(q.life_time * 80) * 0.012",
+            "1 + math.sin(q.life_time * 80) * 0.018",
+            1
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.serpe.anda": {
+      "loop": true,
+      "bones": {
+        "coxa_t_r": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 0) * 28 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "canela_t_r": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 30 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pe_t_r": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "coxa_t_l": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 180) * 28 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "canela_t_l": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 30 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pe_t_l": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "corpo": {
+          "rotation": [
+            0,
+            0,
+            "math.cos(q.modified_distance_moved * 30) * 3 * q.modified_move_speed"
+          ],
+          "position": [
+            0,
+            "math.abs(math.sin(q.modified_distance_moved * 30)) * 0.8 * q.modified_move_speed",
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30) * 4 * q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 0) * 4* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 40) * 5* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda2": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 80) * 6* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda3": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 120) * 7* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda4": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 160) * 8* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda5": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 200) * 9* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda6": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 240) * 10* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda7": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 280) * 11* q.modified_move_speed",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.serpe.morde": {
+      "loop": true,
+      "bones": {
+        "mandibula": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 38",
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * -14",
+            0,
+            0
+          ]
+        },
+        "pescoco3": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 16",
+            0,
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 10",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.serpe.voo": {
+      "loop": true,
+      "bones": {
+        "asa_r": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 380) * 6 * 1",
+            "math.sin(q.life_time * 380) * 40 * 1 + 6"
+          ]
+        },
+        "asa2_r": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 380 - 30) * 8 * 1",
+            "math.sin(q.life_time * 380 - 50) * 24 * 1"
+          ]
+        },
+        "asa3_r": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 380 - 100) * 22 * 1"
+          ]
+        },
+        "coxa_t_r": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "canela_t_r": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "pe_t_r": {
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        "asa_l": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 380) * 6 * -1",
+            "math.sin(q.life_time * 380) * 40 * -1 + -6"
+          ]
+        },
+        "asa2_l": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 380 - 30) * 8 * -1",
+            "math.sin(q.life_time * 380 - 50) * 24 * -1"
+          ]
+        },
+        "asa3_l": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 380 - 100) * 22 * -1"
+          ]
+        },
+        "coxa_t_l": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "canela_t_l": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "pe_t_l": {
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        "raiz": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 380 + 60) * 1.4",
+            0
+          ]
+        },
+        "corpo": {
+          "rotation": [
+            "math.sin(q.life_time * 380 + 60) * 2",
+            0,
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            20,
+            0,
+            0
+          ]
+        },
+        "pescoco1": {
+          "rotation": [
+            8,
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            12,
+            0,
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            6,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.serpe.recolhe": {
+      "loop": true,
+      "bones": {
+        "asa_r": {
+          "rotation": [
+            0,
+            "-65",
+            "-40 + math.sin(q.life_time * 80) * 2 * 1"
+          ]
+        },
+        "asa2_r": {
+          "rotation": [
+            0,
+            "155",
+            "15"
+          ]
+        },
+        "asa3_r": {
+          "rotation": [
+            0,
+            "-160",
+            0
+          ]
+        },
+        "asa_l": {
+          "rotation": [
+            0,
+            "65",
+            "40 + math.sin(q.life_time * 80) * 2 * -1"
+          ]
+        },
+        "asa2_l": {
+          "rotation": [
+            0,
+            "-155",
+            "-15"
+          ]
+        },
+        "asa3_l": {
+          "rotation": [
+            0,
+            "160",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.basilisco.vivo": {
+      "loop": true,
+      "bones": {
+        "pescoco0": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 0) * 1.6 + q.target_x_rotation * 0.117",
+            "q.target_y_rotation * 0.200",
+            0
+          ]
+        },
+        "pescoco1": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 25) * 1.6 + q.target_x_rotation * 0.117",
+            "q.target_y_rotation * 0.200",
+            0
+          ]
+        },
+        "pescoco2": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 50) * 1.6 + q.target_x_rotation * 0.117",
+            "q.target_y_rotation * 0.200",
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 75) * 2 + q.target_x_rotation * 0.5",
+            "q.target_y_rotation * 0.4",
+            0
+          ]
+        },
+        "mandibula": {
+          "rotation": [
+            "math.max(0, math.sin(q.life_time * 80)) * 4",
+            0,
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 0) * 1.5",
+            "math.sin(q.life_time * 70 - 0) * 3.0",
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 28) * 1.5",
+            "math.sin(q.life_time * 70 - 32) * 4.1",
+            0
+          ]
+        },
+        "cauda2": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 56) * 1.5",
+            "math.sin(q.life_time * 70 - 64) * 5.2",
+            0
+          ]
+        },
+        "cauda3": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 84) * 1.5",
+            "math.sin(q.life_time * 70 - 96) * 6.3",
+            0
+          ]
+        },
+        "cauda4": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 112) * 1.5",
+            "math.sin(q.life_time * 70 - 128) * 7.4",
+            0
+          ]
+        },
+        "cauda5": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 140) * 1.5",
+            "math.sin(q.life_time * 70 - 160) * 8.5",
+            0
+          ]
+        },
+        "cauda6": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 168) * 1.5",
+            "math.sin(q.life_time * 70 - 192) * 9.6",
+            0
+          ]
+        },
+        "cauda7": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 196) * 1.5",
+            "math.sin(q.life_time * 70 - 224) * 10.7",
+            0
+          ]
+        },
+        "cauda8": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 224) * 1.5",
+            "math.sin(q.life_time * 70 - 256) * 11.8",
+            0
+          ]
+        },
+        "corpo": {
+          "scale": [
+            "1 + math.sin(q.life_time * 80) * 0.012",
+            "1 + math.sin(q.life_time * 80) * 0.018",
+            1
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.basilisco.anda": {
+      "loop": true,
+      "bones": {
+        "braco_f_r": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 0) * 26 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "antebraco_f_r": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 34 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "mao_f_r": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "coxa_t_l": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 0) * 28 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "canela_t_l": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 30 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pe_t_l": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "braco_f_l": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 180) * 26 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "antebraco_f_l": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 34 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "mao_f_l": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "coxa_t_r": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 180) * 28 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "canela_t_r": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 30 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pe_t_r": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "corpo": {
+          "rotation": [
+            0,
+            0,
+            "math.cos(q.modified_distance_moved * 30) * 3 * q.modified_move_speed"
+          ],
+          "position": [
+            0,
+            "math.abs(math.sin(q.modified_distance_moved * 30)) * 0.8 * q.modified_move_speed",
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30) * 4 * q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 0) * 4* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 40) * 5* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda2": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 80) * 6* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda3": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 120) * 7* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda4": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 160) * 8* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda5": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 200) * 9* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda6": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 240) * 10* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda7": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 280) * 11* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda8": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 320) * 12* q.modified_move_speed",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.basilisco.morde": {
+      "loop": true,
+      "bones": {
+        "mandibula": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 38",
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * -14",
+            0,
+            0
+          ]
+        },
+        "pescoco2": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 16",
+            0,
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 10",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.dragao_anciao.vivo": {
+      "loop": true,
+      "bones": {
+        "pescoco0": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 0) * 1.6 + q.target_x_rotation * 0.070",
+            "q.target_y_rotation * 0.120",
+            0
+          ]
+        },
+        "pescoco1": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 25) * 1.6 + q.target_x_rotation * 0.070",
+            "q.target_y_rotation * 0.120",
+            0
+          ]
+        },
+        "pescoco2": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 50) * 1.6 + q.target_x_rotation * 0.070",
+            "q.target_y_rotation * 0.120",
+            0
+          ]
+        },
+        "pescoco3": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 75) * 1.6 + q.target_x_rotation * 0.070",
+            "q.target_y_rotation * 0.120",
+            0
+          ]
+        },
+        "pescoco4": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 100) * 1.6 + q.target_x_rotation * 0.070",
+            "q.target_y_rotation * 0.120",
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.sin(q.life_time * 80 - 125) * 2 + q.target_x_rotation * 0.5",
+            "q.target_y_rotation * 0.4",
+            0
+          ]
+        },
+        "mandibula": {
+          "rotation": [
+            "math.max(0, math.sin(q.life_time * 80)) * 4",
+            0,
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 0) * 1.5",
+            "math.sin(q.life_time * 70 - 0) * 3.0",
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 28) * 1.5",
+            "math.sin(q.life_time * 70 - 32) * 4.1",
+            0
+          ]
+        },
+        "cauda2": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 56) * 1.5",
+            "math.sin(q.life_time * 70 - 64) * 5.2",
+            0
+          ]
+        },
+        "cauda3": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 84) * 1.5",
+            "math.sin(q.life_time * 70 - 96) * 6.3",
+            0
+          ]
+        },
+        "cauda4": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 112) * 1.5",
+            "math.sin(q.life_time * 70 - 128) * 7.4",
+            0
+          ]
+        },
+        "cauda5": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 140) * 1.5",
+            "math.sin(q.life_time * 70 - 160) * 8.5",
+            0
+          ]
+        },
+        "cauda6": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 168) * 1.5",
+            "math.sin(q.life_time * 70 - 192) * 9.6",
+            0
+          ]
+        },
+        "cauda7": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 196) * 1.5",
+            "math.sin(q.life_time * 70 - 224) * 10.7",
+            0
+          ]
+        },
+        "cauda8": {
+          "rotation": [
+            "math.sin(q.life_time * 55 - 224) * 1.5",
+            "math.sin(q.life_time * 70 - 256) * 11.8",
+            0
+          ]
+        },
+        "corpo": {
+          "scale": [
+            "1 + math.sin(q.life_time * 80) * 0.012",
+            "1 + math.sin(q.life_time * 80) * 0.018",
+            1
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.dragao_anciao.anda": {
+      "loop": true,
+      "bones": {
+        "braco_f_r": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 0) * 26 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "antebraco_f_r": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 34 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "mao_f_r": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "coxa_t_l": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 0) * 28 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "canela_t_l": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 30 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pe_t_l": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 0)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "braco_f_l": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 180) * 26 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "antebraco_f_l": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 34 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "mao_f_l": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "coxa_t_r": {
+          "rotation": [
+            "math.cos(q.modified_distance_moved * 30 + 180) * 28 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "canela_t_r": {
+          "rotation": [
+            "math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 30 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "pe_t_r": {
+          "rotation": [
+            "-math.max(0, math.sin(q.modified_distance_moved * 30 + 180)) * 20 * q.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "corpo": {
+          "rotation": [
+            0,
+            0,
+            "math.cos(q.modified_distance_moved * 30) * 3 * q.modified_move_speed"
+          ],
+          "position": [
+            0,
+            "math.abs(math.sin(q.modified_distance_moved * 30)) * 0.8 * q.modified_move_speed",
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30) * 4 * q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 0) * 4* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 40) * 5* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda2": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 80) * 6* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda3": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 120) * 7* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda4": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 160) * 8* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda5": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 200) * 9* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda6": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 240) * 10* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda7": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 280) * 11* q.modified_move_speed",
+            0
+          ]
+        },
+        "cauda8": {
+          "rotation": [
+            0,
+            "math.sin(q.modified_distance_moved * 30 - 320) * 12* q.modified_move_speed",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.dragao_anciao.morde": {
+      "loop": true,
+      "bones": {
+        "mandibula": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 38",
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * -14",
+            0,
+            0
+          ]
+        },
+        "pescoco4": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 16",
+            0,
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            "math.sin(v.attack_time * 180) * 10",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.dragao_anciao.voo": {
+      "loop": true,
+      "bones": {
+        "asa_r": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 260) * 6 * 1",
+            "math.sin(q.life_time * 260) * 40 * 1 + 6"
+          ]
+        },
+        "asa2_r": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 260 - 30) * 8 * 1",
+            "math.sin(q.life_time * 260 - 50) * 24 * 1"
+          ]
+        },
+        "asa3_r": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 260 - 100) * 22 * 1"
+          ]
+        },
+        "braco_f_r": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "antebraco_f_r": {
+          "rotation": [
+            -60,
+            0,
+            0
+          ]
+        },
+        "coxa_t_r": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "canela_t_r": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "pe_t_r": {
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        "asa_l": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 260) * 6 * -1",
+            "math.sin(q.life_time * 260) * 40 * -1 + -6"
+          ]
+        },
+        "asa2_l": {
+          "rotation": [
+            0,
+            "math.cos(q.life_time * 260 - 30) * 8 * -1",
+            "math.sin(q.life_time * 260 - 50) * 24 * -1"
+          ]
+        },
+        "asa3_l": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 260 - 100) * 22 * -1"
+          ]
+        },
+        "braco_f_l": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "antebraco_f_l": {
+          "rotation": [
+            -60,
+            0,
+            0
+          ]
+        },
+        "coxa_t_l": {
+          "rotation": [
+            48,
+            0,
+            0
+          ]
+        },
+        "canela_t_l": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "pe_t_l": {
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        "raiz": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 260 + 60) * 1.4",
+            0
+          ]
+        },
+        "corpo": {
+          "rotation": [
+            "math.sin(q.life_time * 260 + 60) * 2",
+            0,
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            20,
+            0,
+            0
+          ]
+        },
+        "pescoco1": {
+          "rotation": [
+            8,
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "cauda0": {
+          "rotation": [
+            12,
+            0,
+            0
+          ]
+        },
+        "cauda1": {
+          "rotation": [
+            6,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.dragao_anciao.recolhe": {
+      "loop": true,
+      "bones": {
+        "asa_r": {
+          "rotation": [
+            0,
+            "-65",
+            "-40 + math.sin(q.life_time * 80) * 2 * 1"
+          ]
+        },
+        "asa2_r": {
+          "rotation": [
+            0,
+            "155",
+            "15"
+          ]
+        },
+        "asa3_r": {
+          "rotation": [
+            0,
+            "-160",
+            0
+          ]
+        },
+        "asa_l": {
+          "rotation": [
+            0,
+            "65",
+            "40 + math.sin(q.life_time * 80) * 2 * -1"
+          ]
+        },
+        "asa2_l": {
+          "rotation": [
+            0,
+            "-155",
+            "-15"
+          ]
+        },
+        "asa3_l": {
+          "rotation": [
+            0,
+            "160",
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.dragao_anciao.sopro": {
+      "loop": true,
+      "bones": {
+        "mandibula": {
+          "rotation": [
+            "40 + math.sin(q.life_time * 1400) * 3",
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            14,
+            0,
+            0
+          ]
+        },
+        "pescoco4": {
+          "rotation": [
+            12,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.sp.drag.dragao_anciao.rugido": {
+      "loop": true,
+      "bones": {
+        "mandibula": {
+          "rotation": [
+            "42 + math.sin(q.life_time * 1800) * 4",
+            0,
+            0
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            -30,
+            "math.sin(q.life_time * 600) * 4",
+            0
+          ]
+        },
+        "pescoco0": {
+          "rotation": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "pescoco1": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "corpo": {
+          "rotation": [
+            -8,
+            0,
+            0
+          ]
+        },
+        "asa_r": {
+          "rotation": [
+            0,
+            "-10",
+            "-30 + math.sin(q.life_time * 1500) * 3"
+          ]
+        },
+        "asa2_r": {
+          "rotation": [
+            0,
+            0,
+            "-10"
+          ]
+        },
+        "asa_l": {
+          "rotation": [
+            0,
+            "10",
+            "30 + math.sin(q.life_time * 1500) * 3"
+          ]
+        },
+        "asa2_l": {
+          "rotation": [
+            0,
+            0,
+            "10"
+          ]
+        }
+      }
+    }
+  }
+}

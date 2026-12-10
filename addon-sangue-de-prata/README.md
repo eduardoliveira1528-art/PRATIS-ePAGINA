@@ -219,11 +219,32 @@ coordenadas das fortalezas e do povoado conhecido mais próximo.
 | **Dragão Ancião** (chefe) | Dracônicos | 500 | Ritual: *Ovo de Brasas* |
 | **Rainha da Cripta** (chefe) | Insetoides | 280 | Ritual: *Casulo da Rainha* |
 
-**Habilidades dos chefes**
-- **Guardião do Bosque**: invoca Lobos Sombrios, prende os jogadores com raízes e se cura abaixo de 50% da vida.
-- **Vampiro Ancestral**: teleporta-se às suas costas, invoca morcegos e, ferido, drena a vida de todos ao redor.
-- **Dragão Ancião**: voa, cospe fogo em linha, lança rajadas de bolas de fogo e empurra tudo com as asas.
-- **Rainha da Cripta**: invoca aranhas e cospe teias que prendem (os blocos de teia somem sozinhos).
+**Lutas de chefe em 3 fases**
+
+Cada chefe muda de fase com 66% e 33% da vida. Na troca ele ruge, fica invulnerável por um instante,
+empurra quem está perto e libera poderes novos. Um título na tela anuncia a fase, e o nome dele mostra
+o número da fase. Os poderes ficam mais frequentes a cada fase. Os ataques fortes são **avisados no chão**
+por um círculo de partículas antes de acertar, então dá para desviar. Na fase final o chefe ganha força,
+velocidade e uma aura.
+
+| Chefe | Fase I | Fase II | Fase III |
+|---|---|---|---|
+| **Dragão Ancião** | *Senhor das Alturas*: sopro de fogo (a fumaça avisa a linha), bolas de fogo, vento das asas | *Céu em Chamas*: chuva de meteoros nos círculos de fogo | *Fúria Ancestral*: sobe aos céus e mergulha no círculo marcado |
+| **Guardião do Bosque** | *Raízes Despertas*: raízes que prendem, lobos sombrios | *Fúria da Mata*: anel de espinhos (pule!), cipó que puxa | *Coração da Floresta*: nuvens de esporos, regeneração |
+| **Vampiro Ancestral** | *Senhor da Cripta*: teleporte às costas, morcegos | *Sede de Sangue*: dreno de sangue em feixe, some na névoa e ataca | *Noite Eterna*: escuridão, chuva de sangue, ilusões |
+| **Rainha da Cripta** | *Ninhada*: crias e teia | *Peçonha*: teia em todos, cusparada de veneno | *Mãe Furiosa*: salto esmagador, ninhadas maiores |
+| **Kaldrith, o Rei-Espectro** | *Coroa de Gelo*: estacas de gelo, cavaleiros gélidos | *Nevasca*: some na neve e congela a área | *Grande Geada*: prisão de gelo em volta do jogador |
+| **Draven, o Regicida** | *Mercenário*: bombas de fogo e gelo, investida, esquiva | *Sinais Proibidos*: cone de fogo, escudo, rajada que empurra | *Último Contrato*: bebe poções, investidas triplas |
+
+**Dracônicos articulados.** O Dragão Ancião, a Serpe, o Basilisco e o Grifo têm esqueleto próprio:
+pescoço em vértebras, mandíbula que abre (mordida, sopro e rugido), chifres curvos, cauda em segmentos
+que ondula, patas com coxa, canela, pé e garras, e asas com braço, antebraço e dedos com membranas
+recortadas. As asas batem em onda no voo e ficam recolhidas nas costas em terra. A textura tem o dobro
+da resolução comum, com escamas, ventre em placas e veias nas asas.
+
+**NPCs no combate.** Monstros atacam moradores, guardas e NPCs, e eles levam dano. Moradores e guardas
+podem morrer. Os NPCs importantes (bruxos, mestres, mercadores, magas, reis e Elowen) recuam e se
+recuperam quando a vida chega à metade, para não quebrar missões. O jogador continua sem conseguir ferir NPCs.
 
 Os chefes deixam **Troféus** e **Mutágenos**. O troféu dá um bônus quando fica na **mão secundária**.
 
@@ -231,6 +252,28 @@ O **Bestiário** do Diário mostra cada criatura. A história, os atributos e as
 (óleo, bomba e runa) só aparecem depois que você abate a primeira.
 
 ---
+
+## Caminhos de magia
+
+Além da caça, há dois caminhos de poder. O jogador escolhe **um**, nunca os dois. Nos dois, use o livro
+para lançar e **agache e use** para trocar de feitiço.
+
+| | **Aprendiz da Lua Violeta** | **Magia das Sombras** |
+|---|---|---|
+| Como entrar | Arquimaga da torre: 50 florins + 8 ametistas | Fabricar o *Tomo das Sombras* e selar o pacto |
+| Custo dos feitiços | Vigor | A própria vida |
+| Como evoluir | Estudo (cada acerto) + florins, no exame com a Arquimaga | Almas dos monstros abatidos (chefes valem 10) |
+| Nível 1 | Seta Arcana, Luz da Lua (cura em grupo) | Toque Necrótico (rouba vida), Dardo de Sombra |
+| Nível 2 | Passo Etéreo (teleporte curto), Prisão de Cristal | Névoa Sombria, Passo do Corvo |
+| Nível 3 | Escudo Prismático (devolve golpes), Chuva de Estrelas | Pacto de Sangue, Colheita de Almas |
+
+A **Corrupção** do caminho sombrio deixa os feitiços mais fortes, mas cobra seu preço:
+- com 40% ou mais, as magas recusam você;
+- com 50%, almas rondam você;
+- com 80%, as sombras escurecem a vista;
+- com 100%, o pacto cobra (definhar e escuridão).
+
+Ela baixa devagar sem magia, ou de uma vez com a Arquimaga por 60 florins.
 
 ## Itens
 

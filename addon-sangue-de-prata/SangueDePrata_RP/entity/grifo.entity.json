@@ -13,19 +13,18 @@
         "default": "geometry.sp.grifo"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.quad.walk",
-        "attack": "animation.sp.quad.attack",
-        "wings": "animation.sp.wings.h",
-        "tail": "animation.sp.tail"
+        "vivo": "animation.sp.drag.grifo.vivo",
+        "anda": "animation.sp.drag.grifo.anda",
+        "morde": "animation.sp.drag.grifo.morde",
+        "voo": "animation.sp.drag.grifo.voo",
+        "recolhe": "animation.sp.drag.grifo.recolhe",
+        "movimento": "controller.animation.sp.drag.grifo"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "wings",
-          "tail"
+          "vivo",
+          "morde",
+          "movimento"
         ]
       },
       "render_controllers": [

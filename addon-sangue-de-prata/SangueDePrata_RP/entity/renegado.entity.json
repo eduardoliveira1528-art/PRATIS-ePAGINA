@@ -16,14 +16,22 @@
         "look": "animation.sp.look",
         "walk": "animation.sp.biped.walk",
         "attack": "animation.sp.biped.attack",
-        "idle": "animation.sp.biped.idle"
+        "idle": "animation.sp.biped.idle",
+        "ruge": "animation.sp.chefe.ruge",
+        "conjura": "animation.sp.chefe.conjura"
       },
       "scripts": {
         "animate": [
           "look",
           "walk",
           "attack",
-          "idle"
+          "idle",
+          {
+            "ruge": "q.property('sp:poder') == 2"
+          },
+          {
+            "conjura": "q.property('sp:poder') == 3"
+          }
         ]
       },
       "render_controllers": [

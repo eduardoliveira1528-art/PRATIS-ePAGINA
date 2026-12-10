@@ -126,7 +126,26 @@ const CAPITULOS = [
     ],
   },
   {
-    titulo: "IX. Símbolos da Tela",
+    titulo: "IX. Caminhos de Magia",
+    icone: "sp:grimorio_violeta",
+    paginas: [
+      "§l§d★ Dois caminhos ★§r\n\nAlém da caça, há outras formas de poder. Você pode seguir §lum§r§f deles, nunca os dois:\n\n" +
+        "§d◆ Lua Violeta§f — magia da torre. Gasta §bVigor§f e cresce com estudo.\n" +
+        "§5◆ Sombras§f — pacto proibido. Gasta a §cprópria vida§f e cresce com almas.\n\n" +
+        "§7Nos dois: use o livro para lançar e §lagache e use§r§7 para trocar de feitiço.",
+      "§l§d★ Aprendiz da Lua Violeta ★§r\n\nFale com a §5Arquimaga§f na torre: §e50 florins§f e §d8 ametistas§f.\n\n" +
+        "§d1º Círculo:§f Seta Arcana, Luz da Lua\n§d2º Círculo:§f Passo Etéreo, Prisão de Cristal\n§d3º Círculo:§f Escudo Prismático, Chuva de Estrelas\n\n" +
+        "Cada acerto conta como §destudo§f. Com estudo e florins, faça o exame com a Arquimaga (o 3º pede também um chefe derrotado).",
+      "§l§5★ Magia das Sombras ★§r\n\nFaça o §5Tomo das Sombras§f (livro, 2 obsidianas chorosas, fungo do Nether e osso) e sele o pacto.\n\n" +
+        "§51ª Marca:§f Toque Necrótico, Dardo de Sombra\n§52ª Marca:§f Névoa Sombria, Passo do Corvo\n§53ª Marca:§f Pacto de Sangue, Colheita de Almas\n\n" +
+        "Cada monstro abatido dá uma §5alma§f (chefes dão 10). 40 almas: 2ª Marca. 120 almas e a alma de um chefe: 3ª Marca.",
+      "§l§c★ Corrupção ★§r\n\nCada feitiço sombrio deixa Corrupção (mostrada no Diário). Quanto mais alta, mais fortes os feitiços, e mais alto o preço:\n\n" +
+        "§740%+§f as magas recusam você\n§750%+§f almas rondam você\n§780%+§f as sombras sussurram e escurecem a vista\n§7100%§f o pacto cobra: definhar e escuridão\n\n" +
+        "Ela baixa devagar sem usar magia, ou de uma vez com a Arquimaga (§e60 florins§f).",
+    ],
+  },
+  {
+    titulo: "X. Símbolos da Tela",
     icone: "sp:colar_lince",
     paginas: [
       "§l§6★ Barra de ação ★§r\n\n" +
@@ -164,7 +183,8 @@ export async function abrirLivro(p) {
     ["VI. Receitas", "sp:bancada_alquimia", () => receitas(p)],
     ["VII. Monstros e Fraquezas", "sp:oleo_vampirico", () => monstros(p)],
     ["VIII. Fortalezas e Povoados", "sp:quadro_avisos", () => capitulo(p, CAPITULOS[4])],
-    ["IX. Símbolos da Tela", "sp:colar_lince", () => capitulo(p, CAPITULOS[5])],
+    ["IX. Caminhos de Magia", "sp:grimorio_violeta", () => capitulo(p, CAPITULOS[5])],
+    ["X. Símbolos da Tela", "sp:colar_lince", () => capitulo(p, CAPITULOS[6])],
   ];
   for (const [t, ic] of itens) botao(f, "§l" + t, ic);
   f.button("Fechar");

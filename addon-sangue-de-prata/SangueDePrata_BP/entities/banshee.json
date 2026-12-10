@@ -77,6 +77,11 @@
                 {
                   "test": "is_family",
                   "subject": "other",
+                  "value": "sp_npc"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
                   "value": "villager"
                 },
                 {

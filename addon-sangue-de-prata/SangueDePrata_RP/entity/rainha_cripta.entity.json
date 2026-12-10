@@ -15,13 +15,21 @@
       "animations": {
         "look": "animation.sp.look",
         "walk": "animation.sp.arach.walk",
-        "attack": "animation.sp.quad.attack"
+        "attack": "animation.sp.quad.attack",
+        "ruge": "animation.sp.chefe.ruge",
+        "conjura": "animation.sp.chefe.conjura"
       },
       "scripts": {
         "animate": [
           "look",
           "walk",
-          "attack"
+          "attack",
+          {
+            "ruge": "q.property('sp:poder') == 2"
+          },
+          {
+            "conjura": "q.property('sp:poder') == 3"
+          }
         ]
       },
       "render_controllers": [

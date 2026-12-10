@@ -13,17 +13,15 @@
         "default": "geometry.sp.basilisco"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.quad.walk",
-        "attack": "animation.sp.quad.attack",
-        "tail": "animation.sp.tail"
+        "vivo": "animation.sp.drag.basilisco.vivo",
+        "anda": "animation.sp.drag.basilisco.anda",
+        "morde": "animation.sp.drag.basilisco.morde"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "tail"
+          "vivo",
+          "morde",
+          "anda"
         ]
       },
       "render_controllers": [

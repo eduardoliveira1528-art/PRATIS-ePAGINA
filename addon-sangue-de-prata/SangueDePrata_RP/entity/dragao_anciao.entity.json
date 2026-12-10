@@ -13,19 +13,26 @@
         "default": "geometry.sp.dragao_anciao"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.quad.walk",
-        "attack": "animation.sp.quad.attack",
-        "wings": "animation.sp.wings.h",
-        "tail": "animation.sp.tail"
+        "vivo": "animation.sp.drag.dragao_anciao.vivo",
+        "anda": "animation.sp.drag.dragao_anciao.anda",
+        "morde": "animation.sp.drag.dragao_anciao.morde",
+        "voo": "animation.sp.drag.dragao_anciao.voo",
+        "recolhe": "animation.sp.drag.dragao_anciao.recolhe",
+        "movimento": "controller.animation.sp.drag.dragao_anciao",
+        "sopro": "animation.sp.drag.dragao_anciao.sopro",
+        "rugido": "animation.sp.drag.dragao_anciao.rugido"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "wings",
-          "tail"
+          "vivo",
+          "morde",
+          "movimento",
+          {
+            "sopro": "q.property('sp:poder') == 1"
+          },
+          {
+            "rugido": "q.property('sp:poder') == 2"
+          }
         ]
       },
       "render_controllers": [

@@ -1,4 +1,5 @@
 // Academia da Lua Violeta: torre das magas, aprimoramento de runas e purificação do sangue
+import { caminho, telaAprendiz, corrompido } from "./magia.js";
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { st } from "./estado.js";
@@ -136,9 +137,11 @@ export async function falarComArquimaga(p) {
     .button("Aprimorar runas")
     .button("Purificar o sangue\n§820 florins")
     .button("A história e os portais")
+    .button(caminho(p) === "violeta" ? "§dLições do Círculo" : caminho(p) === "sombra" ? "§5Falar sobre o pacto" : "§dTornar-se aprendiz da torre")
     .button("Até logo")
     .show(p);
   if (r.canceled || r.selection === undefined) return;
+  if (r.selection === 4) return telaAprendiz(p);
   if (r.selection === 0) {
     await new ActionFormData()
       .title("Lições arcanas")
@@ -211,6 +214,10 @@ async function aprimorar(p) {
 /** @param {import("@minecraft/server").Player} p @param {import("@minecraft/server").Entity} npc */
 export async function falarComMaga(p, npc) {
   const nome = (npc.nameTag || "Maga").split("\n")[0];
+  if (corrompido(p)) {
+    p.sendMessage(`§5${nome}: §o"Afaste-se. Você carrega as sombras."`);
+    return;
+  }
   const r = await new ActionFormData()
     .title(nome)
     .body(`§o"${FALAS_MAGAS[Math.floor(Math.random() * FALAS_MAGAS.length)]}"`)

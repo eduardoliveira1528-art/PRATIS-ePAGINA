@@ -1677,6 +1677,8 @@ export const DADOS = {
   "sp:ritual_rainha": "Casulo da Rainha",
   "sp:diario": "Diário do Caçador",
   "sp:livro_cacador": "Livro do Caçador",
+  "sp:grimorio_violeta": "Grimório da Lua Violeta",
+  "sp:tomo_sombrio": "Tomo das Sombras",
   "sp:apito": "Apito do Caçador",
   "sp:gravura_runas": "Gravura de Runas",
   "sp:atlas": "Atlas e Crônicas de Ermeria",
@@ -3162,6 +3164,23 @@ export const DADOS = {
     "minecraft:gold_ingot",
     "minecraft:redstone_block"
    ]
+  },
+  {
+   "res": "sp:tomo_sombrio",
+   "n": 1,
+   "tipo": "formato",
+   "bancada": "mesa",
+   "padrao": [
+    " N ",
+    "OLO",
+    " B "
+   ],
+   "chave": {
+    "N": "minecraft:nether_wart",
+    "O": "minecraft:crying_obsidian",
+    "L": "minecraft:book",
+    "B": "minecraft:bone"
+   }
   }
  ],
  "icones": {
@@ -3217,6 +3236,8 @@ export const DADOS = {
   "sp:ritual_rainha": "textures/items/sp/ritual_rainha",
   "sp:diario": "textures/items/sp/diario",
   "sp:livro_cacador": "textures/items/sp/livro_cacador",
+  "sp:grimorio_violeta": "textures/items/sp/grimorio_violeta",
+  "sp:tomo_sombrio": "textures/items/sp/tomo_sombrio",
   "sp:apito": "textures/items/sp/apito",
   "sp:gravura_runas": "textures/items/sp/gravura_runas",
   "sp:atlas": "textures/items/sp/atlas",

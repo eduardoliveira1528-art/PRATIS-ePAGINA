@@ -13,19 +13,18 @@
         "default": "geometry.sp.serpe"
       },
       "animations": {
-        "look": "animation.sp.look",
-        "walk": "animation.sp.quad.walk",
-        "attack": "animation.sp.quad.attack",
-        "wings": "animation.sp.wings.h",
-        "tail": "animation.sp.tail"
+        "vivo": "animation.sp.drag.serpe.vivo",
+        "anda": "animation.sp.drag.serpe.anda",
+        "morde": "animation.sp.drag.serpe.morde",
+        "voo": "animation.sp.drag.serpe.voo",
+        "recolhe": "animation.sp.drag.serpe.recolhe",
+        "movimento": "controller.animation.sp.drag.serpe"
       },
       "scripts": {
         "animate": [
-          "look",
-          "walk",
-          "attack",
-          "wings",
-          "tail"
+          "vivo",
+          "morde",
+          "movimento"
         ]
       },
       "render_controllers": [

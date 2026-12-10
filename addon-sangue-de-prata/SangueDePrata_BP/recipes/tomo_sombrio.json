@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "sp:tomo_sombrio"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " N ",
+      "OLO",
+      " B "
+    ],
+    "key": {
+      "N": {
+        "item": "minecraft:nether_wart"
+      },
+      "O": {
+        "item": "minecraft:crying_obsidian"
+      },
+      "L": {
+        "item": "minecraft:book"
+      },
+      "B": {
+        "item": "minecraft:bone"
+      }
+    },
+    "result": {
+      "item": "sp:tomo_sombrio",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:nether_wart"
+      }
+    ]
+  }
+}

@@ -17,7 +17,9 @@
         "walk": "animation.sp.biped.walk",
         "attack": "animation.sp.biped.attack",
         "idle": "animation.sp.biped.idle",
-        "wings": "animation.sp.wings.v"
+        "wings": "animation.sp.wings.v",
+        "ruge": "animation.sp.chefe.ruge",
+        "conjura": "animation.sp.chefe.conjura"
       },
       "scripts": {
         "animate": [
@@ -25,7 +27,13 @@
           "walk",
           "attack",
           "idle",
-          "wings"
+          "wings",
+          {
+            "ruge": "q.property('sp:poder') == 2"
+          },
+          {
+            "conjura": "q.property('sp:poder') == 3"
+          }
         ]
       },
       "render_controllers": [

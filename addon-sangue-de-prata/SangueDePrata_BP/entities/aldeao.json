@@ -508,7 +508,25 @@
       "minecraft:damage_sensor": {
         "triggers": [
           {
-            "cause": "all",
+            "on_damage": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            },
+            "deals_damage": false
+          },
+          {
+            "cause": "fall",
+            "deals_damage": false
+          },
+          {
+            "cause": "suffocation",
+            "deals_damage": false
+          },
+          {
+            "cause": "drowning",
             "deals_damage": false
           }
         ]

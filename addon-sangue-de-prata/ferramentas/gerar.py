@@ -25,6 +25,7 @@ import povo  # noqa: E402
 import armaduras3d  # noqa: E402
 import personagens3d  # noqa: E402
 import espadas3d  # noqa: E402
+import dragoes  # noqa: E402
 from vanilla import VANILLA, ICONES_BLOCOS  # noqa: E402
 from historia import MUNDO, NACOES, REINOS, CAPITULOS, FINAIS, PERSONAGENS  # noqa: E402
 from icones import desenhar, sombrear  # noqa: E402
@@ -35,7 +36,7 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 4, 4]
+VERSAO = [1, 5, 0]
 MIN_ENGINE = [1, 21, 50]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
@@ -254,6 +255,13 @@ def gerar_itens():
                  stack=1, cat="equipment")
     item_simples("livro_cacador", "Livro do Caçador", desenhar("livro", {"1": "#2a2f3a", "2": "#14171e", "3": "#c9ced6",
                                                                         "4": "#d8cfb8", "5": "#9fb3c8"}),
+                 stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
+    # caminhos de magia
+    item_simples("grimorio_violeta", "Grimório da Lua Violeta", desenhar("livro", {"1": "#6a3fb0", "2": "#2e1a52", "3": "#e0c8ff",
+                                                                                  "4": "#f0e6ff", "5": "#ffd86b"}),
+                 stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
+    item_simples("tomo_sombrio", "Tomo das Sombras", desenhar("livro", {"1": "#2a1018", "2": "#0c0508", "3": "#a01828",
+                                                                        "4": "#3a2a2e", "5": "#c8b8a0"}),
                  stack=1, cat="equipment", extra={"minecraft:glint": {"value": True}})
     item_simples("apito", "Apito do Caçador", desenhar("apito", {"1": "#c9ced6", "2": "#4a4f5a", "3": "#7a5232",
                                                                   "4": "#1a1c22"}), stack=1, cat="equipment")
@@ -546,6 +554,9 @@ def gerar_receitas():
     receita_shaped("gravura_runas", [" A ", "ASA", " A "], {"A": "minecraft:amethyst_shard", "S": "sp:lingote_prata"},
                    "sp:gravura_runas")
     RECEITAS_TXT.append(("Gravura de Runas", "Lingote de Prata cercado por 4 Fragmentos de Ametista (em cruz)"))
+    receita_shaped("tomo_sombrio", [" N ", "OLO", " B "], {"N": "minecraft:nether_wart", "O": "minecraft:crying_obsidian",
+                                                          "L": "minecraft:book", "B": "minecraft:bone"}, "sp:tomo_sombrio")
+    RECEITAS_TXT.append(("Tomo das Sombras", "Livro entre 2 Obsidianas Chorosas, Fungo do Nether em cima e Osso embaixo"))
     receita_shaped("espada_aco", ["  I", " I ", "S  "], {"I": "minecraft:iron_ingot", "S": "minecraft:stick"},
                    "sp:espada_aco")
     receita_shaped("espada_prata", ["  I", " I ", "S  "], {"I": "sp:lingote_prata", "S": "minecraft:stick"},
@@ -654,6 +665,17 @@ def animacoes():
             "wing_r": {"rotation": [0, "math.sin(q.life_time * 450) * 30 - 15", 0]},
             "wing_l": {"rotation": [0, "-math.sin(q.life_time * 450) * 30 + 15", 0]},
         }},
+        # chefes: rugido da troca de fase (poder 2) e conjuração (poder 3)
+        "animation.sp.chefe.ruge": {"loop": True, "bones": {
+            "head": {"rotation": [-28, "math.sin(q.life_time * 900) * 4", 0]},
+            "arm_r": {"rotation": [-35, 0, 55]}, "arm_l": {"rotation": [-35, 0, -55]},
+            "body": {"rotation": [-8, 0, 0]},
+        }},
+        "animation.sp.chefe.conjura": {"loop": True, "bones": {
+            "arm_r": {"rotation": ["-150 + math.sin(q.life_time * 720) * 8", 0, 18]},
+            "arm_l": {"rotation": ["-150 - math.sin(q.life_time * 720) * 8", 0, -18]},
+            "head": {"rotation": [-12, 0, 0]},
+        }},
         "animation.sp.tail": {"loop": True, "bones": {
             "tail": {"rotation": [0, "math.sin(q.life_time * 120) * 12", 0]},
         }},
@@ -668,9 +690,20 @@ def animacoes():
     escrever(os.path.join(RP, "animations", "sp.animation.json"), {"format_version": "1.8.0", "animations": A})
 
 
+# NPCs levam dano de monstros e do ambiente, mas não do jogador (nem de queda, sufocamento ou afogamento);
+# os NPCs importantes não morrem: o script os faz recuar e se recuperar quando a vida chega à metade.
+SENSOR_NPC = {"triggers": [
+    {"on_damage": {"filters": {"test": "is_family", "subject": "other", "value": "player"}}, "deals_damage": False},
+    {"cause": "fall", "deals_damage": False},
+    {"cause": "suffocation", "deals_damage": False},
+    {"cause": "drowning", "deals_damage": False},
+]}
+
+
 def filtro_alvos():
     return {"any_of": [
         {"test": "is_family", "subject": "other", "value": "player"},
+        {"test": "is_family", "subject": "other", "value": "sp_npc"},
         {"test": "is_family", "subject": "other", "value": "villager"},
         {"test": "is_family", "subject": "other", "value": "wandering_trader"},
         {"test": "is_family", "subject": "other", "value": "irongolem"},
@@ -766,11 +799,15 @@ def entidade_bp(mon):
         c["minecraft:behavior.melee_attack"] = {"priority": 3, "speed_multiplier": 1.25, "track_target": True,
                                                 "require_complete_path": False}
 
+    desc = {"identifier": f"sp:{mid}", "is_spawnable": True, "is_summonable": True, "is_experimental": False}
+    if chefe:
+        # fase da luta (0-3) e poder em uso (0 = nenhum), lidos pelas animações do cliente
+        desc["properties"] = {"sp:fase": {"type": "int", "range": [0, 3], "default": 0, "client_sync": True},
+                              "sp:poder": {"type": "int", "range": [0, 7], "default": 0, "client_sync": True}}
     escrever(os.path.join(BP, "entities", f"{mid}.json"), {
         "format_version": FMT_ENT,
         "minecraft:entity": {
-            "description": {"identifier": f"sp:{mid}", "is_spawnable": True, "is_summonable": True,
-                            "is_experimental": False},
+            "description": desc,
             "components": c,
         },
     })
@@ -837,7 +874,9 @@ def cliente_monstro(mon, geo):
     rig = mon["rig"]
     anims = {"look": "animation.sp.look"}
     animate = ["look"]
-    if rig == "biped":
+    if rig == "dragao":
+        anims, animate = dragoes.cliente(mon)
+    elif rig == "biped":
         anims.update(walk="animation.sp.biped.walk", attack="animation.sp.biped.attack", idle="animation.sp.biped.idle")
         animate += ["walk", "attack", "idle"]
     elif rig == "quad":
@@ -853,7 +892,7 @@ def cliente_monstro(mon, geo):
         if rig == "biped":
             anims["float"] = "animation.sp.float"
             animate.append("float")
-    P = mon.get("P", {})
+    P = mon.get("P", {}) if rig != "dragao" else {}
     if P.get("wings"):
         if rig == "quad":
             anims["wings"] = "animation.sp.wings.h"
@@ -863,6 +902,9 @@ def cliente_monstro(mon, geo):
     if P.get("tail") or P.get("cauda"):
         anims["tail"] = "animation.sp.tail"
         animate.append("tail")
+    if mon.get("chefe") and rig != "dragao":
+        anims.update(ruge="animation.sp.chefe.ruge", conjura="animation.sp.chefe.conjura")
+        animate += [{"ruge": "q.property('sp:poder') == 2"}, {"conjura": "q.property('sp:poder') == 3"}]
     alfa = mon.get("alfa", 255) < 255
     escrever(os.path.join(RP, "entity", f"{mid}.entity.json"), {
         "format_version": "1.10.0",
@@ -894,12 +936,22 @@ def gerar_monstros():
         },
     })
     sons = {}
+    anim_drag, ctrl_drag = {}, {}
     for mon in MONSTROS:
-        m, img = modelos.gerar_monstro(mon)
+        if mon["rig"] == "dragao":
+            # dracônicos articulados (pescoço, mandíbula, cauda e asas em vários ossos)
+            m, img = dragoes.gerar(mon)
+            npcs.sombrio(img, 0.45, len(mon["id"]))
+            anim_drag.update(dragoes.animacoes(mon))
+            if dragoes.ESPECIES[mon["id"]]["asas"]:
+                ctrl_drag.update(dragoes.controlador(mon)[0])
+            salvar_png(dragoes.preview(m, img, az=30, el=20, alvo_px=300), os.path.join(PREV, f"{mon['id']}.png"))
+        else:
+            m, img = modelos.gerar_monstro(mon)
+            npcs.sombrio(img, 0.8, len(mon["id"]))
+            salvar_png(modelos.preview(m, img, 4), os.path.join(PREV, f"{mon['id']}.png"))
         escrever(os.path.join(RP, "models", "entity", f"{mon['id']}.geo.json"), m.geometria_json())
-        npcs.sombrio(img, 0.8, len(mon["id"]))
         salvar_png(img, os.path.join(RP, "textures", "entity", "sp", f"{mon['id']}.png"))
-        salvar_png(modelos.preview(m, img, 4), os.path.join(PREV, f"{mon['id']}.png"))
         entidade_bp(mon)
         loot_monstro(mon)
         spawn_monstro(mon)
@@ -916,6 +968,10 @@ def gerar_monstros():
             ev["step"] = {"sound": step, "volume": 0.4, "pitch": 1.0}
         pitch = [0.6, 0.75] if mon.get("chefe") or mon["vida"] >= 80 else ([1.2, 1.4] if mon["vida"] <= 16 else [0.85, 1.05])
         sons[f"sp:{mon['id']}"] = {"volume": 1.0, "pitch": pitch, "events": ev}
+
+    escrever(os.path.join(RP, "animations", "sp_dragoes.animation.json"), {"format_version": "1.8.0", "animations": anim_drag})
+    escrever(os.path.join(RP, "animation_controllers", "sp_dragoes.animation_controllers.json"),
+             {"format_version": "1.10.0", "animation_controllers": ctrl_drag})
 
     # projéteis (bombas)
     escrever(os.path.join(RP, "models", "entity", "bomba.geo.json"), {
@@ -1018,7 +1074,7 @@ def _npc_bp(eid, familias, vida, guerreiro, variantes, espada, parado=False):
         "minecraft:pushable": {"is_pushable": not parado, "is_pushable_by_piston": False},
         "minecraft:persistent": {},
         "minecraft:nameable": {"always_show": True, "allow_name_tag_renaming": False},
-        "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": False}]},
+        "minecraft:damage_sensor": SENSOR_NPC,
         "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0, "breathes_water": True, "breathes_air": True},
         "minecraft:conditional_bandwidth_optimization": {},
         "minecraft:behavior.float": {"priority": 0},
@@ -1335,7 +1391,7 @@ def gerar_povo():
         "minecraft:pushable": {"is_pushable": True, "is_pushable_by_piston": True},
         "minecraft:persistent": {},
         "minecraft:nameable": {"always_show": False, "allow_name_tag_renaming": False},
-        "minecraft:damage_sensor": {"triggers": [{"cause": "all", "deals_damage": False}]},
+        "minecraft:damage_sensor": SENSOR_NPC,
         "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0, "breathes_water": True, "breathes_air": True},
         "minecraft:conditional_bandwidth_optimization": {},
         "minecraft:behavior.float": {"priority": 0},

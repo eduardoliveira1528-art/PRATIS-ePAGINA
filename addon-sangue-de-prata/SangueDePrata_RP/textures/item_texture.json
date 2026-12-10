@@ -158,6 +158,12 @@
     "sp_livro_cacador": {
       "textures": "textures/items/sp/livro_cacador"
     },
+    "sp_grimorio_violeta": {
+      "textures": "textures/items/sp/grimorio_violeta"
+    },
+    "sp_tomo_sombrio": {
+      "textures": "textures/items/sp/tomo_sombrio"
+    },
     "sp_apito": {
       "textures": "textures/items/sp/apito"
     },

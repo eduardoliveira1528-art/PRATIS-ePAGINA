@@ -9,6 +9,7 @@ import { vilaMaisProxima, listaVilas } from "./vilas.js";
 import { telaMeditacao } from "./meditacao.js";
 import { abrirLivro } from "./livro.js";
 import { linhaAcademia } from "./academia.js";
+import { linhaMagia } from "./magia.js";
 import { linhasCapitais } from "./cidades.js";
 import { linhasReinos } from "./reinos.js";
 import { telaHistoria } from "./historia.js";
@@ -171,6 +172,7 @@ async function telaMapa(p) {
     "§l§6Capitais§r\n" + linhasCapitais(p).join("\n") +
     "\n\n§l§6Fortalezas§r\n" + linhas.join("\n") +
     "\n\n§l§5Academia§r\n" + linhaAcademia(p) +
+    "\n\n§l§dMagia§r\n" + linhaMagia(p) +
     "\n\n§l§5Reinos além do véu§r\n" + linhasReinos(p).join("\n") +
     `\n\n§l§6Povoados conhecidos: §r§f${total}\n` +
     (v ? `§7Mais próximo: §f${v.nome} §7(${v.regiao}) — §e${v.x}, ${v.y}, ${v.z} §8(${Math.round(v.d)} blocos)` : "§7Nenhum povoado descoberto. Explore o mundo!") +
