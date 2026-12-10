@@ -26,6 +26,25 @@ import { tickReinos, aoRenascerReinos } from "./reinos.js";
 import { abrirAtlas } from "./atlas.js";
 import { tickPovo, falarComMorador } from "./povo.js";
 import { usarLivroMagia, aoAbaterMagia, espelhar, tickMagia } from "./magia.js";
+import { definirLimiteVilas } from "./rede.js";
+
+// ---------------------------------------------------------------------------
+// Mundo de Ermeria (continente montado bloco por bloco): o level.dat dele traz a marca
+// functionCommandLimit = 10528; na primeira vez a escolha fica salva no mundo.
+// ---------------------------------------------------------------------------
+
+export const MARCA_ERMERIA = 10528;
+export const RAIO_VILAS_ERMERIA = 1560;
+system.run(() => {
+  try {
+    if (world.getDynamicProperty("sp:ermeria") === undefined) {
+      world.setDynamicProperty("sp:ermeria", world.gameRules.functionCommandLimit === MARCA_ERMERIA);
+    }
+    if (world.getDynamicProperty("sp:ermeria") === true) definirLimiteVilas(RAIO_VILAS_ERMERIA);
+  } catch (e) {
+    // mundo ainda carregando: fica como mundo comum
+  }
+});
 
 // ---------------------------------------------------------------------------
 // Uso de itens

@@ -31,9 +31,28 @@
               "value": "sp_pinhal_geada"
             },
             {
+              "all_of": [
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "taiga"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "cold"
+                }
+              ]
+            },
+            {
               "test": "has_biome_tag",
               "operator": "==",
               "value": "sp_ermos_gelados"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "ice_plains"
             }
           ]
         }

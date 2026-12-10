@@ -29,6 +29,11 @@
               "test": "has_biome_tag",
               "operator": "==",
               "value": "sp_mata_antiga"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "oak_forest"
             }
           ]
         }

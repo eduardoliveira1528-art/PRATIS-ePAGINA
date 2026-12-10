@@ -24,9 +24,18 @@
         },
         "minecraft:spawns_on_surface": {},
         "minecraft:biome_filter": {
-          "test": "has_biome_tag",
-          "operator": "==",
-          "value": "sp_ermos_gelados"
+          "any_of": [
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "sp_ermos_gelados"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "ice_plains"
+            }
+          ]
         }
       }
     ]

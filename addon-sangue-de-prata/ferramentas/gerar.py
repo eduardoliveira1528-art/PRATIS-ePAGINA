@@ -870,10 +870,7 @@ def spawn_monstro(mon):
     regioes = biomas_mod.regioes_do_monstro(mon["id"])
     if regioes and not sp.get("subterraneo"):
         biomas = regioes + [b for b in biomas if b in biomas_mod.TAGS_MANTIDAS and b != "overworld"]
-    if len(biomas) == 1:
-        cond["minecraft:biome_filter"] = {"test": "has_biome_tag", "operator": "==", "value": biomas[0]}
-    else:
-        cond["minecraft:biome_filter"] = {"any_of": [{"test": "has_biome_tag", "operator": "==", "value": b} for b in biomas]}
+    cond["minecraft:biome_filter"] = biomas_mod.filtro_biomas(biomas)
     escrever(os.path.join(BP, "spawn_rules", f"{mon['id']}.json"), {
         "format_version": "1.8.0",
         "minecraft:spawn_rules": {

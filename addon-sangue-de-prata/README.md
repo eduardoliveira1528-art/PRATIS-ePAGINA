@@ -20,6 +20,7 @@ um bestiário que vai sendo preenchido conforme você caça.
 | Arquivo | O que é |
 |---|---|
 | `SangueDePrata.mcaddon` | O addon. Abra o arquivo para importar no Minecraft. |
+| `SangueDePrata_Ermeria.mcworld` | **O continente de Ermeria montado bloco por bloco**, com o addon ativado: nações, montanhas, rios, lagos, costa, florestas, estradas, ruínas, covis e os lugares dos chefes. Veja *Mundo de Ermeria* abaixo. |
 | `SangueDePrata_MundoDeTeste.mcworld` | Mundo de teste já com o addon ativado (sobrevivência, comandos ligados, coordenadas visíveis e inventário mantido ao morrer). |
 | `Livro_do_Cacador.pdf` | Manual ilustrado: escolas, combate, alquimia, todas as receitas com ícones, bestiário, mapa e símbolos da tela. |
 | `Atlas_de_Ermeria.pdf` | Atlas e Crônicas: mapa do continente, nações e brasões, fortalezas com paisagem, povoados e moradores, estradas, carroças e navios, reinos, a crônica e os personagens. |
@@ -349,6 +350,41 @@ Todos os 30 monstros têm modelos articulados novos, com esqueleto próprio, man
 
 Os chefes cresceram: o **Dragão Ancião** tem 2,4× o tamanho (cerca de 7 blocos de envergadura no chão) e o sopro sai da boca com alcance de 20 blocos. A Rainha da Cripta tem 1,7×, o Guardião do Bosque 1,6×, o Rei Espectro 1,5×, o Vampiro Ancestral 1,4× e o Renegado 1,3×.
 
+## Mundo de Ermeria (montado bloco por bloco)
+
+![Mapa do mundo de Ermeria](previews/mundo/_ermeria_mapa.png)
+
+Um continente original com ~3.400 blocos de largura, feito por `ferramentas/mundo_ermeria.py`
+bloco a bloco (não é gerado pelo jogo). O relevo segue o próprio mapa do addon: capitais,
+fortalezas, Academia, povoados e estradas ficam exatamente onde os scripts esperam.
+
+| Nação | Paisagem |
+|---|---|
+| **Valmora** (norte) | Taiga Cinzenta, Pinhal da Geada e os Ermos Gelados, com picos de até ~220 blocos e o Lago Gélido congelado. |
+| **Tharnvale** (leste) | Mata Antiga, Bosque de Prata, a Floresta Sombria na costa, a Charneca Uivante na fronteira norte e o Lago Espelho. |
+| **Solcárdia** (sul) | Terras Rubras em degraus, Dunas Ocre com o Oásis de Âmbar e os Cânions de Ferrugem com camadas de terracota. |
+| **Brumária** (oeste) | Pântano das Brumas cheio de poças, mangues e vitórias-régias, o Poço das Brumas e a costa de praias. |
+| Encruzilhada (centro) | Os Campos de Ermeria, floridos, onde começa o jogo. |
+
+- **Rios:** Prateado, Uivante, Dourado e das Sombras, com vales cavados e pontes nas estradas.
+- **Marcos feitos à mão:** ruínas de torres e muralhas, círculos de pedras, acampamentos
+  abandonados, torres de vigia, naufrágios na praia e covis abertos nos morros (teias e ossos).
+- **Lugares dos chefes:** Ninho do Dragão Ancião (cratera queimada no pico mais alto), Cripta da
+  Rainha, Árvore-Mãe do Guardião, Trono Gelado do Rei Espectro, Santuário do Vampiro Ancestral,
+  Cidadela Rubra do Renegado e Arena do Cavaleiro Gélido.
+- **Subsolo:** pedra e ardósia com veios de carvão, ferro, cobre, ouro, redstone, lápis, diamante e esmeralda.
+- Em volta do continente há **mar sem fim** (gerador plano com camadas de água).
+- As cidades, fortalezas, povoados e a Academia continuam sendo erguidos pelos scripts quando você
+  chega perto: o chão delas já vem aplainado. A repintura das *Paisagens de Ermeria* fica desligada
+  nesse mundo (o terreno já vem pronto) e não surgem povoados no mar.
+- Cada região usa o número de um bioma do jogo (o arquivo do mundo não guarda biomas de addon);
+  esses biomas ganharam o céu, a névoa, a água, as cores e os monstros da região de Ermeria.
+
+**Limites do Bedrock:** não dá para testar o mundo dentro do jogo daqui. O banco de dados foi
+conferido com o LevelDB da própria Mojang (todas as chaves lidas, checksums ok) e os blocos usam os
+estados da 1.21.100. Mundos feitos fora do jogo podem ter pequenos detalhes de luz ou de água que o
+jogo arruma sozinho ao carregar os chunks.
+
 ## Livro ilustrado
 
 As telas do **Livro do Caçador** e do **Diário** mostram ilustrações grandes no alto da página, como um livro de verdade:
@@ -440,6 +476,9 @@ addon-sangue-de-prata/
 │   ├── biomas_vanilla.py    # relevo, clima e tags dos biomas substituídos
 │   ├── efeitos.py           # partículas e efeitos especiais de cada monstro
 │   ├── ilustracoes.py       # ilustrações do livro e do bestiário (JSON UI)
+│   ├── mundo_ermeria.py     # o continente de Ermeria bloco por bloco (.mcworld)
+│   ├── leveldb_bedrock.py   # gravador do banco de dados de mundo do Bedrock (LevelDB da Mojang)
+│   ├── blocos_bedrock.json  # blocos e estados da 1.21.100 (para validar cada bloco)
 │   ├── arte/criaturas/      # renders das criaturas usados nas ilustrações
 │   └── gerar.py             # monta os pacotes
 └── previews/                # imagens de pré-visualização dos modelos
@@ -457,6 +496,7 @@ Depois de `gerar.py`, gere o livro em PDF e o mundo de teste:
 ```bash
 python3 ferramentas/livro_pdf.py   # dist/Livro_do_Cacador.pdf (precisa do Playwright/Chromium)
 python3 ferramentas/mundo.py       # dist/SangueDePrata_MundoDeTeste.mcworld
+python3 ferramentas/mundo_ermeria.py  # dist/SangueDePrata_Ermeria.mcworld (precisa de numpy; ~3 min)
 ```
 
 

@@ -262,6 +262,45 @@ MONSTROS_REGIAO = {'campos_ermeria': ['dama_meio_dia', 'carnical'], 'bosque_prat
 TAGS_MANTIDAS = {"mountains", "beach", "stone_beach", "ocean", "nether", "overworld"}
 
 
+# No mundo de Ermeria montado bloco por bloco cada região guarda o número de um bioma vanilla
+# (o arquivo do mundo não sabe guardar biomas de add-on). Estes biomas vanilla, que o gerador
+# normal já não cria (replace_biomes), ganham a cara e os monstros da região correspondente.
+# região: (bioma vanilla, tags que precisa ter, tags que não pode ter)
+ALIAS_VANILLA = {
+    "campos_ermeria": ("plains", ["plains"], []),
+    "bosque_prata": ("birch_forest", ["birch"], []),
+    "mata_antiga": ("forest", ["oak_forest"], []),
+    "floresta_sombria": ("roofed_forest", ["roofed"], []),
+    "taiga_cinzenta": ("taiga", ["taiga"], ["cold", "mega"]),
+    "pinhal_geada": ("cold_taiga", ["taiga", "cold"], []),
+    "charneca_uivante": ("extreme_hills", ["extreme_hills"], []),
+    "pantano_brumas": ("swampland", ["swamp"], []),
+    "terras_rubras": ("savanna", ["savanna"], []),
+    "dunas_ocre": ("desert", ["desert"], []),
+    "ermos_gelados": ("ice_plains", ["ice_plains"], []),
+    "selva_esmeralda": ("jungle", ["jungle"], []),
+    "canions_ferrugem": ("mesa", ["mesa"], []),
+    "rio_ermeria": ("river", ["river"], ["frozen"]),
+}
+
+
+def _teste(tag, igual=True):
+    return {"test": "has_biome_tag", "operator": "==" if igual else "!=", "value": tag}
+
+
+def filtro_biomas(tags):
+    """Filtro de bioma para uma lista de tags; as tags sp_<região> valem também no bioma vanilla da região."""
+    conds = []
+    for t in tags:
+        conds.append(_teste(t))
+        reg = t[3:] if t.startswith("sp_") else None
+        if reg in ALIAS_VANILLA:
+            _, sim, nao = ALIAS_VANILLA[reg]
+            partes = [_teste(x) for x in sim] + [_teste(x, False) for x in nao]
+            conds.append(partes[0] if len(partes) == 1 else {"all_of": partes})
+    return conds[0] if len(conds) == 1 else {"any_of": conds}
+
+
 def regioes_do_monstro(mid):
     return [f"sp_{r}" for r, ms in MONSTROS_REGIAO.items() if mid in ms]
 
@@ -473,7 +512,7 @@ def _bioma_bp(BP, b, nome, alvo):
     })
 
 
-def _bioma_rp(RP, b, nome):
+def _bioma_rp(RP, b, nome, ident=None):
     comps = {
         "minecraft:sky_color": {"sky_color": b["ceu"]},
         "minecraft:fog_appearance": {"fog_identifier": f"{NS}:nevoa_{b['id']}"},
@@ -489,7 +528,7 @@ def _bioma_rp(RP, b, nome):
         comps["minecraft:biome_music"] = {"music_definition": b["musica"], "volume_multiplier": 0.8}
     _escrever(os.path.join(RP, "biomes", f"{nome}.client_biome.json"), {
         "format_version": FMT_CLIENTE,
-        "minecraft:client_biome": {"description": {"identifier": f"{NS}:{nome}"}, "components": comps},
+        "minecraft:client_biome": {"description": {"identifier": ident or f"{NS}:{nome}"}, "components": comps},
     })
 
 
@@ -722,7 +761,7 @@ def _emissor(BP, RP, tipo, tags, fmt_ent, sons):
         luz = {"min": 0, "max": 7}
     elif noite is False:
         luz = {"min": 10, "max": 15}
-    filtro = {"any_of": [{"test": "has_biome_tag", "operator": "==", "value": t} for t in tags]}
+    filtro = filtro_biomas(tags)
     _escrever(os.path.join(BP, "spawn_rules", f"amb_{tipo}.json"), {
         "format_version": "1.8.0",
         "minecraft:spawn_rules": {
@@ -751,6 +790,9 @@ def gerar(BP, RP, fmt_ent="1.20.80"):
             _bioma_rp(RP, b, nome)
             total += 1
         _nevoa(RP, b)
+        if b["id"] in ALIAS_VANILLA:  # mesma cara no bioma vanilla usado pelo mundo de Ermeria
+            vn = ALIAS_VANILLA[b["id"]][0]
+            _bioma_rp(RP, b, vn, "minecraft:" + vn)
         tag = f"sp_{b['id']}"
         for n, (tipo, p, tentativas, chance) in enumerate(b["decor"]):
             decor.montar(b["id"], tag, n, tipo, p, tentativas, chance)

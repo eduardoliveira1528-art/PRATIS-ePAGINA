@@ -84,7 +84,8 @@ def nbt_raiz(d):
     return struct.pack("<b", 10) + _str("") + _compound(d)
 
 
-def level_dat():
+def level_dat(nome=None, gerador=1, camadas=None, extras=None):
+    """level.dat do mundo. O mundo de Ermeria usa o gerador plano (2) com camadas de mar."""
     agora = int(time.time())
     B, I, L, F = Byte, Int, Long, Float
     d = {
@@ -92,17 +93,17 @@ def level_dat():
         "CenterMapsToOrigin": B(0),
         "ConfirmedPlatformLockedContent": B(0),
         "Difficulty": I(2),
-        "FlatWorldLayers": '{"biome_id":1,"block_layers":[{"block_name":"minecraft:bedrock","count":1},'
-                           '{"block_name":"minecraft:dirt","count":2},{"block_name":"minecraft:grass_block","count":1}],'
-                           '"encoding_version":6,"structure_options":null,"world_version":"version.post_1_18"}',
+        "FlatWorldLayers": camadas or ('{"biome_id":1,"block_layers":[{"block_name":"minecraft:bedrock","count":1},'
+                                       '{"block_name":"minecraft:dirt","count":2},{"block_name":"minecraft:grass_block","count":1}],'
+                                       '"encoding_version":6,"structure_options":null,"world_version":"version.post_1_18"}'),
         "ForceGameType": B(0),
         "GameType": I(0),
-        "Generator": I(1),
+        "Generator": I(gerador),
         "InventoryVersion": "1.21.100",
         "LANBroadcast": B(1),
         "LANBroadcastIntent": B(1),
         "LastPlayed": L(agora),
-        "LevelName": NOME_MUNDO,
+        "LevelName": nome or NOME_MUNDO,
         "LimitedWorldOriginX": I(0),
         "LimitedWorldOriginY": I(32767),
         "LimitedWorldOriginZ": I(0),
@@ -195,6 +196,7 @@ def level_dat():
         "worldStartCount": L(0),
         "world_policies": {},
     }
+    d.update(extras or {})
     corpo = nbt_raiz(d)
     return struct.pack("<ii", 10, len(corpo)) + corpo
 

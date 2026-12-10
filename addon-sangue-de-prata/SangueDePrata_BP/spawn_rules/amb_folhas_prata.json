@@ -29,6 +29,11 @@
               "test": "has_biome_tag",
               "operator": "==",
               "value": "sp_bosque_prata"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "birch"
             }
           ]
         }

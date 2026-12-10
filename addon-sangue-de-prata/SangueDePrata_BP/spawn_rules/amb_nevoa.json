@@ -33,12 +33,41 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "roofed"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "sp_taiga_cinzenta"
+            },
+            {
+              "all_of": [
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "taiga"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "!=",
+                  "value": "cold"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "!=",
+                  "value": "mega"
+                }
+              ]
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
               "value": "sp_pantano_brumas"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "swamp"
             }
           ]
         }

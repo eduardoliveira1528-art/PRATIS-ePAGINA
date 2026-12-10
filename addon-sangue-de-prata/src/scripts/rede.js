@@ -16,6 +16,17 @@ export function meioFortaleza(id) {
 }
 export const RAIO_PRACA = 5;
 
+// No mundo de Ermeria pronto (continente cercado de mar) só há vilarejos dentro deste raio.
+let LIMITE_VILAS = 0;
+export function definirLimiteVilas(raio) {
+  LIMITE_VILAS = raio;
+  cacheValida.clear();
+}
+/** Este é o mundo de Ermeria montado bloco por bloco? */
+export function mundoErmeria() {
+  return LIMITE_VILAS > 0;
+}
+
 export function hash(a, b) {
   let h = (a * 374761393 + b * 668265263) ^ 0x5bd1e995;
   h = (h ^ (h >>> 13)) * 1274126177; // mesma fórmula das versões anteriores (mantém os vilarejos no lugar)
@@ -188,6 +199,7 @@ export function vilaValida(cx, cz, spawn) {
   const k = `${cx},${cz},${spawn.x},${spawn.z}`;
   if (cacheValida.has(k)) return cacheValida.get(k);
   let c = candidato(cx, cz);
+  if (c && LIMITE_VILAS && Math.hypot(c.x - spawn.x, c.z - spawn.z) > LIMITE_VILAS) c = undefined;
   if (c && (Math.hypot(c.x - spawn.x, c.z - spawn.z) < DIST_SPAWN_MIN || pertoDeAlgumaFortaleza(c, spawn, MEIO_FORT + MEIO_VILA + 14))) c = undefined;
   if (cacheValida.size > 5000) cacheValida.clear();
   cacheValida.set(k, c);

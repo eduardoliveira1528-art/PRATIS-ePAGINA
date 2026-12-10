@@ -5,7 +5,7 @@
 // superfície, não o bioma interno do jogo (cor da grama do céu e da água continuam do vanilla).
 import { world, system, BlockVolume } from "@minecraft/server";
 import { perm } from "./construcao.js";
-import { regiaoDe, reinoEm } from "./rede.js";
+import { regiaoDe, reinoEm, mundoErmeria } from "./rede.js";
 
 const RAIO = 3; // chunks ao redor do jogador
 const MAX_TRABALHOS = 2;
@@ -163,7 +163,7 @@ export function paisagemAtiva() {
 /** Chamado a cada ~1 s. */
 export function tickPaisagem() {
   ativo = world.getDynamicProperty("sp:paisagem") !== false;
-  if (!ativo) return;
+  if (!ativo || mundoErmeria()) return; // no mundo de Ermeria pronto a paisagem já vem feita
   const dim = world.getDimension("overworld");
   const spawn = world.getDefaultSpawnLocation();
   for (const p of world.getAllPlayers()) {

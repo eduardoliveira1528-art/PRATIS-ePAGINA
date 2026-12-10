@@ -38,7 +38,31 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "oak_forest"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "sp_taiga_cinzenta"
+            },
+            {
+              "all_of": [
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "taiga"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "!=",
+                  "value": "cold"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "!=",
+                  "value": "mega"
+                }
+              ]
             }
           ]
         }

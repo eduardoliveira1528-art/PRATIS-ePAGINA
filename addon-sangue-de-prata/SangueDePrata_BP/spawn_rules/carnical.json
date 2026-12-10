@@ -38,12 +38,27 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "plains"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "sp_pantano_brumas"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "swamp"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "sp_terras_rubras"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "savanna"
             }
           ]
         }

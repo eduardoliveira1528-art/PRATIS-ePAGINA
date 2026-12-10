@@ -38,7 +38,17 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "roofed"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "sp_pantano_brumas"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "swamp"
             }
           ]
         }

@@ -33,7 +33,17 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "extreme_hills"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "sp_canions_ferrugem"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "mesa"
             },
             {
               "test": "has_biome_tag",

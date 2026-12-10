@@ -33,7 +33,17 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "plains"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "sp_mata_antiga"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "oak_forest"
             },
             {
               "test": "has_biome_tag",
@@ -43,7 +53,17 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "swamp"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "sp_selva_esmeralda"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "jungle"
             }
           ]
         }

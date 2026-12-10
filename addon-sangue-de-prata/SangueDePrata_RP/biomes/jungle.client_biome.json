@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "minecraft:jungle"
+    },
+    "components": {
+      "minecraft:sky_color": {
+        "sky_color": "#79B8E8"
+      },
+      "minecraft:fog_appearance": {
+        "fog_identifier": "sp:nevoa_selva_esmeralda"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#2FA0A0",
+        "surface_opacity": 0.65
+      },
+      "minecraft:grass_appearance": {
+        "color": "#3FA64A"
+      },
+      "minecraft:foliage_appearance": {
+        "color": "#2E9440"
+      },
+      "minecraft:ambient_sounds": {
+        "underwater_addition": {
+          "asset": "ambient.underwater.additions",
+          "chance": 0.01
+        },
+        "underwater_loop": "ambient.underwater.loop"
+      },
+      "minecraft:biome_music": {
+        "music_definition": "jungle",
+        "volume_multiplier": 0.8
+      }
+    }
+  }
+}
