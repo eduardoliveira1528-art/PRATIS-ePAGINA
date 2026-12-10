@@ -21,6 +21,7 @@ import modelos  # noqa: E402
 import icones  # noqa: E402
 import npcs  # noqa: E402
 import biomas  # noqa: E402
+biomas_mod = biomas
 import veiculos  # noqa: E402
 import povo  # noqa: E402
 import armaduras3d  # noqa: E402
@@ -711,6 +712,11 @@ def filtro_alvos():
     ]}
 
 
+# chefes maiores (o modelo e a caixa de colisão crescem juntos)
+ESCALA_CHEFE = {"dragao_anciao": 2.4, "rainha_cripta": 1.7, "guardiao_bosque": 1.6, "rei_espectro": 1.5,
+                "vampiro_ancestral": 1.4, "renegado": 1.3, "cavaleiro_gelido": 1.25}
+
+
 def entidade_bp(mon):
     mid = mon["id"]
     cat = mon["cat"]
@@ -730,6 +736,7 @@ def entidade_bp(mon):
         "minecraft:health": {"value": mon["vida"], "max": mon["vida"]},
         "minecraft:attack": {"damage": mon["dano"]},
         "minecraft:collision_box": {"width": w, "height": h},
+        "minecraft:scale": {"value": ESCALA_CHEFE.get(mid, 1.0)},
         "minecraft:movement": {"value": mon["vel"]},
         "minecraft:physics": {},
         "minecraft:pushable": {"is_pushable": not chefe, "is_pushable_by_piston": True},
@@ -857,6 +864,9 @@ def spawn_monstro(mon):
     elif sp.get("luz_min"):
         cond["minecraft:brightness_filter"] = {"min": sp["luz_min"], "max": 15, "adjust_for_weather": False}
     biomas = sp["biomas"]
+    regioes = biomas_mod.regioes_do_monstro(mon["id"])
+    if regioes and not sp.get("subterraneo"):
+        biomas = regioes + [b for b in biomas if b in biomas_mod.TAGS_MANTIDAS and b != "overworld"]
     if len(biomas) == 1:
         cond["minecraft:biome_filter"] = {"test": "has_biome_tag", "operator": "==", "value": biomas[0]}
     else:
@@ -1037,7 +1047,11 @@ def habitat(mon):
         return mon["local"]
     if not sp:
         return "Invocado por ritual (" + NOMES_ITENS.get("sp:" + mon.get("ritual", ""), "?") + ")"
-    nomes = [BIOMAS_PT.get(b, b) for b in sp["biomas"]]
+    lista = sp["biomas"]
+    regioes = biomas_mod.regioes_do_monstro(mon["id"])
+    if regioes and not sp.get("subterraneo"):
+        lista = regioes + [b for b in lista if b in biomas_mod.TAGS_MANTIDAS and b != "overworld"]
+    nomes = [biomas_mod.nome_regiao(b) or BIOMAS_PT.get(b, b) for b in lista]
     if sp.get("subterraneo"):
         lugar = "cavernas e subterrâneos"
         if sp["biomas"] != ["overworld"]:

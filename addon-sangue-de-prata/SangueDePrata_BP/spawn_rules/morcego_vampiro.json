@@ -33,22 +33,12 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "forest"
+              "value": "sp_floresta_sombria"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "swamp"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "roofed"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "taiga"
+              "value": "sp_selva_esmeralda"
             }
           ]
         }

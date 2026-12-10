@@ -28,12 +28,12 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "mountains"
+              "value": "sp_charneca_uivante"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "extreme_hills"
+              "value": "mountains"
             }
           ]
         }

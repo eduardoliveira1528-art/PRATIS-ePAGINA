@@ -28,17 +28,12 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "desert"
+              "value": "sp_dunas_ocre"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "mesa"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "jungle"
+              "value": "sp_selva_esmeralda"
             }
           ]
         }

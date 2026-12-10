@@ -28,12 +28,7 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "cold"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "frozen"
+              "value": "sp_ermos_gelados"
             },
             {
               "test": "has_biome_tag",

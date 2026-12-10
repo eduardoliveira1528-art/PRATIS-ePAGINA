@@ -33,17 +33,12 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "taiga"
+              "value": "sp_taiga_cinzenta"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "cold"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "forest"
+              "value": "sp_pinhal_geada"
             }
           ]
         }

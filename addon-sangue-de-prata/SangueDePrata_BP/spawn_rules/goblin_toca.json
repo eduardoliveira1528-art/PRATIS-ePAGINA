@@ -33,17 +33,12 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "forest"
+              "value": "sp_bosque_prata"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "plains"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "birch"
+              "value": "sp_mata_antiga"
             }
           ]
         }

@@ -33,22 +33,17 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "forest"
+              "value": "sp_campos_ermeria"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "plains"
+              "value": "sp_pantano_brumas"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "swamp"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "taiga"
+              "value": "sp_terras_rubras"
             }
           ]
         }

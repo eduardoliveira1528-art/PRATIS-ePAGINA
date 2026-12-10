@@ -33,12 +33,12 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "taiga"
+              "value": "sp_mata_antiga"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "forest"
+              "value": "sp_taiga_cinzenta"
             }
           ]
         }

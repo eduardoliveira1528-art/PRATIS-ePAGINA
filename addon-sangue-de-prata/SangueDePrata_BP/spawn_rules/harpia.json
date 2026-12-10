@@ -28,12 +28,17 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "mountains"
+              "value": "sp_charneca_uivante"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "extreme_hills"
+              "value": "sp_canions_ferrugem"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "mountains"
             },
             {
               "test": "has_biome_tag",

@@ -28,12 +28,12 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "desert"
+              "value": "sp_dunas_ocre"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "mesa"
+              "value": "sp_canions_ferrugem"
             }
           ]
         }

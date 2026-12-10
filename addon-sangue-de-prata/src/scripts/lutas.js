@@ -152,8 +152,17 @@ function teleportarAtras(e, alvo) {
   som(e.dimension, "mob.endermen.portal", destino, 1, 0.6);
 }
 
+/** Ponto de saída do fogo: a cabeça (acompanha o tamanho do chefe). */
+function boca(e) {
+  try {
+    return e.getHeadLocation();
+  } catch (err) {
+    return somar(e.location, { x: 0, y: 2.5, z: 0 });
+  }
+}
+
 function bolaDeFogo(e, alvo) {
-  const o = somar(e.location, { x: 0, y: 2.5, z: 0 });
+  const o = boca(e);
   const dx = alvo.location.x - o.x, dy = alvo.location.y + 1 - o.y, dz = alvo.location.z - o.z;
   const l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
   try {
@@ -198,11 +207,11 @@ function blocoTemporario(dim, loc, tipo, ticks) {
 // ---------------------------------------------------------------------------
 
 function soproFogo(e, alvo) {
-  const o = somar(e.location, { x: 0, y: 2.5, z: 0 });
+  const o = boca(e);
   const dx = alvo.location.x - o.x, dy = alvo.location.y + 1 - o.y, dz = alvo.location.z - o.z;
   const l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
   const dir = { x: dx / l, y: dy / l, z: dz / l };
-  const alcance = 15;
+  const alcance = 20;
   const dim = e.dimension;
   poder(e, 1, 55);
   som(dim, "mob.enderdragon.growl", e.location, 2, 1.1);
@@ -223,7 +232,7 @@ function soproFogo(e, alvo) {
         const proj = vx * dir.x + vy * dir.y + vz * dir.z;
         if (proj < 0 || proj > alcance + 1) continue;
         const px = vx - dir.x * proj, py = vy - dir.y * proj, pz = vz - dir.z * proj;
-        if (Math.sqrt(px * px + py * py + pz * pz) <= 2.5) {
+        if (Math.sqrt(px * px + py * py + pz * pz) <= 3.2) {
           try {
             p.setOnFire(4, true);
           } catch (err) {

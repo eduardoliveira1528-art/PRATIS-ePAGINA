@@ -50,6 +50,9 @@
         "width": 3.0,
         "height": 2.6
       },
+      "minecraft:scale": {
+        "value": 2.4
+      },
       "minecraft:movement": {
         "value": 0.3
       },

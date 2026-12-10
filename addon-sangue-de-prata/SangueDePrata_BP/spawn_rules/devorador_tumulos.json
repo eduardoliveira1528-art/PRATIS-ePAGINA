@@ -33,12 +33,12 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "swamp"
+              "value": "sp_floresta_sombria"
             },
             {
               "test": "has_biome_tag",
               "operator": "==",
-              "value": "roofed"
+              "value": "sp_pantano_brumas"
             }
           ]
         }

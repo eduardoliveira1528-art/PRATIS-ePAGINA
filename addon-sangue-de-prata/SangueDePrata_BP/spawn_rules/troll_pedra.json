@@ -28,17 +28,17 @@
             {
               "test": "has_biome_tag",
               "operator": "==",
+              "value": "sp_charneca_uivante"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "sp_rio_ermeria"
+            },
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
               "value": "mountains"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "river"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "extreme_hills"
             }
           ]
         }

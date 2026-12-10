@@ -294,6 +294,31 @@ estruturas continuam os mesmos, mas a **renderização** muda inteira:
 
 ![Cores de cada região](previews/_biomas.png)
 
+### Monstros de cada região
+
+Cada região tem os seus caçados. Fora delas (cavernas, mares, picos e Nether), valem as regras antigas.
+
+| Região | Monstros |
+|---|---|
+| Campos de Ermeria | Dama do Meio-Dia, Carniçal |
+| Bosque de Prata | Espectro Noturno, Goblin das Tocas |
+| Mata Antiga | Lobisomem, Goblin das Tocas |
+| Floresta Sombria | Vampiro Noturno, Morcego Vampiro, Devorador de Túmulos |
+| Taiga Cinzenta | Lobo Sombrio, Lobisomem |
+| Pinhal da Geada | Banshee Lamentosa, Lobo Sombrio |
+| Charneca Uivante | Grifo, Harpia, Troll de Pedra |
+| Pântano das Brumas | Afogador, Devorador de Túmulos, Carniçal |
+| Terras Rubras | Serpe Venenosa, Carniçal |
+| Dunas de Ocre | Escorpião Gigante, Basilisco |
+| Ermos Gelados | Elemental de Gelo, Ciclope |
+| Selva Esmeralda | Basilisco, Morcego Vampiro |
+| Cânions de Ferrugem | Escorpião Gigante, Harpia |
+| Rio de Ermeria | Afogador, Troll de Pedra |
+
+### Chefes maiores
+
+Os chefes cresceram: o **Dragão Ancião** tem 2,4× o tamanho (cerca de 7 blocos de envergadura no chão) e o sopro sai da boca com alcance de 20 blocos. A Rainha da Cripta tem 1,7×, o Guardião do Bosque 1,6×, o Rei Espectro 1,5×, o Vampiro Ancestral 1,4× e o Renegado 1,3×.
+
 ## Caminhos de magia
 
 Além da caça, há dois caminhos de poder. O jogador escolhe **um**, nunca os dois. Nos dois, use o livro

@@ -828,7 +828,7 @@ export const DADOS = {
    "dano": 4,
    "bomba": "bomba_fogo",
    "runa": "brasa",
-   "habitat": "Florestas, planícies, pântanos, taigas — à noite ou no escuro",
+   "habitat": "Campos de Ermeria, Pântano das Brumas, Terras Rubras — à noite ou no escuro",
    "ritual": null
   },
   "sp:afogador": {
@@ -842,7 +842,7 @@ export const DADOS = {
    "dano": 4,
    "bomba": "bomba_fogo",
    "runa": "brasa",
-   "habitat": "Pântanos, rios, manguezais",
+   "habitat": "Pântano das Brumas, Rio de Ermeria",
    "ritual": null
   },
   "sp:devorador_tumulos": {
@@ -856,7 +856,7 @@ export const DADOS = {
    "dano": 6,
    "bomba": "bomba_fogo",
    "runa": "brasa",
-   "habitat": "Pântanos, florestas escuras — à noite ou no escuro",
+   "habitat": "Floresta Sombria, Pântano das Brumas — à noite ou no escuro",
    "ritual": null
   },
   "sp:espectro": {
@@ -870,7 +870,7 @@ export const DADOS = {
    "dano": 5,
    "bomba": "bomba_prata",
    "runa": "grilhao",
-   "habitat": "Planícies, florestas, taigas, pântanos, savanas — à noite ou no escuro",
+   "habitat": "Bosque de Prata — à noite ou no escuro",
    "ritual": null
   },
   "sp:dama_meio_dia": {
@@ -884,7 +884,7 @@ export const DADOS = {
    "dano": 6,
    "bomba": "bomba_prata",
    "runa": "grilhao",
-   "habitat": "Planícies, savanas — de dia, sob o sol",
+   "habitat": "Campos de Ermeria — de dia, sob o sol",
    "ritual": null
   },
   "sp:banshee": {
@@ -898,7 +898,7 @@ export const DADOS = {
    "dano": 4,
    "bomba": "bomba_prata",
    "runa": "grilhao",
-   "habitat": "Taigas, terras frias, terras congeladas — à noite ou no escuro",
+   "habitat": "Pinhal da Geada — à noite ou no escuro",
    "ritual": null
   },
   "sp:lobisomem": {
@@ -912,7 +912,7 @@ export const DADOS = {
    "dano": 8,
    "bomba": "bomba_prata",
    "runa": "brasa",
-   "habitat": "Taigas, florestas — à noite ou no escuro",
+   "habitat": "Mata Antiga, Taiga Cinzenta — à noite ou no escuro",
    "ritual": null
   },
   "sp:grifo": {
@@ -926,7 +926,7 @@ export const DADOS = {
    "dano": 9,
    "bomba": "bomba_estilhaco",
    "runa": "vento",
-   "habitat": "Montanhas, colinas",
+   "habitat": "Charneca Uivante, montanhas",
    "ritual": null
   },
   "sp:harpia": {
@@ -940,7 +940,7 @@ export const DADOS = {
    "dano": 3,
    "bomba": "bomba_estilhaco",
    "runa": "vento",
-   "habitat": "Montanhas, colinas, costões, praias",
+   "habitat": "Charneca Uivante, Cânions de Ferrugem, montanhas, costões, praias",
    "ritual": null
   },
   "sp:sereia": {
@@ -968,7 +968,7 @@ export const DADOS = {
    "dano": 10,
    "bomba": "bomba_gelo",
    "runa": "vento",
-   "habitat": "Selvas, badlands, savanas",
+   "habitat": "Terras Rubras",
    "ritual": null
   },
   "sp:basilisco": {
@@ -982,7 +982,7 @@ export const DADOS = {
    "dano": 8,
    "bomba": "bomba_gelo",
    "runa": "vento",
-   "habitat": "Desertos, badlands, selvas",
+   "habitat": "Dunas de Ocre, Selva Esmeralda",
    "ritual": null
   },
   "sp:aranha_cripta": {
@@ -1010,7 +1010,7 @@ export const DADOS = {
    "dano": 5,
    "bomba": "bomba_fogo",
    "runa": "brasa",
-   "habitat": "Desertos, badlands",
+   "habitat": "Dunas de Ocre, Cânions de Ferrugem",
    "ritual": null
   },
   "sp:goblin_toca": {
@@ -1024,7 +1024,7 @@ export const DADOS = {
    "dano": 3,
    "bomba": "bomba_estilhaco",
    "runa": "encanto",
-   "habitat": "Florestas, planícies, bosques de bétulas",
+   "habitat": "Bosque de Prata, Mata Antiga",
    "ritual": null
   },
   "sp:troll_pedra": {
@@ -1038,7 +1038,7 @@ export const DADOS = {
    "dano": 12,
    "bomba": "bomba_estilhaco",
    "runa": "encanto",
-   "habitat": "Montanhas, rios, colinas",
+   "habitat": "Charneca Uivante, Rio de Ermeria, montanhas",
    "ritual": null
   },
   "sp:ciclope": {
@@ -1052,7 +1052,7 @@ export const DADOS = {
    "dano": 15,
    "bomba": "bomba_estilhaco",
    "runa": "encanto",
-   "habitat": "Terras frias, terras congeladas, montanhas",
+   "habitat": "Ermos Gelados, montanhas",
    "ritual": null
   },
   "sp:golem_runas": {
@@ -1094,7 +1094,7 @@ export const DADOS = {
    "dano": 9,
    "bomba": "bomba_fogo",
    "runa": "brasa",
-   "habitat": "Terras congeladas, terras frias",
+   "habitat": "Ermos Gelados",
    "ritual": null
   },
   "sp:morcego_vampiro": {
@@ -1108,7 +1108,7 @@ export const DADOS = {
    "dano": 3,
    "bomba": "bomba_prata",
    "runa": "brasa",
-   "habitat": "Florestas, pântanos, florestas escuras, taigas — à noite ou no escuro",
+   "habitat": "Floresta Sombria, Selva Esmeralda — à noite ou no escuro",
    "ritual": null
   },
   "sp:vampiro": {
@@ -1122,7 +1122,7 @@ export const DADOS = {
    "dano": 7,
    "bomba": "bomba_prata",
    "runa": "brasa",
-   "habitat": "Florestas escuras, pântanos, taigas — à noite ou no escuro",
+   "habitat": "Floresta Sombria — à noite ou no escuro",
    "ritual": null
   },
   "sp:lobo_sombrio": {
@@ -1136,7 +1136,7 @@ export const DADOS = {
    "dano": 4,
    "bomba": "bomba_fogo",
    "runa": "encanto",
-   "habitat": "Taigas, terras frias, florestas — à noite ou no escuro",
+   "habitat": "Taiga Cinzenta, Pinhal da Geada — à noite ou no escuro",
    "ritual": null
   },
   "sp:guardiao_bosque": {

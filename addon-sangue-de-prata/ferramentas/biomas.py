@@ -255,6 +255,24 @@ SUFIXOS = {
 }
 
 
+# monstros que nascem em cada região (os outros lugares do mundo seguem as regras antigas)
+MONSTROS_REGIAO = {'campos_ermeria': ['dama_meio_dia', 'carnical'], 'bosque_prata': ['espectro', 'goblin_toca'], 'mata_antiga': ['lobisomem', 'goblin_toca'], 'floresta_sombria': ['vampiro', 'morcego_vampiro', 'devorador_tumulos'], 'taiga_cinzenta': ['lobo_sombrio', 'lobisomem'], 'pinhal_geada': ['banshee', 'lobo_sombrio'], 'charneca_uivante': ['grifo', 'harpia', 'troll_pedra'], 'pantano_brumas': ['afogador', 'devorador_tumulos', 'carnical'], 'terras_rubras': ['serpe', 'carnical'], 'dunas_ocre': ['escorpiao_gigante', 'basilisco'], 'ermos_gelados': ['elemental_gelo', 'ciclope'], 'selva_esmeralda': ['basilisco', 'morcego_vampiro'], 'canions_ferrugem': ['escorpiao_gigante', 'harpia'], 'rio_ermeria': ['afogador', 'troll_pedra']}
+
+# tags de lugares que não foram substituídos e continuam valendo para quem já nascia lá
+TAGS_MANTIDAS = {"mountains", "beach", "stone_beach", "ocean", "nether", "overworld"}
+
+
+def regioes_do_monstro(mid):
+    return [f"sp_{r}" for r, ms in MONSTROS_REGIAO.items() if mid in ms]
+
+
+def nome_regiao(tag):
+    for b in BIOMAS:
+        if f"sp_{b['id']}" == tag:
+            return b["nome"]
+    return None
+
+
 def variantes(b):
     """Um bioma de Ermeria para cada bioma vanilla substituído (mesmo relevo e mesmas tags)."""
     usados = set()
