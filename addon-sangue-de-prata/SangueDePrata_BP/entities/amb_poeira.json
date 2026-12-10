@@ -1,0 +1,80 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "sp:amb_poeira",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "sp:sumir": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "sp_ambiente",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.01,
+        "height": 0.01
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {
+          "min_distance": 40,
+          "max_distance": 72
+        }
+      },
+      "minecraft:timer": {
+        "looping": true,
+        "time": 2.2,
+        "randomInterval": false,
+        "time_down_event": {
+          "event": "sp:emitir"
+        }
+      },
+      "minecraft:conditional_bandwidth_optimization": {}
+    },
+    "events": {
+      "sp:emitir": {
+        "randomize": [
+          {
+            "weight": 22,
+            "queue_command": {
+              "command": [
+                "particle sp:amb_poeira ~ ~ ~"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "sp:sumir"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

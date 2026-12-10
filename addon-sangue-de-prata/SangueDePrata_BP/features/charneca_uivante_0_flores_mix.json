@@ -1,0 +1,22 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:charneca_uivante_0_flores_mix"
+    },
+    "features": [
+      [
+        "sp:bl_allium",
+        1
+      ],
+      [
+        "sp:bl_azure_bluet",
+        1
+      ],
+      [
+        "sp:bl_cornflower",
+        1
+      ]
+    ]
+  }
+}

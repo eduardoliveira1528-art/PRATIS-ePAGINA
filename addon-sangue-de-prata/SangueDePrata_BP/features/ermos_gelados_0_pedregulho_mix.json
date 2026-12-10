@@ -1,0 +1,22 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:ermos_gelados_0_pedregulho_mix"
+    },
+    "features": [
+      [
+        "sp:bl_packed_ice_solto",
+        1
+      ],
+      [
+        "sp:bl_blue_ice_solto",
+        1
+      ],
+      [
+        "sp:bl_snow_solto",
+        1
+      ]
+    ]
+  }
+}

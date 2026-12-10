@@ -1,0 +1,28 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "sp:nevoa_charneca_uivante"
+    },
+    "distance": {
+      "air": {
+        "fog_start": -50,
+        "fog_end": 300,
+        "fog_color": "#B9B4A6",
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_start": -50,
+        "fog_end": 75.0,
+        "fog_color": "#949593",
+        "render_distance_type": "fixed"
+      },
+      "water": {
+        "fog_start": 0,
+        "fog_end": 56,
+        "fog_color": "#2D516B",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

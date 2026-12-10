@@ -1,0 +1,27 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sp:bl_hay_block_y_solto"
+    },
+    "places_block": {
+      "name": "minecraft:hay_block",
+      "states": {
+        "pillar_axis": "y"
+      }
+    },
+    "enforce_survivability_rules": false,
+    "enforce_placement_rules": false,
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:snow_layer"
+    ],
+    "may_attach_to": {
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt"
+      ]
+    }
+  }
+}

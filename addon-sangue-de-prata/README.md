@@ -1,5 +1,5 @@
 # Sangue de Prata: Caçadores de Monstros
-### Addon para Minecraft Bedrock (1.21.50 ou superior)
+### Addon para Minecraft Bedrock (1.21.100 ou superior)
 
 Um addon de **caçador de monstros mutante**, no estilo de RPGs de fantasia sombria. Você escolhe uma
 das **8 escolas de caçadores** (cada uma com sua fortaleza), usa espadas de **aço e de prata**, lança **runas mágicas**, prepara
@@ -253,6 +253,47 @@ O **Bestiário** do Diário mostra cada criatura. A história, os atributos e as
 
 ---
 
+## Terras de Ermeria: biomas próprios
+
+O mundo não usa os biomas comuns. Assim como os grandes addons de natureza, cada bioma de terra firme é
+**substituído** (`minecraft:replace_biomes`) por uma região de Ermeria. O relevo, o clima e as regras de criaturas e
+estruturas continuam os mesmos, mas a **renderização** muda inteira:
+
+- **céu** e **névoa colorida** de cada região: de longe, o horizonte ganha o tom do lugar (dourado nos campos,
+  cinza-azulado na taiga, verde-escuro no pântano, ferrugem nos cânions);
+- cor da **água** (e da névoa debaixo d'água), da **grama** e das **folhas**;
+- **superfície** com manchas próprias: podzol, terra grossa, musgo, lama, cascalho, areia vermelha;
+- **decoração** gerada junto com o terreno: flores, tapetes de folhas, pedregulhos, troncos caídos, cogumelos,
+  bagas, teias, pilares de arenito e de pedra musgosa, blocos de gelo;
+- **partículas de ambiente**: folhas prateadas e douradas caindo, vaga-lumes à noite, pólen, névoa rasteira,
+  poeira levada pelo vento, neve fina e esporos.
+
+![Biomas de Ermeria](previews/_biomas_cenas.png)
+
+| Região | Substitui | Destaques |
+|---|---|---|
+| Campos de Ermeria | planícies | névoa dourada, flores, fardos de feno, pólen e vaga-lumes |
+| Bosque de Prata | bosques de bétula | folhas pálidas, lírios, folhas prateadas caindo |
+| Mata Antiga | floresta | troncos caídos, cogumelos, musgo e folhas douradas |
+| Floresta Sombria | floresta escura | névoa fechada, teias, pilares musgosos, esporos e sons de caverna |
+| Taiga Cinzenta | taigas | podzol, terra grossa, bagas, neblina |
+| Pinhal da Geada | taiga nevada | neve fina, gelo compacto |
+| Charneca Uivante | colinas e penhascos | cascalho, pedregulhos, flores da charneca, poeira |
+| Pântano das Brumas | pântano e mangue | lama, água turva, névoa densa, arbustos de vaga-lumes |
+| Terras Rubras | savanas | terra grossa, areia vermelha, capim seco |
+| Dunas de Ocre | deserto | pilares de arenito, capim seco, névoa de areia |
+| Ermos Gelados | planícies e montes de gelo | blocos de gelo azul e compacto, neve fina |
+| Selva Esmeralda | selvas | musgo, orquídeas, vaga-lumes |
+| Cânions de Ferrugem | mesas | rochas vermelhas, névoa cor de ferrugem |
+| Rio de Ermeria | rios | água verde-azulada |
+
+> **Limites do Bedrock:** biomas próprios exigem o Minecraft **1.21.100 ou mais novo**. Eles só aparecem em terreno
+> gerado depois de ativar o addon: num mundo antigo, as áreas já exploradas continuam como estavam. Oceanos, praias,
+> picos nevados, cavernas e o Nether ficam com o visual vanilla. A névoa dos reinos além do véu continua tendo
+> prioridade sobre a névoa do bioma.
+
+![Cores de cada região](previews/_biomas.png)
+
 ## Caminhos de magia
 
 Além da caça, há dois caminhos de poder. O jogador escolhe **um**, nunca os dois. Nos dois, use o livro
@@ -324,6 +365,9 @@ addon-sangue-de-prata/
 │   ├── dados.py             # TODO o conteúdo: escolas, monstros, itens, receitas
 │   ├── modelos.py           # geometria e texturas procedurais dos monstros
 │   ├── icones.py            # pixel art dos itens, blocos e armaduras
+│   ├── dragoes.py           # rig articulado dos dracônicos
+│   ├── biomas.py            # regiões de Ermeria: biomas, névoas, decoração e partículas
+│   ├── biomas_vanilla.py    # relevo, clima e tags dos biomas substituídos
 │   └── gerar.py             # monta os pacotes
 └── previews/                # imagens de pré-visualização dos modelos
 ```

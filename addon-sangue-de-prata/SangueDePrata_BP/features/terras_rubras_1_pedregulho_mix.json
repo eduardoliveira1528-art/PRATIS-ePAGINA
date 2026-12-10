@@ -1,0 +1,18 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:terras_rubras_1_pedregulho_mix"
+    },
+    "features": [
+      [
+        "sp:bl_red_sandstone_solto",
+        1
+      ],
+      [
+        "sp:bl_cobblestone_solto",
+        1
+      ]
+    ]
+  }
+}

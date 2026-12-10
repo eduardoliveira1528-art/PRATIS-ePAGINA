@@ -1,0 +1,20 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sp:pinhal_geada_0_tronco_caido"
+    },
+    "iterations": 4,
+    "x": 0,
+    "y": 0,
+    "z": {
+      "distribution": "fixed_grid",
+      "extent": [
+        0,
+        4
+      ]
+    },
+    "coordinate_eval_order": "xzy",
+    "places_feature": "sp:bl_spruce_log_z_solto"
+  }
+}

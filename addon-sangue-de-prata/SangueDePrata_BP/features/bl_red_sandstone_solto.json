@@ -1,0 +1,42 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sp:bl_red_sandstone_solto"
+    },
+    "places_block": {
+      "name": "minecraft:red_sandstone"
+    },
+    "enforce_survivability_rules": false,
+    "enforce_placement_rules": false,
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:snow_layer",
+      "minecraft:fern",
+      "minecraft:leaf_litter"
+    ],
+    "may_attach_to": {
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "minecraft:podzol",
+        "minecraft:coarse_dirt",
+        "minecraft:moss_block",
+        "minecraft:mud",
+        "minecraft:sand",
+        "minecraft:red_sand",
+        "minecraft:gravel",
+        "minecraft:stone",
+        "minecraft:snow",
+        "minecraft:packed_ice",
+        "minecraft:terracotta",
+        "minecraft:hardened_clay",
+        "minecraft:mycelium",
+        "minecraft:rooted_dirt",
+        "minecraft:red_sandstone",
+        "minecraft:cobblestone"
+      ]
+    }
+  }
+}

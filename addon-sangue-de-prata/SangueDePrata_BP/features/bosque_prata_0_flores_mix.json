@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:bosque_prata_0_flores_mix"
+    },
+    "features": [
+      [
+        "sp:bl_lily_of_the_valley",
+        1
+      ],
+      [
+        "sp:bl_oxeye_daisy",
+        1
+      ],
+      [
+        "sp:bl_azure_bluet",
+        1
+      ],
+      [
+        "sp:bl_white_tulip",
+        1
+      ]
+    ]
+  }
+}

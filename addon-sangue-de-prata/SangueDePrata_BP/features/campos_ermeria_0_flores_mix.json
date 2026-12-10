@@ -1,0 +1,30 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:campos_ermeria_0_flores_mix"
+    },
+    "features": [
+      [
+        "sp:bl_dandelion",
+        1
+      ],
+      [
+        "sp:bl_poppy",
+        1
+      ],
+      [
+        "sp:bl_oxeye_daisy",
+        1
+      ],
+      [
+        "sp:bl_cornflower",
+        1
+      ],
+      [
+        "sp:bl_azure_bluet",
+        1
+      ]
+    ]
+  }
+}

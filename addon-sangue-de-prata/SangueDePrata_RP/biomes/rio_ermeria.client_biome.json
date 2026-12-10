@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "sp:rio_ermeria"
+    },
+    "components": {
+      "minecraft:sky_color": {
+        "sky_color": "#8EC0EE"
+      },
+      "minecraft:fog_appearance": {
+        "fog_identifier": "sp:nevoa_rio_ermeria"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#2F8F9A",
+        "surface_opacity": 0.65
+      },
+      "minecraft:grass_appearance": {
+        "color": "#80A856"
+      },
+      "minecraft:foliage_appearance": {
+        "color": "#6A9442"
+      },
+      "minecraft:ambient_sounds": {
+        "underwater_addition": {
+          "asset": "ambient.underwater.additions",
+          "chance": 0.01
+        },
+        "underwater_loop": "ambient.underwater.loop"
+      }
+    }
+  }
+}

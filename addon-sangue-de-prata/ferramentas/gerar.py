@@ -20,6 +20,7 @@ from dados import (NS, ESCOLAS, CATEGORIAS, RUNAS, MONSTROS, AO_ACERTAR, ROUBO_V
 import modelos  # noqa: E402
 import icones  # noqa: E402
 import npcs  # noqa: E402
+import biomas  # noqa: E402
 import veiculos  # noqa: E402
 import povo  # noqa: E402
 import armaduras3d  # noqa: E402
@@ -36,8 +37,8 @@ RP = os.path.join(RAIZ, "SangueDePrata_RP")
 DIST = os.path.join(RAIZ, "dist")
 PREV = os.path.join(RAIZ, "previews")
 
-VERSAO = [1, 5, 0]
-MIN_ENGINE = [1, 21, 50]
+VERSAO = [1, 6, 0]
+MIN_ENGINE = [1, 21, 100]
 UUID_BP = "8a036640-e27a-4f4a-8b6b-53c90d22d468"
 UUID_BP_DADOS = "7f1f4a2a-5e61-4cb9-b869-f080381affb4"
 UUID_BP_SCRIPT = "c745220e-86ff-48d9-b7b1-064b415711d0"
@@ -1673,12 +1674,15 @@ def main():
     gerar_veiculos()
     gerar_povo()
     gerar_nevoas()
+    info = biomas.gerar(BP, RP, FMT_ENT)
+    biomas.mapa_cores(os.path.join(PREV, "_biomas.png"))
+    biomas.cenas(os.path.join(PREV, "_biomas_cenas.png"))
     dados_script()
     copiar_scripts()
     textos()
     folha_previews()
     empacotar()
-    print("Itens:", len(NOMES_ITENS), "| Monstros:", len(MONSTROS))
+    print("Itens:", len(NOMES_ITENS), "| Monstros:", len(MONSTROS), "| Biomas:", info)
     print("Pacotes em", DIST)
 
 

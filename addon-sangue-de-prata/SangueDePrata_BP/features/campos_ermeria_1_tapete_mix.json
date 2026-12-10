@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:campos_ermeria_1_tapete_mix"
+    },
+    "features": [
+      [
+        "sp:bl_wildflowers_1_north",
+        1
+      ],
+      [
+        "sp:bl_wildflowers_2_east",
+        1
+      ],
+      [
+        "sp:bl_wildflowers_3_south",
+        1
+      ],
+      [
+        "sp:bl_wildflowers_0_west",
+        1
+      ]
+    ]
+  }
+}

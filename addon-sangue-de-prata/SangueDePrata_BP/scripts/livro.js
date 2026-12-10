@@ -120,6 +120,24 @@ const CAPITULOS = [
         "§7 • §fÀ noite volta para casa e dorme\n" +
         "§7 • §fFoge quando monstros aparecem\n\n" +
         "§6► Fale com eles:§f boatos, conselhos e a loja do ofício (em florins).",
+      "§l§6★ Terras de Ermeria ★§r\n\nO mundo não usa os biomas comuns: cada terreno virou uma região de Ermeria, " +
+        "com céu, névoa, água, grama e folhas próprias.\n\n" +
+        "§a◆ §fCampos de Ermeria §7— pólen de dia, vaga-lumes à noite\n" +
+        "§f◆ §fBosque de Prata §7— folhas prateadas caindo\n" +
+        "§2◆ §fMata Antiga §7— troncos caídos e folhas douradas\n" +
+        "§8◆ §fFloresta Sombria §7— névoa, teias e esporos\n" +
+        "§7◆ §fTaiga Cinzenta §7— podzol, bagas e neblina\n" +
+        "§b◆ §fPinhal da Geada §7— neve fina e gelo",
+      "§l§6★ Terras de Ermeria ★§r\n\n" +
+        "§6◆ §fCharneca Uivante §7— pedregulhos, cascalho e vento\n" +
+        "§3◆ §fPântano das Brumas §7— lama, névoa densa e vaga-lumes\n" +
+        "§c◆ §fTerras Rubras §7— terra grossa, areia vermelha e poeira\n" +
+        "§e◆ §fDunas de Ocre §7— pilares de arenito\n" +
+        "§f◆ §fErmos Gelados §7— blocos de gelo azul\n" +
+        "§a◆ §fSelva Esmeralda §7— musgo e vaga-lumes\n" +
+        "§6◆ §fCânions de Ferrugem §7— rochas vermelhas e poeira\n" +
+        "§3◆ §fRio de Ermeria §7— águas verde-azuladas\n\n" +
+        "§7Os mares e os picos nevados continuam como antes. As regiões só aparecem em terreno novo (mundo novo ou áreas ainda não visitadas).",
       "§l§6★ Regiões ★§r\n\nAo entrar em outro tipo de terreno, o nome da região aparece na tela.\n\n" +
         "O §lMapa§r§f do Diário mostra as coordenadas das fortalezas descobertas e do povoado mais próximo.\n\n" +
         "§7Dica: ative \"Mostrar coordenadas\" nas configurações do mundo.",

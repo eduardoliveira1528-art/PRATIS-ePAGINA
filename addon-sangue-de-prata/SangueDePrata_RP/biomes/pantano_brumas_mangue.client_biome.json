@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "sp:pantano_brumas_mangue"
+    },
+    "components": {
+      "minecraft:sky_color": {
+        "sky_color": "#7E8F86"
+      },
+      "minecraft:fog_appearance": {
+        "fog_identifier": "sp:nevoa_pantano_brumas"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#3B4F3A",
+        "surface_opacity": 0.85
+      },
+      "minecraft:grass_appearance": {
+        "color": "#5E6E3A"
+      },
+      "minecraft:foliage_appearance": {
+        "color": "#4D5E2E"
+      },
+      "minecraft:ambient_sounds": {
+        "underwater_addition": {
+          "asset": "ambient.underwater.additions",
+          "chance": 0.01
+        },
+        "underwater_loop": "ambient.underwater.loop"
+      },
+      "minecraft:biome_music": {
+        "music_definition": "swampland",
+        "volume_multiplier": 0.8
+      }
+    }
+  }
+}

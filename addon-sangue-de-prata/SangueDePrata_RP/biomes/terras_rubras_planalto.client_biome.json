@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "sp:terras_rubras_planalto"
+    },
+    "components": {
+      "minecraft:sky_color": {
+        "sky_color": "#A9C4E0"
+      },
+      "minecraft:fog_appearance": {
+        "fog_identifier": "sp:nevoa_terras_rubras"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#3E8FB5",
+        "surface_opacity": 0.65
+      },
+      "minecraft:grass_appearance": {
+        "color": "#B8A04A"
+      },
+      "minecraft:foliage_appearance": {
+        "color": "#9C8A3E"
+      },
+      "minecraft:ambient_sounds": {
+        "underwater_addition": {
+          "asset": "ambient.underwater.additions",
+          "chance": 0.01
+        },
+        "underwater_loop": "ambient.underwater.loop"
+      },
+      "minecraft:biome_music": {
+        "music_definition": "mesa",
+        "volume_multiplier": 0.8
+      }
+    }
+  }
+}

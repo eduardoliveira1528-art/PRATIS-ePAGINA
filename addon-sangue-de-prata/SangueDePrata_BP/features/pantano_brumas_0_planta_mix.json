@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:pantano_brumas_0_planta_mix"
+    },
+    "features": [
+      [
+        "sp:bl_firefly_bush",
+        1
+      ],
+      [
+        "sp:bl_blue_orchid",
+        1
+      ],
+      [
+        "sp:bl_brown_mushroom",
+        1
+      ],
+      [
+        "sp:bl_red_mushroom",
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:selva_esmeralda_2_pedregulho_mix"
+    },
+    "features": [
+      [
+        "sp:bl_mossy_cobblestone_solto",
+        1
+      ],
+      [
+        "sp:bl_moss_block_solto",
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sp:bosque_prata_2_tronco_caido"
+    },
+    "iterations": 4,
+    "x": {
+      "distribution": "fixed_grid",
+      "extent": [
+        0,
+        4
+      ]
+    },
+    "y": 0,
+    "z": 0,
+    "coordinate_eval_order": "xzy",
+    "places_feature": "sp:bl_birch_log_x_solto"
+  }
+}

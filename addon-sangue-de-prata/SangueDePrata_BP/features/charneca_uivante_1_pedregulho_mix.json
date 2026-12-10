@@ -1,0 +1,22 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:charneca_uivante_1_pedregulho_mix"
+    },
+    "features": [
+      [
+        "sp:bl_stone_solto",
+        1
+      ],
+      [
+        "sp:bl_andesite_solto",
+        1
+      ],
+      [
+        "sp:bl_mossy_cobblestone_solto",
+        1
+      ]
+    ]
+  }
+}

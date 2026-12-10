@@ -1,0 +1,32 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sp:campos_ermeria_2_pedregulho_monte"
+    },
+    "iterations": 16,
+    "x": {
+      "distribution": "uniform",
+      "extent": [
+        -1,
+        1
+      ]
+    },
+    "y": {
+      "distribution": "uniform",
+      "extent": [
+        0,
+        2
+      ]
+    },
+    "z": {
+      "distribution": "uniform",
+      "extent": [
+        -1,
+        1
+      ]
+    },
+    "coordinate_eval_order": "yzx",
+    "places_feature": "sp:campos_ermeria_2_pedregulho_mix"
+  }
+}

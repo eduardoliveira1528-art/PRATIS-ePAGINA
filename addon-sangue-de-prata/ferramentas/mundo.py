@@ -21,8 +21,8 @@ SAIDA = os.path.join(RAIZ, "dist", "SangueDePrata_MundoDeTeste.mcworld")
 
 NOME_MUNDO = "Sangue de Prata - Teste"
 SEMENTE = 1528202612
-VERSAO_JOGO = [1, 21, 50, 0, 0]
-VERSAO_REDE = 766  # protocolo da 1.21.50; versões mais novas atualizam o mundo ao abrir
+VERSAO_JOGO = [1, 21, 100, 0, 0]
+VERSAO_REDE = 827  # protocolo da 1.21.100; versões mais novas atualizam o mundo ao abrir
 
 # ---------------------------------------------------------------------------
 # NBT little-endian (formato do Bedrock)
@@ -98,7 +98,7 @@ def level_dat():
         "ForceGameType": B(0),
         "GameType": I(0),
         "Generator": I(1),
-        "InventoryVersion": "1.21.50",
+        "InventoryVersion": "1.21.100",
         "LANBroadcast": B(1),
         "LANBroadcastIntent": B(1),
         "LastPlayed": L(agora),

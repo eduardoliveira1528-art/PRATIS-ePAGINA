@@ -1,0 +1,38 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "sp:bl_short_dry_grass"
+    },
+    "places_block": {
+      "name": "minecraft:short_dry_grass"
+    },
+    "enforce_survivability_rules": true,
+    "enforce_placement_rules": false,
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:snow_layer"
+    ],
+    "may_attach_to": {
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "minecraft:podzol",
+        "minecraft:coarse_dirt",
+        "minecraft:moss_block",
+        "minecraft:mud",
+        "minecraft:sand",
+        "minecraft:red_sand",
+        "minecraft:gravel",
+        "minecraft:stone",
+        "minecraft:snow",
+        "minecraft:packed_ice",
+        "minecraft:terracotta",
+        "minecraft:hardened_clay",
+        "minecraft:mycelium",
+        "minecraft:rooted_dirt"
+      ]
+    }
+  }
+}

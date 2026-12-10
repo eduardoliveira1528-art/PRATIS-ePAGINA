@@ -1,0 +1,20 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "sp:floresta_sombria_3_pilar_coluna"
+    },
+    "iterations": 4,
+    "x": 0,
+    "z": 0,
+    "y": {
+      "distribution": "fixed_grid",
+      "extent": [
+        0,
+        3
+      ]
+    },
+    "coordinate_eval_order": "yzx",
+    "places_feature": "sp:bl_mossy_cobblestone_solto"
+  }
+}

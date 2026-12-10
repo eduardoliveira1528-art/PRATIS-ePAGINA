@@ -1,0 +1,65 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:biome": {
+    "description": {
+      "identifier": "sp:canions_ferrugem_planalto_pedra"
+    },
+    "components": {
+      "minecraft:climate": {
+        "downfall": 0.0,
+        "snow_accumulation": [
+          0.0,
+          0.125
+        ],
+        "temperature": 2.0
+      },
+      "minecraft:overworld_height": {
+        "noise_type": "highlands"
+      },
+      "minecraft:surface_builder": {
+        "builder": {
+          "bryce_pillars": false,
+          "clay_material": "minecraft:white_terracotta",
+          "foundation_material": "minecraft:stone",
+          "hard_clay_material": "minecraft:hardened_clay",
+          "has_forest": true,
+          "mid_material": "minecraft:hardened_clay",
+          "sea_floor_depth": 7,
+          "sea_floor_material": "minecraft:gravel",
+          "sea_material": "minecraft:water",
+          "top_material": "minecraft:red_sand",
+          "type": "minecraft:mesa"
+        }
+      },
+      "minecraft:replace_biomes": {
+        "replacements": [
+          {
+            "dimension": "minecraft:overworld",
+            "targets": [
+              "minecraft:mesa_plateau_stone"
+            ],
+            "amount": 1.0,
+            "noise_frequency_scale": 1
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "animal",
+          "mesa",
+          "monster",
+          "overworld",
+          "plateau",
+          "rare",
+          "stone",
+          "spawns_mesa_mobs",
+          "spawns_warm_variant_farm_animals",
+          "surface_mineshaft",
+          "has_structure_abandoned_camp",
+          "sp_ermeria",
+          "sp_canions_ferrugem"
+        ]
+      }
+    }
+  }
+}

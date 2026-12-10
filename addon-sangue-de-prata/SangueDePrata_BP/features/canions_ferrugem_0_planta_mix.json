@@ -1,0 +1,14 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "sp:canions_ferrugem_0_planta_mix"
+    },
+    "features": [
+      [
+        "sp:bl_short_dry_grass",
+        1
+      ]
+    ]
+  }
+}
