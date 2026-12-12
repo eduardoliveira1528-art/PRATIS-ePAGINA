@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "sangueprata:item/montante_do_juramento"
+  }
+}

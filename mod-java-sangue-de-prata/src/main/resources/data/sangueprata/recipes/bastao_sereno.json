@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  M",
+    " B ",
+    "M  "
+  ],
+  "key": {
+    "M": {
+      "item": "sangueprata:membrana_noturna"
+    },
+    "B": {
+      "item": "minecraft:bamboo"
+    }
+  },
+  "result": {
+    "item": "sangueprata:bastao_sereno"
+  }
+}

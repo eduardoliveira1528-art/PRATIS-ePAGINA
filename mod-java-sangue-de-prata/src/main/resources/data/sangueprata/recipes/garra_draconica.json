@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "E E",
+    "EBE",
+    " Q "
+  ],
+  "key": {
+    "E": {
+      "item": "sangueprata:escama_de_dragao"
+    },
+    "B": {
+      "item": "sangueprata:brasa_eterna"
+    },
+    "Q": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "sangueprata:garra_draconica"
+  }
+}

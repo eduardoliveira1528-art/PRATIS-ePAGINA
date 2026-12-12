@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " EA",
+    " BE",
+    "B  "
+  ],
+  "key": {
+    "E": {
+      "item": "sangueprata:essencia_arcana"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "B": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "sangueprata:cajado_arcano"
+  }
+}

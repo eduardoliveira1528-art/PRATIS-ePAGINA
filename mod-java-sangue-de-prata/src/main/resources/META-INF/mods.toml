@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "sangueprata"
+version = "${version}"
+displayName = "Sangue de Prata"
+authors = "eduardoliveira1528-art"
+description = '''Caçadores de monstros em Ermeria: escolha sua classe (Bruxo, Cavaleiro, Plebeu, Aprendiz de Mago, Monge, Bruto) e sua raça (Humano, Elfo da Bruma, Anão das Forjas, Dracônico, Filho da Noite), cada uma com vantagens, desvantagens, poderes, armas e sua forma de ganhar coroas.'''
+
+[[dependencies.sangueprata]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.sangueprata]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
+ordering = "NONE"
+side = "BOTH"
