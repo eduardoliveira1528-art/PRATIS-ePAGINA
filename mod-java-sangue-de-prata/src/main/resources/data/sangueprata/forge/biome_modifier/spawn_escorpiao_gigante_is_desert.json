@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#forge:is_desert",
+ "spawners": {
+  "type": "sangueprata:escorpiao_gigante",
+  "weight": 17,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#forge:is_cold",
+ "spawners": {
+  "type": "sangueprata:elemental_gelo",
+  "weight": 7,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

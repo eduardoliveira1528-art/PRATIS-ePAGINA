@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#forge:is_plateau",
+ "spawners": {
+  "type": "sangueprata:grifo",
+  "weight": 4,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

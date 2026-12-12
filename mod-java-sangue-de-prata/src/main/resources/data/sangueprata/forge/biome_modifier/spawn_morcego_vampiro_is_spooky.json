@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#forge:is_spooky",
+ "spawners": {
+  "type": "sangueprata:morcego_vampiro",
+  "weight": 10,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}

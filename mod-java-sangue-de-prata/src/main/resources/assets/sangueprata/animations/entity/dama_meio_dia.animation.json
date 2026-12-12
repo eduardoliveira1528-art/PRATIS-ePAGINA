@@ -1,0 +1,128 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.sangueprata.dama_meio_dia.chao": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "torso": {
+     "scale": [
+      "1 + math.sin(query.sp_tempo * 90) * 0.015",
+      "1 + math.sin(query.sp_tempo * 90) * 0.02",
+      1
+     ],
+     "rotation": [
+      "math.sin(query.sp_ataque * 180) * 12",
+      "math.sin(query.sp_ataque * 180) * -18",
+      0
+     ]
+    },
+    "pescoco": {
+     "rotation": [
+      "query.sp_olhar_x * 0.3",
+      "query.sp_olhar_y * 0.35",
+      0
+     ]
+    },
+    "cabeca": {
+     "rotation": [
+      "query.sp_olhar_x * 0.6 + math.sin(query.sp_tempo * 90) * 1.5",
+      "query.sp_olhar_y * 0.55",
+      0
+     ]
+    },
+    "braco_r": {
+     "rotation": [
+      "((0) + (math.sin(query.sp_ataque * 180) * -110)) + (-math.cos(query.sp_dist * 32 + 0) * 12 * query.sp_vel + 10 * query.sp_vel)",
+      "((0) + (math.sin(query.sp_ataque * 180) * 20)) + (0)",
+      "((-1 * (math.sin(query.sp_tempo * 80) * 2 + 2)) + (0)) + (0)"
+     ]
+    },
+    "braco_l": {
+     "rotation": [
+      "((0) + (math.sin(query.sp_ataque * 180) * -50)) + (-math.cos(query.sp_dist * 32 + 180) * 12 * query.sp_vel + 10 * query.sp_vel)",
+      0,
+      "((1 * (math.sin(query.sp_tempo * 80) * 2 + 2)) + (0)) + (0)"
+     ]
+    },
+    "trapo0": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 130 + 0) * 7 + 6) + (18 * query.sp_vel + math.sin(query.sp_tempo * 260 + 0) * 6 * query.sp_vel)",
+      0,
+      0
+     ]
+    },
+    "trapo1": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 130 + 47) * 7 + 6) + (18 * query.sp_vel + math.sin(query.sp_tempo * 260 + 40) * 6 * query.sp_vel)",
+      0,
+      0
+     ]
+    },
+    "trapo2": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 130 + 94) * 7 + 6) + (18 * query.sp_vel + math.sin(query.sp_tempo * 260 + 80) * 6 * query.sp_vel)",
+      0,
+      0
+     ]
+    },
+    "trapo3": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 130 + 141) * 7 + 6) + (18 * query.sp_vel + math.sin(query.sp_tempo * 260 + 120) * 6 * query.sp_vel)",
+      0,
+      0
+     ]
+    },
+    "trapo4": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 130 + 188) * 7 + 6) + (18 * query.sp_vel + math.sin(query.sp_tempo * 260 + 160) * 6 * query.sp_vel)",
+      0,
+      0
+     ]
+    },
+    "trapo5": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 130 + 235) * 7 + 6) + (18 * query.sp_vel + math.sin(query.sp_tempo * 260 + 200) * 6 * query.sp_vel)",
+      0,
+      0
+     ]
+    },
+    "trapo6": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 130 + 282) * 7 + 6) + (18 * query.sp_vel + math.sin(query.sp_tempo * 260 + 240) * 6 * query.sp_vel)",
+      0,
+      0
+     ]
+    },
+    "trapo7": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 130 + 329) * 7 + 6) + (18 * query.sp_vel + math.sin(query.sp_tempo * 260 + 280) * 6 * query.sp_vel)",
+      0,
+      0
+     ]
+    },
+    "raiz": {
+     "position": [
+      0,
+      "math.sin(query.sp_tempo * 110) * 1.2 + 1.5",
+      0
+     ]
+    },
+    "antebraco_r": {
+     "rotation": [
+      "math.sin(query.sp_ataque * 180) * -30",
+      0,
+      0
+     ]
+    },
+    "quadril": {
+     "rotation": [
+      "6 * query.sp_vel",
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

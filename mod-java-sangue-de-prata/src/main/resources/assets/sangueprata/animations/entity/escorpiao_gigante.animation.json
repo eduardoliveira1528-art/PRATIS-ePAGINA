@@ -1,0 +1,156 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.sangueprata.escorpiao_gigante.chao": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "corpo": {
+     "scale": [
+      "1 + math.sin(query.sp_tempo * 90) * 0.015",
+      "1 + math.sin(query.sp_tempo * 90) * 0.02",
+      1
+     ],
+     "position": [
+      0,
+      "math.abs(math.sin(query.sp_dist * 32 * 2.8)) * 0.4 * query.sp_vel",
+      0
+     ]
+    },
+    "pescoco": {
+     "rotation": [
+      "(query.sp_olhar_x * 0.3) + (math.sin(query.sp_ataque * 180) * 12)",
+      "(query.sp_olhar_y * 0.35) + (0)",
+      0
+     ]
+    },
+    "cabeca": {
+     "rotation": [
+      "(query.sp_olhar_x * 0.6 + math.sin(query.sp_tempo * 90) * 1.5) + (math.sin(query.sp_ataque * 180) * 22)",
+      "(query.sp_olhar_y * 0.55) + (0)",
+      0
+     ]
+    },
+    "mandibula": {
+     "rotation": [
+      "(math.max(0, math.sin(query.sp_tempo * 70)) * 4) + (math.sin(query.sp_ataque * 180) * 34)",
+      0,
+      0
+     ]
+    },
+    "cauda0": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 60 - 0) * 2) + (math.sin(query.sp_ataque * 180) * -25)",
+      "(math.sin(query.sp_tempo * 75 - 0) * 4) + (0)",
+      0
+     ]
+    },
+    "cauda1": {
+     "rotation": [
+      "math.sin(query.sp_tempo * 60 - 30) * 2",
+      "math.sin(query.sp_tempo * 75 - 35) * 6",
+      0
+     ]
+    },
+    "cauda2": {
+     "rotation": [
+      "math.sin(query.sp_tempo * 60 - 60) * 2",
+      "math.sin(query.sp_tempo * 75 - 70) * 8",
+      0
+     ]
+    },
+    "cauda3": {
+     "rotation": [
+      "math.sin(query.sp_tempo * 60 - 90) * 2",
+      "math.sin(query.sp_tempo * 75 - 105) * 10",
+      0
+     ]
+    },
+    "cauda4": {
+     "rotation": [
+      "math.sin(query.sp_tempo * 60 - 120) * 2",
+      "math.sin(query.sp_tempo * 75 - 140) * 12",
+      0
+     ]
+    },
+    "cauda5": {
+     "rotation": [
+      "(math.sin(query.sp_tempo * 60 - 150) * 2) + (math.sin(query.sp_ataque * 180) * -40)",
+      "(math.sin(query.sp_tempo * 75 - 175) * 14) + (0)",
+      0
+     ]
+    },
+    "pinca_r": {
+     "rotation": [
+      0,
+      "math.sin(query.sp_ataque * 180) * -40",
+      0
+     ]
+    },
+    "pinca_l": {
+     "rotation": [
+      0,
+      "math.sin(query.sp_ataque * 180) * 40",
+      0
+     ]
+    },
+    "perna0_r": {
+     "rotation": [
+      0,
+      "math.cos(query.sp_dist * 32 * 1.4 + 0) * 20 * query.sp_vel * 1",
+      "math.max(0, math.sin(query.sp_dist * 32 * 1.4 + 0)) * 16 * query.sp_vel * 1"
+     ]
+    },
+    "perna0_l": {
+     "rotation": [
+      0,
+      "math.cos(query.sp_dist * 32 * 1.4 + 180) * 20 * query.sp_vel * -1",
+      "math.max(0, math.sin(query.sp_dist * 32 * 1.4 + 180)) * 16 * query.sp_vel * -1"
+     ]
+    },
+    "perna1_r": {
+     "rotation": [
+      0,
+      "math.cos(query.sp_dist * 32 * 1.4 + 180) * 20 * query.sp_vel * 1",
+      "math.max(0, math.sin(query.sp_dist * 32 * 1.4 + 180)) * 16 * query.sp_vel * 1"
+     ]
+    },
+    "perna1_l": {
+     "rotation": [
+      0,
+      "math.cos(query.sp_dist * 32 * 1.4 + 0) * 20 * query.sp_vel * -1",
+      "math.max(0, math.sin(query.sp_dist * 32 * 1.4 + 0)) * 16 * query.sp_vel * -1"
+     ]
+    },
+    "perna2_r": {
+     "rotation": [
+      0,
+      "math.cos(query.sp_dist * 32 * 1.4 + 0) * 20 * query.sp_vel * 1",
+      "math.max(0, math.sin(query.sp_dist * 32 * 1.4 + 0)) * 16 * query.sp_vel * 1"
+     ]
+    },
+    "perna2_l": {
+     "rotation": [
+      0,
+      "math.cos(query.sp_dist * 32 * 1.4 + 180) * 20 * query.sp_vel * -1",
+      "math.max(0, math.sin(query.sp_dist * 32 * 1.4 + 180)) * 16 * query.sp_vel * -1"
+     ]
+    },
+    "perna3_r": {
+     "rotation": [
+      0,
+      "math.cos(query.sp_dist * 32 * 1.4 + 180) * 20 * query.sp_vel * 1",
+      "math.max(0, math.sin(query.sp_dist * 32 * 1.4 + 180)) * 16 * query.sp_vel * 1"
+     ]
+    },
+    "perna3_l": {
+     "rotation": [
+      0,
+      "math.cos(query.sp_dist * 32 * 1.4 + 0) * 20 * query.sp_vel * -1",
+      "math.max(0, math.sin(query.sp_dist * 32 * 1.4 + 0)) * 16 * query.sp_vel * -1"
+     ]
+    }
+   }
+  }
+ }
+}

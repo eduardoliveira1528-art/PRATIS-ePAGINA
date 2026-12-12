@@ -1,0 +1,153 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.sangueprata.morcego_vampiro.chao": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "corpo": {
+     "scale": [
+      "1 + math.sin(query.sp_tempo * 90) * 0.015",
+      "1 + math.sin(query.sp_tempo * 90) * 0.02",
+      1
+     ],
+     "position": [
+      0,
+      "math.abs(math.sin(query.sp_dist * 32)) * 0.6 * query.sp_vel",
+      0
+     ]
+    },
+    "pescoco": {
+     "rotation": [
+      "(query.sp_olhar_x * 0.3) + (math.sin(query.sp_ataque * 180) * 12)",
+      "(query.sp_olhar_y * 0.35) + (0)",
+      0
+     ]
+    },
+    "cabeca": {
+     "rotation": [
+      "(query.sp_olhar_x * 0.6 + math.sin(query.sp_tempo * 90) * 1.5) + (math.sin(query.sp_ataque * 180) * 22)",
+      "(query.sp_olhar_y * 0.55) + (0)",
+      0
+     ]
+    },
+    "mandibula": {
+     "rotation": [
+      "(math.max(0, math.sin(query.sp_tempo * 70)) * 4) + (math.sin(query.sp_ataque * 180) * 34)",
+      0,
+      0
+     ]
+    },
+    "orelha_r": {
+     "rotation": [
+      "math.max(0, math.sin(query.sp_tempo * 40 + 0)) * math.max(0, math.sin(query.sp_tempo * 300)) * 12",
+      0,
+      0
+     ]
+    },
+    "orelha_l": {
+     "rotation": [
+      "math.max(0, math.sin(query.sp_tempo * 40 + 45)) * math.max(0, math.sin(query.sp_tempo * 300)) * 12",
+      0,
+      0
+     ]
+    },
+    "pe_r": {
+     "rotation": [
+      "math.cos(query.sp_dist * 32) * 30 * query.sp_vel",
+      0,
+      0
+     ]
+    },
+    "pe_l": {
+     "rotation": [
+      "-math.cos(query.sp_dist * 32) * 30 * query.sp_vel",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.sangueprata.morcego_vampiro.ar": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "corpo": {
+     "scale": [
+      "1 + math.sin(query.sp_tempo * 90) * 0.015",
+      "1 + math.sin(query.sp_tempo * 90) * 0.02",
+      1
+     ],
+     "position": [
+      0,
+      "math.sin(query.sp_tempo * 520 + 60) * 1.2 + 6",
+      0
+     ]
+    },
+    "pescoco": {
+     "rotation": [
+      "(query.sp_olhar_x * 0.3) + (math.sin(query.sp_ataque * 180) * 12)",
+      "(query.sp_olhar_y * 0.35) + (0)",
+      0
+     ]
+    },
+    "cabeca": {
+     "rotation": [
+      "(query.sp_olhar_x * 0.6 + math.sin(query.sp_tempo * 90) * 1.5) + (math.sin(query.sp_ataque * 180) * 22)",
+      "(query.sp_olhar_y * 0.55) + (0)",
+      0
+     ]
+    },
+    "mandibula": {
+     "rotation": [
+      "(math.max(0, math.sin(query.sp_tempo * 70)) * 4) + (math.sin(query.sp_ataque * 180) * 34)",
+      0,
+      0
+     ]
+    },
+    "orelha_r": {
+     "rotation": [
+      "math.max(0, math.sin(query.sp_tempo * 40 + 0)) * math.max(0, math.sin(query.sp_tempo * 300)) * 12",
+      0,
+      0
+     ]
+    },
+    "orelha_l": {
+     "rotation": [
+      "math.max(0, math.sin(query.sp_tempo * 40 + 45)) * math.max(0, math.sin(query.sp_tempo * 300)) * 12",
+      0,
+      0
+     ]
+    },
+    "asa_r": {
+     "rotation": [
+      0,
+      0,
+      "1 * math.sin(query.sp_tempo * 520) * 40"
+     ]
+    },
+    "asa2_r": {
+     "rotation": [
+      0,
+      0,
+      "1 * math.sin(query.sp_tempo * 520 - 50) * 30"
+     ]
+    },
+    "asa_l": {
+     "rotation": [
+      0,
+      0,
+      "-1 * math.sin(query.sp_tempo * 520) * 40"
+     ]
+    },
+    "asa2_l": {
+     "rotation": [
+      0,
+      0,
+      "-1 * math.sin(query.sp_tempo * 520 - 50) * 30"
+     ]
+    }
+   }
+  }
+ }
+}

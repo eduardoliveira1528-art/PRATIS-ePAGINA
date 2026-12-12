@@ -25,8 +25,14 @@ minecraft {
     }
 }
 
+repositories {
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.29'
+    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6')
+    compileOnly 'com.eliotlash.mclib:mclib:20'
 }
 
 // Minecraft 1.20.1 roda em Java 17
@@ -47,3 +53,5 @@ jar {
     }
     finalizedBy 'reobfJar'
 }
+
+tasks.matching { it.name == 'runServer' }.configureEach { standardInput = System.in }

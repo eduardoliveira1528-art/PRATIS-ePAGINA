@@ -27,7 +27,7 @@ public final class Itens {
     public static final DeferredRegister<CreativeModeTab> ABAS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SangueDePrata.MODID);
     private static final List<RegistryObject<Item>> TODOS = new ArrayList<>();
 
-    private static RegistryObject<Item> reg(String id, java.util.function.Supplier<Item> s) {
+    public static RegistryObject<Item> reg(String id, java.util.function.Supplier<Item> s) {
         RegistryObject<Item> r = ITENS.register(id, s);
         TODOS.add(r);
         return r;

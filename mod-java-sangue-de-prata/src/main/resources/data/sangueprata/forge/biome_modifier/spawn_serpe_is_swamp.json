@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#forge:is_swamp",
+ "spawners": {
+  "type": "sangueprata:serpe",
+  "weight": 3,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

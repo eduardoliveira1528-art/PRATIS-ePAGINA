@@ -14,6 +14,9 @@ public class SangueDePrata {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         Itens.ITENS.register(bus);
         Itens.ABAS.register(bus);
+        com.sangueprata.criaturas.Criaturas.TIPOS.register(bus);
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> com.sangueprata.cliente.ClienteCriaturas::registrarVariaveis);
         bus.addListener(this::preparar);
     }
 

@@ -197,6 +197,7 @@ public final class Eventos {
             default -> 0;
         };
         if (sp.getMainHandItem().getItem() == Itens.FOICE_DO_CAMPONES.get() && c == Classe.PLEBEU) ganho += 2;
+        if (v instanceof com.sangueprata.criaturas.Criatura cr && cr.especie().chefe) ganho += 50;
         if (ganho > 0) {
             Dados.somarCoroas(sp, ganho, true);
             sp.displayClientMessage(Component.literal("+" + ganho + " coroas").withStyle(ChatFormatting.GOLD), true);

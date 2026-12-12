@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#forge:is_peak",
+ "spawners": {
+  "type": "sangueprata:harpia",
+  "weight": 12,
+  "minCount": 2,
+  "maxCount": 4
+ }
+}
