@@ -7,9 +7,28 @@ import { st } from "./estado.js";
 import { darItem, som, equip, dist, efeito, contarItem, removerItem } from "./util.js";
 import { telaContratos } from "./ui.js";
 import { Obra, chao, carregado, gerarFortaleza, gerarMontanha, MONTANHA, FORTALEZA_SPAWN, FORTALEZA_NPCS, rngDe, placa } from "./construcao.js";
-import { posFortaleza, entradaFortaleza } from "./rede.js";
+import { posFortaleza, entradaFortaleza, mundoErmeria } from "./rede.js";
+import { perm } from "./construcao.js";
 
 const construindo = new Set();
+
+/**
+ * No mundo de Ermeria a Escola do Lobo é o Bastião da Névoa, já construído no mapa:
+ * o script não ergue a montanha, só põe baús, mestre e bruxos nos lugares certos.
+ */
+export function ehBastiao(id) {
+  return id === "lobo" && mundoErmeria();
+}
+const BASTIAO = {
+  spawn: { x: 0, y: 0, z: 10 },
+  mestre: { x: 0, y: 0, z: -24 },
+  bruxos: [{ x: 14, y: 0, z: 8 }, { x: 20, y: 0, z: 14 }, { x: -8, y: 0, z: 4 }, { x: 6, y: 0, z: -6 }],
+  baus: [{ x: -12, y: 0, z: -27 }, { x: 12, y: 0, z: -27 }],
+};
+/** Onde ficam spawn, mestre, bruxos e baús de cada fortaleza. */
+function plano(id) {
+  return ehBastiao(id) ? BASTIAO : { spawn: FORTALEZA_SPAWN, ...FORTALEZA_NPCS };
+}
 const escolhendo = new Set();
 
 function ow() {
@@ -185,8 +204,9 @@ export function irParaFortaleza(p, id, definirLar) {
   const info = infoFortaleza(id);
   const e = DADOS.escolas[id];
   if (info && info.pronta) {
-    const destino = { x: info.x + FORTALEZA_SPAWN.x + 0.5, y: info.y + FORTALEZA_SPAWN.y + 0.1, z: info.z + FORTALEZA_SPAWN.z + 0.5 };
-    p.teleport(destino, { dimension: ow(), facingLocation: { x: info.x, y: info.y + 1, z: info.z + 20 } });
+    const sp = plano(id).spawn;
+    const destino = { x: info.x + sp.x + 0.5, y: info.y + sp.y + 0.1, z: info.z + sp.z + 0.5 };
+    p.teleport(destino, { dimension: ow(), facingLocation: { x: info.x, y: info.y + 1, z: info.z + (ehBastiao(id) ? -20 : 20) } });
     if (definirLar) definirSpawn(p, destino);
     system.runTimeout(() => {
       p.onScreenDisplay.setTitle("§f" + e.fortaleza.nome, { subtitle: "§7" + e.nome, fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20 });
@@ -263,6 +283,23 @@ function alturaBase(dim, alvo, agua) {
 
 function construirFortaleza(id, alvo) {
   const dim = ow();
+  if (ehBastiao(id)) {
+    // o chão do pátio (ao sul do poço) dá a altura do Bastião
+    const g = chao(dim, alvo.x, alvo.z + 20);
+    const centro = { x: alvo.x, y: g ? g.y + 1 : 150, z: alvo.z };
+    const obra = new Obra(dim, centro);
+    for (const b of BASTIAO.baus) obra.bloco(b.x, b.y, b.z, perm(["minecraft:chest"]));
+    encherBaus(obra, id);
+    salvarFortaleza(id, { ...centro, pronta: true });
+    try {
+      dim.runCommand(`tickingarea remove sp_fort_${id}`);
+    } catch (e) {
+      /* nada */
+    }
+    construindo.delete(id);
+    system.runTimeout(() => povoarFortaleza(id), 10);
+    return;
+  }
   const esc = DADOS.escolas[id];
   const y = alturaBase(dim, alvo, esc.fortaleza.agua);
   const base = { x: alvo.x, y, z: alvo.z };
@@ -301,7 +338,7 @@ function encherBaus(o, id) {
     [["minecraft:bread", 12], ["minecraft:cooked_beef", 8], ["sp:elixir_seiva", 2], ["minecraft:torch", 32], ["sp:florim", 10]],
     [["minecraft:iron_ingot", 8], ["sp:lingote_prata", 3], ["minecraft:glass_bottle", 6], ["minecraft:leather", 6], [DADOS.escolas[id].emblema, 8]],
   ];
-  FORTALEZA_NPCS.baus.forEach((b, i) => {
+  plano(id).baus.forEach((b, i) => {
     const c = o.inventario(b.x, b.y, b.z);
     if (!c) return;
     conteudo[i].forEach(([it, q], k) => {
@@ -339,7 +376,7 @@ function povoarFortaleza(id) {
   const presentes = dim.getEntities({ location: info, maxDistance: 40, families: ["sp_escola_" + id] });
   const temMestre = presentes.some((e) => e.typeId === "sp:mestre_" + id);
   if (!temMestre) {
-    const m = criarNpc(dim, "sp:mestre_" + id, abs(FORTALEZA_NPCS.mestre), `§6${esc.mestre}`, abs(FORTALEZA_NPCS.mestre));
+    const m = criarNpc(dim, "sp:mestre_" + id, abs(plano(id).mestre), `§6${esc.mestre}`, abs(plano(id).mestre));
     try {
       m?.setRotation({ x: 0, y: 180 });
     } catch (e) {
@@ -348,8 +385,8 @@ function povoarFortaleza(id) {
   }
   const bruxos = presentes.filter((e) => e.typeId === "sp:bruxo_" + id).length;
   const rnd = rngDe(system.currentTick + id.length);
-  for (let i = bruxos; i < FORTALEZA_NPCS.bruxos.length; i++) {
-    const pos = abs(FORTALEZA_NPCS.bruxos[i]);
+  for (let i = bruxos; i < plano(id).bruxos.length; i++) {
+    const pos = abs(plano(id).bruxos[i]);
     const nomeB = esc.nomes[Math.floor(rnd() * esc.nomes.length)];
     criarNpc(dim, "sp:bruxo_" + id, pos, `§f${nomeB}\n§7${esc.nome}`, pos);
   }
