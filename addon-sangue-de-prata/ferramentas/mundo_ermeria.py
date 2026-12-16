@@ -1225,6 +1225,320 @@ def arena_cavaleiro(o, rng):
         o.p(x, 5, z, B("soul_lantern"))
 
 
+def bastiao_nevoa(o, rng):
+    """Bastião da Névoa: a escola dos caçadores no alto da Charneca (projeto original).
+
+    Muralha octogonal com seis torres redondas, portão com grade, torre de menagem de
+    três andares (salão, biblioteca e laboratório, dormitório), torre de vigia alta,
+    pátio de treino com pista de postes e bonecos, forja, estábulo, poço, horta e um
+    trecho de muralha desabado no oeste.
+    """
+    W = 36  # raio da muralha (métrica octogonal)
+    oct_ = lambda x, z: max(abs(x), abs(z), (abs(x) + abs(z)) / 1.35)
+    pedra = lambda: _tijolos(rng)
+    escura = lambda: B("deepslate_tiles") if rng.random() < .7 else B("cobbled_deepslate")
+    ang = lambda x, z: (math.degrees(math.atan2(z, x)) + 360) % 360
+    ruina = lambda x, z: 150 <= ang(x, z) <= 210  # trecho oeste desabado
+    tabua, cerca = B("spruce_planks"), B("spruce_fence")
+    laje_alta = B("spruce_slab", **{"minecraft:vertical_half": "top"})
+    lant, lant_pend, corrente = B("lantern"), B("lantern", hanging=True), B("chain")
+
+    # --- chão, alicerce e limpeza ---------------------------------------
+    for x in range(-W - 2, W + 3):
+        for z in range(-W - 2, W + 3):
+            d = oct_(x, z)
+            if d > W + 1.5:
+                continue
+            for y in range(0, 26):
+                o.p(x, y, z, AR)
+            r = rng.random()
+            o.p(x, -1, z, B("coarse_dirt") if r < .35 else B("packed_mud") if r < .55 else B("gravel") if r < .7 else B("moss_block") if r < .78 else B("cobblestone"))
+            if d >= W - 3:
+                for y in range(-16, -1):
+                    o.p(x, y, z, pedra())
+
+    # --- muralha com adarve e ameias -------------------------------------
+    for x in range(-W - 1, W + 2):
+        for z in range(-W - 1, W + 2):
+            d = oct_(x, z)
+            if not (W - 2.2 <= d <= W + 0.6):
+                continue
+            alt = 10
+            if ruina(x, z):
+                alt = int(rng.integers(1, 7))
+            for y in range(0, alt):
+                o.p(x, y, z, pedra())
+            if alt == 10:
+                o.p(x, 9, z, B("stone_brick_slab") if d < W - 1.2 else pedra())
+                if d > W - 0.6 and (x + z) % 3 != 0:
+                    o.p(x, 10, z, pedra())
+                    o.p(x, 11, z, B("stone_brick_wall") if (x * 7 + z) % 5 == 0 else AR)
+    # entulho do trecho desabado
+    for _ in range(90):
+        a = math.radians(rng.uniform(150, 210))
+        rr = rng.uniform(W - 9, W + 5)
+        x, z = int(math.cos(a) * rr), int(math.sin(a) * rr)
+        o.p(x, 0, z, B("mossy_cobblestone") if rng.random() < .6 else B("cracked_stone_bricks"))
+        if rng.random() < .3:
+            o.p(x, 1, z, B("cobblestone"))
+
+    # --- portão (sul) -----------------------------------------------------
+    for x in range(-4, 5):
+        for z in range(W - 4, W + 2):
+            for y in range(0, 6):
+                if abs(x) <= 2 and not (y == 5 and abs(x) == 2):
+                    o.p(x, y, z, AR)
+            o.p(x, -1, z, B("cobblestone"))
+    for x in range(-2, 3):
+        o.p(x, 4, W - 1, B("iron_bars"))  # grade meio levantada
+        o.p(x, 5, W - 1, B("iron_bars"))
+    for y in range(6, 13):  # casa do portão
+        for x in range(-6, 7):
+            for z in range(W - 4, W + 2):
+                borda = abs(x) == 6 or z in (W - 4, W + 1) or y in (6, 12)
+                if borda:
+                    o.p(x, y, z, pedra())
+                elif y < 12:
+                    o.p(x, y, z, AR)
+    for x in range(-6, 7, 2):
+        o.p(x, 13, W + 1, pedra())
+    o.p(0, 9, W + 1, B("glass_pane"))
+    o.p(0, 11, W - 1, lant_pend)
+
+    # --- torres -------------------------------------------------------------
+    def torre(cx, cz, r, alt, telhado=True, quebrada=False):
+        topo = alt
+        for x in range(-r - 1, r + 2):
+            for z in range(-r - 1, r + 2):
+                d = math.hypot(x, z)
+                if d > r + .5:
+                    continue
+                for y in range(-16, -1):
+                    o.p(cx + x, y, cz + z, pedra())
+                h = int(rng.integers(2, alt // 2)) if quebrada and rng.random() < .8 else alt
+                for y in range(0, h):
+                    if d > r - .6:
+                        fenda = y % 5 == 2 and (x == 0 or z == 0) and not quebrada
+                        o.p(cx + x, y, cz + z, AR if fenda else pedra())
+                    elif y % 5 == 4 and not quebrada:
+                        o.p(cx + x, y, cz + z, tabua)
+                    else:
+                        o.p(cx + x, y, cz + z, AR)
+                if not quebrada and d > r - .6 and (x + z) % 2 == 0:
+                    o.p(cx + x, topo, cz + z, pedra())
+        if quebrada:
+            return
+        for y in range(0, topo):  # escada de mão
+            o.p(cx + r - 1, y, cz, B("ladder", facing_direction=4))
+        o.p(cx, topo - 2, cz, lant_pend)
+        if telhado:
+            k = 0
+            rr = r + 1.2
+            while rr > 0.4:
+                for x in range(-r - 2, r + 3):
+                    for z in range(-r - 2, r + 3):
+                        if math.hypot(x, z) <= rr:
+                            o.p(cx + x, topo + 1 + k, cz + z, escura())
+                rr -= 0.75
+                k += 1
+            o.p(cx, topo + 1 + k, cz, B("lightning_rod"))
+
+    for i in range(8):
+        a = math.radians(22.5 + i * 45)
+        rr = W - 1
+        x, z = int(round(math.cos(a) * rr * 0.93)), int(round(math.sin(a) * rr * 0.93))
+        if 150 <= math.degrees(a) <= 210:
+            torre(x, z, 5, 16, quebrada=True)
+        elif 60 < math.degrees(a) < 120:
+            continue  # o lado sul tem as torres do portão
+        else:
+            torre(x, z, 5, 16)
+    torre(-9, W - 1, 4, 15)
+    torre(9, W - 1, 4, 15)
+
+    # --- torre de menagem (norte) ----------------------------------------
+    x0, x1, z0, z1 = -15, 15, -30, -12
+    for y in range(-16, 21):
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                parede = x in (x0, x1) or z in (z0, z1)
+                if y < 0:
+                    if parede:
+                        o.p(x, y, z, pedra())
+                    continue
+                if parede:
+                    janela = (y % 7 in (2, 3)) and ((x - x0) % 5 == 2 or (z - z0) % 5 == 2) and not (x in (x0, x1) and z in (z0, z1))
+                    o.p(x, y, z, B("glass_pane") if janela else pedra())
+                elif y in (6, 13):
+                    o.p(x, y, z, tabua)
+                else:
+                    o.p(x, y, z, AR)
+    for x in range(x0 - 1, x1 + 2, 5):  # contrafortes
+        for y in range(0, 12 - abs(x) // 6):
+            o.p(x, y, z1 + 1, pedra())
+            o.p(x, y, z0 - 1, pedra())
+    for y in range(0, 5):  # porta principal
+        for x in range(-2, 3):
+            if not (y == 4 and abs(x) == 2):
+                o.p(x, y, z1, AR)
+    o.p(0, 5, z1 + 1, lant)
+    # telhado em duas águas (cumeeira no eixo x)
+    meio_z = (z0 + z1) / 2
+    for k in range(0, 11):
+        for x in range(x0 - 1, x1 + 2):
+            for z in (int(z1 + 1 - k), int(z0 - 1 + k)):
+                if z1 + 1 - k < meio_z - .5:
+                    continue
+                sul = z > meio_z
+                o.p(x, 21 + k, z, B("deepslate_tile_stairs", weirdo_direction=3 if sul else 2))
+                if x in (x0 - 1, x1 + 1):
+                    for y in range(21, 21 + k):
+                        o.p(x, y, z, pedra())
+        if z1 + 1 - k - (z0 - 1 + k) <= 1:
+            for x in range(x0 - 1, x1 + 2):
+                o.p(x, 21 + k, int(math.floor(meio_z)), escura())
+                o.p(x, 21 + k, int(math.ceil(meio_z)), escura())
+            break
+    # salão (térreo): mesas longas, bancos, lareira, lustres, tapete
+    for tx in (-8, 8):
+        for z in range(-26, -15):
+            o.p(tx, 0, z, cerca)
+            o.p(tx, 1, z, laje_alta)
+            o.p(tx - 1, 0, z, B("spruce_stairs", weirdo_direction=0))
+            o.p(tx + 1, 0, z, B("spruce_stairs", weirdo_direction=1))
+    for z in range(-28, -12):
+        o.p(0, 0, z, B("red_carpet"))
+    for x in range(-3, 4):  # lareira e chaminé
+        for y in range(0, 5):
+            o.p(x, y, z0 + 1, B("brick_block") if abs(x) == 3 or y == 4 else AR)
+        o.p(x, -1, z0 + 1, B("brick_block"))
+    o.p(0, 0, z0 + 1, B("campfire", extinguished=False))
+    for y in range(5, 33):
+        for x in (-1, 0, 1):
+            o.p(x, y, z0, B("brick_block"))
+        o.p(0, y, z0, AR if y < 32 else B("brick_block"))
+    for cx in (-8, 8):
+        for cz in (-24, -18):
+            o.p(cx, 5, cz, corrente)
+            o.p(cx, 4, cz, lant_pend)
+    # primeiro andar: biblioteca a oeste, laboratório a leste
+    for z in range(z0 + 1, z1):
+        for y in (7, 8, 9):
+            o.p(x0 + 1, y, z, B("bookshelf"))
+    for x in range(x0 + 1, -2):
+        for y in (7, 8, 9):
+            o.p(x, y, z0 + 1, B("bookshelf"))
+    o.p(-8, 7, -21, B("lectern", **{"minecraft:cardinal_direction": "south"}))
+    for x in (-10, -6):
+        o.p(x, 7, -17, cerca)
+        o.p(x, 8, -17, laje_alta)
+    for i, (x, z) in enumerate([(12, -28), (13, -28), (13, -26), (13, -24), (12, -20), (13, -18)]):
+        o.p(x, 7, z, [B("brewing_stand"), B("cauldron"), B("barrel"), B("brewing_stand"), B("cauldron"), B("barrel")][i])
+    for x in range(4, 12):
+        o.p(x, 7, -22, cerca)
+        o.p(x, 8, -22, laje_alta)
+    o.p(6, 9, -22, B("flower_pot"))
+    o.p(9, 9, -22, B("brewing_stand"))
+    o.p(0, 12, -21, lant_pend)
+    # segundo andar: dormitório com catres
+    for i, x in enumerate(range(x0 + 2, x1 - 1, 3)):
+        for z in (z0 + 2, z1 - 3):
+            o.p(x, 14, z, B("white_wool") if i % 2 else B("red_wool"))
+            o.p(x, 14, z + 1, B("white_wool"))
+            o.p(x + 1, 14, z, B("barrel"))
+    o.p(0, 19, -21, lant_pend)
+    for y in range(0, 14):  # escadas de mão entre os andares
+        o.p(x1 - 1, y, z1 - 1, B("ladder", facing_direction=4))
+    # torre de vigia alta no canto nordeste da menagem
+    torre(x1, z0, 4, 32)
+
+    # --- pátio de treino (sudeste): pista de postes e bonecos ---------------
+    for i in range(12):
+        x = 10 + (i % 4) * 3
+        z = 6 + (i // 4) * 4 + (1 if i % 2 else 0)
+        h = int(rng.integers(1, 5))
+        for y in range(0, h):
+            o.p(x, y, z, B("stripped_spruce_log"))
+    for k, (x, z) in enumerate([(26, 4), (26, 9), (26, 14), (22, 18)]):  # bonecos de palha
+        o.p(x, 0, z, cerca)
+        o.p(x, 1, z, B("hay_block"))
+        o.p(x, 2, z, B("carved_pumpkin", **{"minecraft:cardinal_direction": "west"}))
+    for x in range(8, 24, 5):  # pêndulos de treino
+        o.p(x, 6, 22, B("spruce_log", pillar_axis="x"))
+        for y in range(3, 6):
+            o.p(x, y, 22, corrente)
+        o.p(x, 2, 22, B("hay_block"))
+    for z in (2, 22):
+        for y in range(0, 6):
+            o.p(7, y, z, B("spruce_log"))
+            o.p(24, y, z, B("spruce_log"))
+    for x in range(7, 25):
+        o.p(x, 6, 2, B("spruce_log", pillar_axis="x"))
+        o.p(x, 6, 22, B("spruce_log", pillar_axis="x"))
+    for z in range(-8, 0, 3):  # alvos de arco na muralha leste
+        o.p(30, 2, z, B("target"))
+
+    # --- forja (sudoeste) ---------------------------------------------------
+    for x in range(-26, -14):
+        for z in range(8, 18):
+            if x in (-26, -15) and z in (8, 17):
+                for y in range(0, 5):
+                    o.p(x, y, z, B("spruce_log"))
+            o.p(x, 5, z, B("spruce_slab"))
+            o.p(x, -1, z, B("cobblestone"))
+    o.p(-24, 0, 10, B("anvil", **{"minecraft:cardinal_direction": "east"}))
+    o.p(-25, 0, 13, B("blast_furnace", **{"minecraft:cardinal_direction": "east"}))
+    o.p(-25, 1, 13, B("blast_furnace", **{"minecraft:cardinal_direction": "east"}))
+    o.p(-20, 0, 15, B("grindstone", attachment="standing", direction=0))
+    o.p(-18, 0, 10, B("smithing_table"))
+    o.p(-22, 0, 16, B("campfire", extinguished=False))
+    o.p(-20, 4, 12, lant_pend)
+
+    # --- estábulo (oeste, junto à muralha) ----------------------------------
+    for x in range(-30, -22):
+        for z in range(-8, 4):
+            borda = x in (-30, -23) or z in (-8, 3)
+            if borda and not (x == -23 and z in (-3, -2)):
+                o.p(x, 0, z, cerca)
+            if (z + 8) % 4 == 0 and x == -29:
+                o.p(x, 0, z, B("hay_block"))
+                o.p(x, 1, z, B("hay_block"))
+            o.p(x, 4, z, B("spruce_slab"))
+    for x, z in ((-30, -8), (-30, 3), (-23, -8), (-23, 3)):
+        for y in range(0, 4):
+            o.p(x, y, z, B("spruce_log"))
+
+    # --- poço, horta e caminhos --------------------------------------------
+    for x in range(-2, 3):
+        for z in range(-2, 3):
+            borda = max(abs(x), abs(z)) == 2
+            o.p(x, 0, z, B("cobblestone_wall") if borda else B("water"))
+            o.p(x, -1, z, B("cobblestone") if borda else B("water"))
+            o.p(x, -2, z, B("cobblestone") if borda else B("water"))
+    for x, z in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+        for y in range(1, 4):
+            o.p(x, y, z, cerca)
+    for x in range(-2, 3):
+        for z in range(-2, 3):
+            o.p(x, 4, z, B("spruce_slab"))
+    o.p(0, 3, 0, lant_pend)
+    flores = [B("azure_bluet"), B("cornflower"), B("oxeye_daisy")]
+    for x in range(14, 27):
+        for z in range(-10, -3):
+            o.p(x, -1, z, B("moss_block"))
+            if (x + z) % 2 == 0:
+                o.p(x, 0, z, flores[(x * 3 + z) % 3])
+    for z in range(-11, W - 4):  # caminho do portão até a menagem
+        for x in range(-2, 3):
+            if abs(x) == 2 and rng.random() < .3:
+                continue
+            o.p(x, -1, z, B("cobblestone") if rng.random() < .7 else B("polished_andesite"))
+    for x, z in ((-4, 8), (4, 8), (-4, 20), (4, 20), (-4, -6), (4, -6)):  # postes de luz
+        o.p(x, 0, z, cerca)
+        o.p(x, 1, z, cerca)
+        o.p(x, 2, z, lant)
+
+
 MARCOS_CHEFE = [  # nome, construtor, região onde procurar, preferência (alto/baixo)
     ("Ninho do Dragão Ancião", ninho_dragao, "ermos_gelados", "alto"),
     ("Cripta da Rainha", cripta, "floresta_sombria", "baixo"),
@@ -1265,6 +1579,31 @@ def marcos(T):
 
     longe = [(c["x"] - X0, c["z"] - X0) for c in G["R"]["caps"]] + [(f["x"] - X0, f["z"] - X0) for f in G["R"]["forts"]]
     longe.append((G["R"]["academia"]["x"] - X0, G["R"]["academia"]["z"] - X0))
+
+    # Bastião da Névoa: platô alto e plano da Charneca (ou do Pinhal), com bastante espaço
+    xs, zs = np.nonzero(np.isin(T.reg, [RID["charneca_uivante"], RID["pinhal_geada"]])[::8, ::8])
+    xs, zs = xs * 8, zs * 8
+    nota = []
+    for x, z in zip(xs, zs):
+        x, z = int(x), int(z)
+        if x < 60 or z < 60 or x >= N - 60 or z >= N - 60:
+            continue
+        bloco = T.h[x - 40:x + 41:4, z - 40:z + 41:4].astype(float)
+        nota.append((bloco.std() * 2.2 - bloco.mean(), x, z))
+    nota.sort()
+    for _, x, z in nota[:3000]:
+        if min(math.hypot(x - a, z - b_) for a, b_ in longe) < 200 or not livre(x, z, 44):
+            continue
+        y = int(np.percentile(T.h[x - 36:x + 37, z - 36:z + 37], 60)) + 1
+        nivelar(x, z, 38, y)
+        o = Obra("Bastião da Névoa", x, z, y)
+        bastiao_nevoa(o, rng)
+        obras.append(o)
+        usados.append((x, z, 44))
+        print("Bastião da Névoa em", x + X0, y, z + X0)
+        break
+    else:
+        print("AVISO: nenhum lugar livre para o Bastião da Névoa")
 
     # chefes (bem longe das cidades, fortalezas e da Academia)
     for nome, fn, rnome, pref in MARCOS_CHEFE:
@@ -1626,6 +1965,8 @@ def previa(T, R, obras):
     d.text((x + 8, z + 2), "Encruzilhada", fill=(20, 16, 10), font=fonte)
     for o in obras:
         x, z = P(o.x + X0, o.z + X0)
+        if o.nome == "Bastião da Névoa":
+            previa_perto(o.x + X0, o.z + X0, 52, os.path.join(PREV, "_ermeria_bastiao.png"), escala=6)
         if getattr(o, "chefe", False):
             d.polygon([(x, z - 8), (x + 7, z + 5), (x - 7, z + 5)], fill=(200, 30, 30), outline=(30, 0, 0))
             d.text((x + 9, z - 2), o.nome, fill=(110, 0, 0), font=fonte_p)

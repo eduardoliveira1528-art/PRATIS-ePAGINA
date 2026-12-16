@@ -228,11 +228,8 @@ export function* gerarFortaleza(o, esc) {
         o.bloco(cx - 3, H + 6, cz + i, P.parede);
         o.bloco(cx + 3, H + 6, cz + i, P.parede);
       }
-      // telhado pontiagudo
-      o.caixa(cx - 2, H + 6, cz - 2, cx + 2, H + 6, cz + 2, P.telhado);
-      o.caixa(cx - 1, H + 7, cz - 1, cx + 1, H + 8, cz + 1, P.telhado);
-      o.caixa(cx, H + 9, cz, cx, H + 11, cz, P.telhado);
-      o.bloco(cx, H + 12, cz, P.luz);
+      // telhado com o estilo próprio de cada escola
+      telhadoTorre(o, cx, cz, H + 6, esc.id, P, sx, sz);
       o.bloco(cx, 0, cz, P.luz);
       o.bloco(cx - 2, H + 4, cz - 2, perm(["minecraft:web"]));
       o.bloco(cx + 2, H + 4, cz + 2, perm(["minecraft:web"]));
@@ -316,11 +313,219 @@ export function* gerarFortaleza(o, esc) {
       o.bloco(x, 1, z, P.luz);
     }
   }
+  yield* assinatura(o, esc, P, rnd);
   if (extra) {
     for (let k = 0; k < 70; k++) {
       const x = Math.floor(rnd() * 36) - 18, z = Math.floor(rnd() * 36) - 18;
       if (o.tipo(x, 0, z) === "minecraft:air") o.bloco(x, 0, z, extra);
     }
+  }
+  yield;
+}
+
+// ---------------------------------------------------------------------------
+// Identidade de cada fortaleza: telhados das torres e uma obra-assinatura
+// ---------------------------------------------------------------------------
+
+const B_ = (...ids) => perm(ids.map((i) => (i.includes(":") ? i : "minecraft:" + i)));
+/** Escada de mão presa à parede (facing_direction: 2 norte, 3 sul, 4 oeste, 5 leste). */
+const escadaMao = (f) => {
+  try {
+    return BlockPermutation.resolve("minecraft:ladder", { facing_direction: f });
+  } catch (e) {
+    return perm(["minecraft:ladder"]);
+  }
+};
+
+/** Disco cheio de raio r no nível y. */
+function disco(o, cx, y, cz, r, b) {
+  for (let x = -Math.ceil(r); x <= Math.ceil(r); x++)
+    for (let z = -Math.ceil(r); z <= Math.ceil(r); z++) if (Math.hypot(x, z) <= r) o.bloco(cx + x, y, cz + z, b);
+}
+
+/** Telhado da torre (base em y0): cada escola tem a sua silhueta. */
+function telhadoTorre(o, cx, cz, y0, id, P, sx, sz) {
+  const luz = P.luz;
+  switch (id) {
+    case "gato": // cúpulas de arenito com pináculo dourado
+      for (let k = 0; k <= 3; k++) disco(o, cx, y0 + k, cz, [2.6, 2.4, 1.9, 1.1][k], P.telhado);
+      o.bloco(cx, y0 + 4, cz, B_("gold_block", "yellow_wool"));
+      o.bloco(cx, y0 + 5, cz, B_("lightning_rod", "end_rod"));
+      break;
+    case "grifo": // agulhas altas e finas, azuis, com mastro
+      o.caixa(cx - 2, y0, cz - 2, cx + 2, y0, cz + 2, P.telhado);
+      o.caixa(cx - 1, y0 + 1, cz - 1, cx + 1, y0 + 4, cz + 1, P.telhado);
+      o.caixa(cx, y0 + 5, cz, cx, y0 + 10, cz, P.telhado);
+      o.caixa(cx, y0 + 11, cz, cx, y0 + 13, cz, B_("birch_fence", "fence"));
+      o.bloco(cx, y0 + 14, cz, luz);
+      break;
+    case "urso": // telhado baixo e largo de madeira, com chaminé e neve
+      o.caixa(cx - 4, y0, cz - 4, cx + 4, y0, cz + 4, P.madeira);
+      o.caixa(cx - 3, y0 + 1, cz - 3, cx + 3, y0 + 1, cz + 3, P.telhado);
+      o.caixa(cx - 1, y0 + 2, cz - 1, cx + 1, y0 + 2, cz + 1, P.telhado);
+      o.caixa(cx + 2 * sx, y0 + 1, cz + 2 * sz, cx + 2 * sx, y0 + 4, cz + 2 * sz, B_("bricks", "brick_block"));
+      o.bloco(cx + 2 * sx, y0 + 5, cz + 2 * sz, B_("campfire"));
+      o.caixa(cx - 4, y0 + 1, cz - 4, cx + 4, y0 + 1, cz + 4, B_("snow_layer"));
+      break;
+    case "vibora": // coroa de espinhos negros, sem telhado
+      for (let i = -3; i <= 3; i += 2)
+        for (const [x, z] of [[i, -3], [i, 3], [-3, i], [3, i]]) {
+          o.bloco(cx + x, y0, cz + z, P.parede);
+          o.bloco(cx + x, y0 + 1, cz + z, B_("pointed_dripstone", "iron_bars"));
+        }
+      o.bloco(cx, y0, cz, B_("soul_campfire", "campfire"));
+      break;
+    case "manticora": // terraços escalonados com braseiro
+      for (let k = 0; k < 4; k++) o.caixa(cx - 3 + k, y0 + k, cz - 3 + k, cx + 3 - k, y0 + k, cz + 3 - k, k % 2 ? P.detalhe : P.telhado);
+      o.bloco(cx, y0 + 4, cz, B_("campfire"));
+      break;
+    case "garca": // pagode: três beirais sobrepostos
+      for (let k = 0; k < 3; k++) {
+        const r = 4 - k, y = y0 + k * 3;
+        o.caixa(cx - r, y, cz - r, cx + r, y, cz + r, P.telhado);
+        o.caixa(cx - r + 1, y + 1, cz - r + 1, cx + r - 1, y + 2, cz + r - 1, P.parede);
+        for (const [x, z] of [[-r, -r], [r, -r], [-r, r], [r, r]]) o.bloco(cx + x, y - 1, cz + z, B_("lantern"));
+      }
+      o.caixa(cx, y0 + 9, cz, cx, y0 + 11, cz, P.tronco);
+      break;
+    case "lince": // copa viva: a torre virou ninho de árvore
+      for (let k = 0; k < 4; k++) disco(o, cx, y0 + k, cz, 4.5 - k, B_("dark_oak_leaves", "leaves2", "leaves"));
+      o.caixa(cx, y0, cz, cx, y0 + 3, cz, P.tronco);
+      o.bloco(cx, y0 + 1, cz + 2, B_("shroomlight", "glowstone"));
+      break;
+    default: // lobo: cone de ardósia nevado
+      o.caixa(cx - 2, y0, cz - 2, cx + 2, y0, cz + 2, P.telhado);
+      o.caixa(cx - 1, y0 + 1, cz - 1, cx + 1, y0 + 2, cz + 1, P.telhado);
+      o.caixa(cx, y0 + 3, cz, cx, y0 + 5, cz, P.telhado);
+      o.bloco(cx, y0 + 6, cz, luz);
+      o.caixa(cx - 1, y0 + 3, cz - 1, cx + 1, y0 + 3, cz + 1, B_("snow_layer"));
+  }
+}
+
+/** A obra que só aquela escola tem (fora dos lugares de NPCs, baús e caminho). */
+function* assinatura(o, esc, P, rnd) {
+  const ar = AR();
+  switch (esc.id) {
+    case "lobo": { // torre do sino sobre o portão e trincheira de estacas no pátio
+      o.caixa(-3, 13, -21, 3, 20, -18, P.parede);
+      o.caixa(-2, 14, -20, 2, 18, -19, ar);
+      o.caixa(-3, 16, -21, 3, 17, -18, ar);
+      for (const x of [-3, 3]) for (const z of [-21, -18]) o.caixa(x, 16, z, x, 17, z, P.parede);
+      o.bloco(0, 18, -20, B_("bell"));
+      for (let k = 0; k < 3; k++) o.caixa(-3 + k, 21 + k, -21 + Math.min(k, 1), 3 - k, 21 + k, -18 - Math.min(k, 1), P.telhado);
+      for (let x = -17; x <= -5; x += 2) o.bloco(x, 0, 1, B_("spruce_fence", "fence"));
+      break;
+    }
+    case "gato": { // arcadas com toldos coloridos de mercado e palmeiras
+      const toldos = ["orange_wool", "yellow_wool", "red_wool", "cyan_wool"];
+      for (let i = 0; i < 4; i++) {
+        const x = -16 + i * 4;
+        o.caixa(x, 0, 6, x, 2, 6, B_("acacia_fence", "fence"));
+        o.caixa(x + 2, 0, 6, x + 2, 2, 6, B_("acacia_fence", "fence"));
+        o.caixa(x, 3, 6, x + 2, 3, 9, B_(toldos[i]));
+        o.bloco(x + 1, 0, 7, B_("barrel"));
+      }
+      for (const [x, z] of [[16, -16], [-17, 15], [17, 16]]) {
+        o.caixa(x, 0, z, x, 5, z, B_("jungle_log", "log"));
+        disco(o, x, 6, z, 2.2, B_("jungle_leaves", "leaves"));
+        for (const [a, b] of [[3, 0], [-3, 0], [0, 3], [0, -3]]) o.bloco(x + a, 5, z + b, B_("jungle_leaves", "leaves"));
+      }
+      break;
+    }
+    case "grifo": { // poleiro do grifo: agulha central com plataforma e ninho
+      o.caixa(14, 0, 12, 18, 0, 17, P.detalhe);
+      o.caixa(15, 0, 13, 17, 24, 16, P.parede);
+      o.caixa(16, 1, 14, 16, 23, 15, ar);
+      for (let y = 1; y <= 23; y++) o.bloco(16, y, 14, escadaMao(3));
+      o.caixa(12, 25, 11, 20, 25, 18, P.detalhe);
+      o.oca(12, 26, 11, 20, 26, 18, B_("birch_fence", "fence"));
+      disco(o, 16, 26, 14, 2.3, B_("hay_block"));
+      o.bloco(16, 26, 14, ar);
+      o.caixa(16, 27, 14, 16, 30, 14, P.parede);
+      o.bloco(16, 31, 14, P.luz);
+      break;
+    }
+    case "urso": { // paliçada dupla de troncos e grande fogueira de reunião
+      for (let i = -22; i <= 22; i++) {
+        for (const [x, z] of [[i, -22], [i, 22], [-22, i], [22, i]]) {
+          if (Math.abs(x) <= 3 && z < 0) continue; // passagem do portão
+          o.caixa(x, 0, z, x, 2 + ((i + 22) % 3 === 0 ? 1 : 0), z, B_("spruce_log", "log"));
+        }
+      }
+      o.caixa(-17, -1, 8, -13, -1, 12, B_("cobblestone"));
+      o.bloco(-15, 0, 10, B_("campfire"));
+      for (const [x, z] of [[-17, 10], [-13, 10], [-15, 8], [-15, 12]]) o.bloco(x, 0, z, B_("spruce_stairs", "oak_stairs"));
+      for (const [x, z] of [[-6, 18], [6, 18]]) o.caixa(x, 0, z, x, 2, z, B_("packed_ice", "ice"));
+      break;
+    }
+    case "vibora": { // fosso venenoso por fora e cripta subterrânea no pátio
+      for (let i = -23; i <= 23; i++) {
+        for (const [x, z] of [[i, -22], [i, 22], [-22, i], [22, i]]) {
+          if (Math.abs(x) <= 2 && z < 0) continue;
+          o.caixa(x, -3, z, x, -1, z, B_("water"));
+          o.bloco(x, -4, z, B_("mud", "dirt"));
+        }
+      }
+      o.caixa(-3, -1, -23, 3, -1, -22, P.madeira); // ponte
+      o.caixa(-17, -6, 8, -11, -1, 14, P.parede);
+      o.caixa(-16, -5, 9, -12, -2, 13, ar);
+      for (let k = 0; k < 4; k++) o.caixa(-14, -1 - k, 14 - k, -14, -1 - k, 14 - k, ar);
+      o.bloco(-14, -5, 10, B_("chest"));
+      o.bloco(-16, -3, 9, B_("soul_lantern", "lantern"));
+      o.bloco(-12, -3, 13, B_("soul_lantern", "lantern"));
+      for (let k = 0; k < 30; k++) {
+        const x = Math.floor(rnd() * 34) - 17, z = Math.floor(rnd() * 34) - 17;
+        if (o.tipo(x, 0, z) === "minecraft:air" && Math.abs(x) > 2) o.bloco(x, 0, z, B_("sweet_berry_bush", "deadbush"));
+      }
+      break;
+    }
+    case "manticora": { // obeliscos com braseiros e altar escalonado
+      for (const [x, z] of [[-14, 8], [-14, 14], [14, 14], [16, -16]]) {
+        o.caixa(x, 0, z, x, 7, z, P.detalhe);
+        o.bloco(x, 8, z, P.parede);
+        o.bloco(x, 9, z, B_("campfire"));
+      }
+      for (let k = 0; k < 3; k++) o.caixa(-17 + k, k, -2 + k, -11 - k, k, 4 - k, k % 2 ? P.parede : P.detalhe);
+      o.bloco(-14, 3, 1, B_("enchanting_table", "bookshelf"));
+      break;
+    }
+    case "garca": { // ponte em arco sobre o lago, sino e bambuzal
+      for (let x = 5; x <= 17; x++) {
+        const y = Math.round(2 - Math.abs(x - 11) / 3);
+        o.bloco(x, y, -11, P.madeira);
+        o.bloco(x, y + 1, -12, B_("mangrove_fence", "fence"));
+        o.bloco(x, y + 1, -10, B_("mangrove_fence", "fence"));
+      }
+      o.caixa(11, 3, -12, 11, 5, -12, P.tronco);
+      o.caixa(11, 3, -10, 11, 5, -10, P.tronco);
+      o.caixa(11, 6, -12, 11, 6, -10, P.telhado);
+      o.bloco(11, 5, -11, B_("bell"));
+      for (let k = 0; k < 24; k++) {
+        const x = -18 + Math.floor(rnd() * 6), z = 6 + Math.floor(rnd() * 11);
+        o.caixa(x, 0, z, x, 3 + Math.floor(rnd() * 4), z, B_("bamboo", "sugar_cane"));
+      }
+      break;
+    }
+    case "lince": { // carvalho-escuro enorme no pátio com casa na árvore e ponte de corda
+      for (let y = 0; y <= 14; y++) o.caixa(-15, y, 10, -14, y, 11, B_("dark_oak_log", "log2", "log"));
+      for (let k = 0; k < 5; k++) disco(o, -14, 13 + k, 10, 6.5 - k, B_("dark_oak_leaves", "leaves2", "leaves"));
+      o.caixa(-18, 9, 7, -11, 9, 14, P.madeira);
+      o.oca(-18, 10, 7, -11, 10, 14, B_("dark_oak_fence", "fence"));
+      for (let y = 0; y <= 8; y++) o.bloco(-13, y, 10, escadaMao(5));
+      o.bloco(-13, 9, 10, ar);
+            o.bloco(-16, 10, 12, B_("shroomlight", "glowstone"));
+      for (let k = 0; k < 40; k++) {
+        const x = Math.floor(rnd() * 40) - 20, z = Math.floor(rnd() * 40) - 20;
+        const y = Math.floor(rnd() * 8) + 1;
+        if (Math.abs(x) === 20 || Math.abs(z) === 20) {
+          const dx = x === 20 ? 1 : x === -20 ? -1 : 0, dz = z === 20 ? 1 : z === -20 ? -1 : 0;
+          if (o.tipo(x + dx, y, z + dz) === "minecraft:air") o.bloco(x + dx, y, z + dz, B_("vine"));
+        }
+      }
+      break;
+    }
+    default:
+      break;
   }
   yield;
 }
