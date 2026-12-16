@@ -2,6 +2,7 @@
 import { world, system, ItemStack, EquipmentSlot } from "@minecraft/server";
 import { gerarEntorno } from "./entorno.js";
 import { ActionFormData, MessageFormData, FormCancelationReason } from "@minecraft/server-ui";
+import { contarPrologo } from "./prologo.js";
 import { DADOS } from "./dados.js";
 import { st } from "./estado.js";
 import { darItem, som, equip, dist, efeito, contarItem, removerItem } from "./util.js";
@@ -105,6 +106,19 @@ export async function telaEscolhaInicial(p, insistir = true) {
   try {
     const s = st(p);
     if (s.escola) return;
+    // primeiro a história, depois a escolha
+    if (p.getDynamicProperty("sp:prologo") !== true) {
+      await contarPrologo(p);
+      if (p.getDynamicProperty("sp:prologo") !== true) {
+        if (insistir) {
+          system.runTimeout(() => {
+            escolhendo.delete(p.id);
+            if (vivoJogador(p)) telaEscolhaInicial(p, true).catch(() => {});
+          }, 200);
+        }
+        return;
+      }
+    }
     const f = new ActionFormData()
       .title("§l§4A Prova das Mutações")
       .body(

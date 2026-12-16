@@ -27,6 +27,7 @@ import { abrirAtlas } from "./atlas.js";
 import { tickPovo, falarComMorador } from "./povo.js";
 import { usarLivroMagia, aoAbaterMagia, espelhar, tickMagia } from "./magia.js";
 import { definirLimiteVilas } from "./rede.js";
+import { tickAgua } from "./agua.js";
 
 // ---------------------------------------------------------------------------
 // Mundo de Ermeria (continente montado bloco por bloco): o level.dat dele traz a marca
@@ -435,6 +436,7 @@ system.runInterval(() => {
   ciclo++;
   tickArmadilhas();
   if (ciclo % 2 === 0) tickHabilidades();
+  if (ciclo % 2 === 1) seguro(tickAgua);
   if (ciclo % 4 === 0) seguro(tickNpcs);
   if (ciclo % 10 === 5) seguro(tickVilas);
   if (ciclo % 2 === 1) seguro(tickEstradas);

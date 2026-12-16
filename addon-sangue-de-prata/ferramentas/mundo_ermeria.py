@@ -426,8 +426,28 @@ def terreno(R):
     mar = dentro < 0
     prof = np.clip(-dentro * 0.45 + 3, 3, MAR - FUNDO)
     h = np.where(mar, MAR - prof, h)
+    # arquipélago gelado nos cantos do norte: ilhas altas, de paredões, separadas por fiordes
+    T.ilha = np.zeros((N, N), bool)
+    for cx, cz, sem in ((-1430, -1430, 51), (1430, -1430, 52)):
+        i0, i1 = int(cx - X0 - 360), int(cx - X0 + 361)
+        j0, j1 = int(cz - X0 - 360), int(cz - X0 + 361)
+        i0, j0, i1, j1 = max(40, i0), max(40, j0), min(N - 40, i1), min(N - 40, j1)
+        sx, sz = slice(i0, i1), slice(j0, j1)
+        dc = np.hypot(X[sx, sz] - cx, Z[sx, sz] - cz) / 340
+        ruido_i = fbm(80, sem, 3, n=N)[sx, sz]
+        fiorde = np.abs(fbm(46, sem + 9, 3, n=N)[sx, sz])
+        v = ruido_i + 0.42 * (1 - dc) - 0.22 - 0.35 * np.clip(0.08 - fiorde, 0, 1) * 4
+        v = np.where(dc < 1, v, -1)
+        v = np.where(dentro[sx, sz] < -35, v, -1)  # canal entre o continente e as ilhas
+        hn = MAR - 8 + v * 170
+        terra = hn >= MAR
+        h[sx, sz] = np.where(v > -0.5, np.maximum(np.minimum(hn, 200), h[sx, sz]), h[sx, sz])
+        mar[sx, sz] &= ~terra
+        dentro[sx, sz] = np.where(terra, 22, dentro[sx, sz])
+        reg[sx, sz] = np.where(terra, np.where(hn > MAR + 34, RID["ermos_gelados"], RID["pinhal_geada"]), reg[sx, sz])
+        T.ilha[sx, sz] |= terra
     T.dentro = dentro
-    print("  costa", round(time.time() - t0, 1))
+    print("  costa e arquipélago", round(time.time() - t0, 1))
 
     # rios
     T.rio = np.zeros((N, N), bool)
@@ -483,6 +503,10 @@ def terreno(R):
     a_ent = math.atan2(-lz + META, -lx + META)
     dif = np.abs(np.mod(ang - a_ent + np.pi, 2 * np.pi) - np.pi)
     passo = _suave(np.clip(1 - dif / 0.32, 0, 1))
+    # mais dois desfiladeiros, ligando o vale às terras vizinhas
+    for extra in (2.1, -2.3):
+        dif2 = np.abs(np.mod(ang - a_ent - extra + np.pi, 2 * np.pi) - np.pi)
+        passo = np.maximum(passo, _suave(np.clip(1 - dif2 / 0.22, 0, 1)))
     fundo = F - 12 + 3 * rocha
     morro = F - 12 + 12 * _suave(np.clip((112 - d) / 34, 0, 1)) + np.clip(rocha, 0, 1) * 7 * (d > 80) * (d < 110)
     serra = fundo + (58 + 34 * crista) * _suave(np.clip((d - 165) / 85, 0, 1)) * _suave(np.clip((330 - d) / 70, 0, 1))
@@ -1942,6 +1966,432 @@ def porto_livre(g, rng):
             g.p(u, 2, v, lant)
 
 
+# ---------------------------------------------------------------------------
+# Regiões temáticas: norte em guerra, ducado do vinho, arquipélago gelado
+# ---------------------------------------------------------------------------
+
+def _folhas(nome="oak_leaves"):
+    return B(nome, persistent_bit=True)
+
+
+def _tora(nome, eixo):
+    return B(nome, pillar_axis=eixo)
+
+
+def _casa_queimada(o, rng, cx, cz):
+    w, d = int(rng.integers(5, 8)), int(rng.integers(6, 9))
+    pedras = [B("cobblestone"), B("blackstone"), B("cobbled_deepslate"), B("mossy_cobblestone")]
+    for dx in range(w):
+        for dz in range(d):
+            borda = dx in (0, w - 1) or dz in (0, d - 1)
+            o.p(cx + dx, -1, cz + dz, B("coarse_dirt") if rng.random() < .5 else B("podzol"))
+            if borda:
+                canto = dx in (0, w - 1) and dz in (0, d - 1)
+                alt = int(rng.integers(3, 6)) if canto else int(rng.integers(0, 4))
+                for y in range(alt):
+                    if canto:
+                        o.p(cx + dx, y, cz + dz, _tora("stripped_dark_oak_log" if rng.random() < .5 else "dark_oak_log", "y"))
+                    else:
+                        o.p(cx + dx, y, cz + dz, pedras[int(rng.integers(0, 4))] if y < 2 else B("dark_oak_planks"))
+            elif rng.random() < .08:
+                o.p(cx + dx, 0, cz + dz, B("coal_block"))
+    # vigas do telhado caídas
+    for k in range(int(rng.integers(1, 3))):
+        z_ = cz + int(rng.integers(1, d - 1))
+        for dx in range(1, w - 1):
+            o.p(cx + dx, 0 if dx < w // 2 else 1, z_, _tora("dark_oak_log", "x"))
+    if rng.random() < .6:
+        o.p(cx + w // 2, 0, cz + d // 2, B("campfire"))  # ainda fumegando
+
+
+def aldeia_queimada(o, rng):
+    """Vilarejo destruído pela guerra: casas sem telhado, vigas caídas, fogo que ainda fumega."""
+    for dx in range(-20, 21):
+        for dz in range(-20, 21):
+            if math.hypot(dx, dz) < 20 and rng.random() < .35:
+                o.p(dx, -1, dz, B("coarse_dirt") if rng.random() < .6 else B("gravel"))
+    for k in range(int(rng.integers(4, 7))):
+        a = rng.uniform(0, 2 * math.pi)
+        r = rng.uniform(4, 13)
+        _casa_queimada(o, rng, int(math.cos(a) * r) - 3, int(math.sin(a) * r) - 3)
+    # poço
+    for dx in range(-1, 2):
+        for dz in range(-1, 2):
+            o.p(dx, 0, dz, B("water") if dx == dz == 0 else B("mossy_cobblestone"))
+    # carroça virada
+    for dx in range(3):
+        o.p(14 + dx, 0, 2, B("barrel"))
+    o.p(14, 1, 2, B("spruce_fence"))
+    o.p(17, 0, 3, B("dark_oak_planks"))
+    for k in range(6):
+        o.p(int(rng.integers(-16, 17)), 0, int(rng.integers(-16, 17)), B("bone_block") if k % 2 else B("web"))
+
+
+def forca(o, rng):
+    """Forca de madeira escura na beira do caminho, com correntes balançando."""
+    for dx in range(-2, 3):
+        for dz in range(-1, 2):
+            o.p(dx, 1, dz, B("spruce_planks"))
+            if abs(dx) == 2 and abs(dz) == 1:
+                o.p(dx, 0, dz, B("spruce_fence"))
+    for dx in (-2, 2):
+        for y in range(2, 7):
+            o.p(dx, y, 0, _tora("dark_oak_log", "y"))
+    for dx in range(-2, 3):
+        o.p(dx, 7, 0, _tora("dark_oak_log", "x"))
+    for dx in (-1, 1):
+        o.p(dx, 6, 0, B("chain"))
+        o.p(dx, 5, 0, B("chain"))
+    o.p(0, 0, -2, B("spruce_planks"))
+    o.p(0, 1, -2, B("air"))
+    o.p(3, 0, 1, B("bone_block"))
+
+
+def _tenda(o, cx, cz, comp, lona, eixo_x=True):
+    for k in range(comp):
+        for i, (lado, y) in enumerate(((2, 0), (1, 1), (0, 2))):
+            for sgn in ((1, -1) if lado else (1,)):
+                a, b_ = (k, sgn * lado) if eixo_x else (sgn * lado, k)
+                o.p(cx + a, y, cz + b_, lona)
+    for a in range(comp):
+        x_, z_ = (cx + a, cz) if eixo_x else (cx, cz + a)
+        o.p(x_, -1, z_, B("spruce_planks"))
+    # entrada aberta numa ponta
+    x_, z_ = (cx, cz) if eixo_x else (cx, cz)
+    o.p(x_, 0, z_, B("air"))
+    o.p(x_, 1, z_, B("air"))
+
+
+def acampamento(o, rng):
+    """Acampamento militar: paliçada, tendas listradas, tenda de comando, forja, alvos e torre de vigia."""
+    R = 20
+    for a in range(360):
+        t = math.radians(a)
+        if 80 < a < 100:  # portão ao sul
+            continue
+        x, z = int(round(math.cos(t) * R)), int(round(math.sin(t) * R))
+        for y in range(0, 3):
+            o.p(x, y, z, _tora("spruce_log", "y"))
+        o.p(x, 3, z, B("spruce_fence"))
+    lonas = [B("blue_wool"), B("white_wool"), B("light_gray_wool")]
+    k = 0
+    for cx, cz in ((-13, -8), (-13, 2), (-13, 10), (8, -12), (8, 6), (8, 12)):
+        _tenda(o, cx, cz, 5, lonas[k % 3], eixo_x=True)
+        k += 1
+    # tenda de comando
+    for cz in (-5, -4):
+        pass
+    _tenda(o, -3, -12, 7, B("red_wool"), eixo_x=True)
+    o.p(0, 0, -12, B("crafting_table"))
+    o.p(1, 0, -12, B("barrel"))
+    # fogueira central com bancos de tora
+    o.p(0, 0, 0, B("campfire"))
+    for dx, dz in ((2, 0), (-2, 0), (0, 2)):
+        o.p(dx, 0, dz, _tora("spruce_log", "x" if dz else "z"))
+    # forja
+    o.p(-6, 0, 14, B("anvil"))
+    o.p(-7, 0, 14, B("blast_furnace") if "blast_furnace" in _ESTADOS else B("furnace"))
+    o.p(-8, 0, 14, B("barrel"))
+    # alvos e bonecos de treino
+    for dx in (12, 15):
+        o.p(dx, 0, -2, B("spruce_fence"))
+        o.p(dx, 1, -2, B("hay_block"))
+        o.p(dx, 2, -2, B("target"))
+    # torre de vigia de madeira
+    for y in range(0, 9):
+        for dx, dz in ((14, 13), (16, 13), (14, 15), (16, 15)):
+            o.p(dx, y, dz, _tora("spruce_log", "y"))
+    for dx in range(13, 18):
+        for dz in range(12, 17):
+            o.p(dx, 9, dz, B("spruce_planks"))
+            if dx in (13, 17) or dz in (12, 16):
+                o.p(dx, 10, dz, B("spruce_fence"))
+    o.p(14, 10, 12, B("lantern"))
+    for y in range(0, 10):
+        o.p(15, y, 13, _tora("spruce_log", "y"))
+        o.p(15, y, 14, B("ladder", facing_direction=3))
+    for k in range(8):
+        o.p(int(rng.integers(-15, 15)), 0, int(rng.integers(-15, 15)), B("hay_block") if k % 2 else B("barrel"))
+
+
+def campo_batalha(o, rng):
+    """Campo de uma batalha antiga: trincheiras, estacas, ossadas e armas largadas."""
+    for dx in range(-18, 19):
+        for dz in range(-18, 19):
+            if math.hypot(dx, dz) > 18:
+                continue
+            r = rng.random()
+            o.p(dx, -1, dz, B("coarse_dirt") if r < .4 else B("gravel") if r < .55 else B("podzol") if r < .7 else B("dirt"))
+    for k in range(3):  # trincheiras
+        z0 = -10 + k * 9
+        for dx in range(-14, 15):
+            if rng.random() < .85:
+                o.p(dx, -1, z0, B("air"))
+                o.p(dx, -2, z0, B("mud") if "mud" in _ESTADOS else B("dirt"))
+        for dx in range(-14, 15, 2):
+            o.p(dx, 0, z0 - 1, B("spruce_fence"))
+    for k in range(18):
+        x, z = int(rng.integers(-16, 17)), int(rng.integers(-16, 17))
+        r = rng.random()
+        o.p(x, 0, z, B("bone_block") if r < .35 else B("spruce_fence") if r < .7 else B("iron_bars") if r < .85 else B("web"))
+
+
+def quinta_vinho(o, rng):
+    """Quinta do ducado do vinho: casa clara de telhado de barro, parreiras em fileiras, ciprestes e lagar."""
+    # parreiras: fileiras de cercas com folhas e cachos (arbustos de frutinhas)
+    for fila in range(-20, 21, 3):
+        for dx in range(4, 24):
+            o.p(dx, -1, fila, B("coarse_dirt") if dx % 5 else B("dirt"))
+            o.p(dx, 0, fila, B("oak_fence") if dx % 4 == 0 else B("sweet_berry_bush", growth=3) if rng.random() < .5 else _folhas())
+            o.p(dx, 1, fila, _folhas() if rng.random() < .8 else B("air"))
+            o.p(dx, -1, fila + 1, B("grass_path") if "grass_path" in _ESTADOS else B("dirt"))
+    # casa da quinta
+    w, d, h = 11, 9, 5
+    x0, z0 = -20, -6
+    for dx in range(w):
+        for dz in range(d):
+            borda = dx in (0, w - 1) or dz in (0, d - 1)
+            o.p(x0 + dx, -1, z0 + dz, B("spruce_planks"))
+            for y in range(h):
+                if borda:
+                    canto = dx in (0, w - 1) and dz in (0, d - 1)
+                    jan = y in (1, 2) and not canto and (dx % 3 == 1 or dz % 3 == 1)
+                    o.p(x0 + dx, y, z0 + dz, _tora("stripped_oak_log" if "stripped_oak_log" in _ESTADOS else "oak_log", "y")
+                        if canto else (B("glass_pane") if jan else B("calcite") if y < 3 else B("white_terracotta")))
+                else:
+                    o.p(x0 + dx, y, z0 + dz, B("air"))
+    for k in range(0, 6):  # telhado de barro em degraus
+        for dx in range(-1 + k, w + 1 - k):
+            for dz in range(-1, d + 1):
+                o.p(x0 + dx, h + k, z0 + dz, B("orange_terracotta") if k % 2 == 0 else B("brick_block"))
+        if -1 + k >= w + 1 - k - 1:
+            break
+    o.p(x0 + w // 2, 0, z0 + d - 1, B("air"))
+    o.p(x0 + w // 2, 1, z0 + d - 1, B("air"))
+    # barris de vinho e lagar
+    for dz in range(-4, 5, 2):
+        o.p(-6, 0, z0 + 10 + dz, B("barrel"))
+        o.p(-6, 1, z0 + 10 + dz, B("barrel"))
+    o.p(-4, 0, z0 + 12, B("cauldron"))
+    # ciprestes ao longo do caminho
+    for dz in range(-22, 23, 5):
+        x = -2
+        o.p(x, 0, dz, _tora("spruce_log", "y"))
+        for y in range(1, 8):
+            o.p(x, y, dz, _folhas("spruce_leaves"))
+            if 2 <= y <= 5:
+                for dx2, dz2 in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    if rng.random() < .6:
+                        o.p(x + dx2, y, dz + dz2, _folhas("spruce_leaves"))
+    for k in range(10):
+        o.p(int(rng.integers(-24, -8)), 0, int(rng.integers(6, 22)),
+            [B("poppy"), B("allium"), B("cornflower"), B("oxeye_daisy")][k % 4])
+
+
+def castelo_claro(o, rng):
+    """Castelo claro do sul: muralha branca, torres redondas de telhado azul e um jardim no pátio."""
+    W = 16
+    branco = lambda: B("calcite") if rng.random() < .6 else B("smooth_quartz")
+    for dx in range(-W, W + 1):
+        for dz in range(-W, W + 1):
+            o.p(dx, -1, dz, B("grass_block") if abs(dx) < W and abs(dz) < W else branco())
+            if max(abs(dx), abs(dz)) == W:
+                for y in range(0, 8):
+                    o.p(dx, y, dz, branco())
+                if (dx + dz) % 2 == 0:
+                    o.p(dx, 8, dz, branco())
+    for y in range(0, 5):
+        for dx in range(-2, 3):
+            o.p(dx, y, W, B("air"))
+    for dx in range(-2, 3):
+        o.p(dx, 5, W, B("iron_bars"))
+
+    def torre(cx, cz, r, alt):
+        for dx in range(-r, r + 1):
+            for dz in range(-r, r + 1):
+                d = math.hypot(dx, dz)
+                if d > r + .3:
+                    continue
+                for y in range(-1, alt):
+                    o.p(cx + dx, y, cz + dz, branco() if d > r - 1 or y < 0 else B("air"))
+                if d > r - 1 and y % 5 == 2:
+                    pass
+        rr, k = r + .6, 0
+        while rr > .3:
+            for dx in range(-r - 1, r + 2):
+                for dz in range(-r - 1, r + 2):
+                    if math.hypot(dx, dz) <= rr:
+                        o.p(cx + dx, alt + k, cz + dz, B("light_blue_concrete") if k % 2 else B("blue_concrete"))
+            rr -= .5
+            k += 1
+        o.p(cx, alt + k, cz, B("gold_block"))
+    for cx, cz in ((-W, -W), (W, -W), (-W, W), (W, W)):
+        torre(cx, cz, 3, 14)
+    # torre de menagem
+    for dx in range(-6, 7):
+        for dz in range(-12, -1):
+            borda = abs(dx) == 6 or dz in (-12, -2)
+            for y in range(0, 16):
+                if borda:
+                    jan = y % 5 in (2, 3) and (dx % 3 == 0 or dz % 3 == 0) and not (abs(dx) == 6 and dz in (-12, -2))
+                    o.p(dx, y, dz, B("glass_pane") if jan else branco())
+                elif y % 5 == 4:
+                    o.p(dx, y, dz, B("oak_planks"))
+                else:
+                    o.p(dx, y, dz, B("air"))
+    torre(0, -7, 4, 22)
+    o.p(0, 0, -2, B("air"))
+    o.p(0, 1, -2, B("air"))
+    # jardim com fonte
+    for dx in range(-2, 3):
+        for dz in range(5, 10):
+            o.p(dx, 0, dz, B("water") if abs(dx) < 2 and 5 < dz < 9 else B("smooth_quartz"))
+    for k in range(30):
+        x, z = int(rng.integers(-14, 15)), int(rng.integers(0, 14))
+        if abs(x) > 3:
+            o.p(x, 0, z, [B("poppy"), B("allium"), B("cornflower"), B("oxeye_daisy"), B("rose_bush") if "rose_bush" in _ESTADOS else B("poppy")][k % 5])
+
+
+def salao_nordico(o, rng):
+    """Povoado do arquipélago: salão longo de turfa, casinhas, varais de peixe e um drakkar no cais."""
+    L, Wd = 9, 4
+    for dx in range(-L, L + 1):
+        for dz in range(-Wd, Wd + 1):
+            borda = abs(dx) == L or abs(dz) == Wd
+            o.p(dx, -1, dz, B("spruce_planks"))
+            for y in range(0, 4):
+                o.p(dx, y, dz, (_tora("spruce_log", "y") if abs(dx) == L and abs(dz) == Wd else B("spruce_planks"))
+                    if borda else B("air"))
+    for k in range(0, Wd + 2):  # telhado de turfa
+        for dx in range(-L - 1, L + 2):
+            for sgn in (1, -1):
+                o.p(dx, 4 + k, sgn * (Wd + 1 - k), B("moss_block") if k < Wd else B("spruce_planks"))
+    for dz in range(-Wd + 1, Wd):
+        for k in range(0, Wd + 1 - abs(dz)):
+            o.p(L, 4 + k, dz, B("spruce_planks"))
+            o.p(-L, 4 + k, dz, B("spruce_planks"))
+    for sgn in (1, -1):  # cabeças de dragão na cumeeira
+        o.p(sgn * (L + 1), 4 + Wd + 1, 0, _tora("spruce_log", "x"))
+        o.p(sgn * (L + 2), 4 + Wd + 2, 0, _tora("spruce_log", "y"))
+    for y in range(0, 2):
+        o.p(L, y, 0, B("air"))
+    o.p(0, -1, 0, B("cobblestone"))
+    o.p(0, 0, 0, B("campfire"))
+    for dx in range(-6, 7, 3):
+        o.p(dx, 0, 2, B("spruce_planks"))
+        o.p(dx, 0, -2, B("spruce_planks"))
+    # casinhas
+    for cx, cz in ((-14, 9), (2, 11), (14, -9)):
+        for dx in range(-2, 3):
+            for dz in range(-2, 3):
+                borda = abs(dx) == 2 or abs(dz) == 2
+                for y in range(0, 3):
+                    o.p(cx + dx, y, cz + dz, B("spruce_planks") if borda else B("air"))
+                o.p(cx + dx, 3, cz + dz, B("moss_block"))
+        o.p(cx, 0, cz + 2, B("air"))
+        o.p(cx, 1, cz + 2, B("air"))
+    # varais de peixe e pedras rúnicas
+    for dz in (-8, -11):
+        for dx in range(-6, 1):
+            o.p(dx, 0 if dx in (-6, 0) else 2, dz, B("spruce_fence"))
+            if dx in (-6, 0):
+                o.p(dx, 1, dz, B("spruce_fence"))
+                o.p(dx, 2, dz, B("spruce_fence"))
+    for cx, cz in ((-12, -4), (12, 5)):
+        for y in range(0, 3):
+            o.p(cx, y, cz, B("chiseled_stone_bricks") if y == 1 else B("cobblestone"))
+    for k in range(20):
+        o.p(int(rng.integers(-18, 19)), 0, int(rng.integers(-14, 15)), B("snow_layer", height=0))
+
+
+def drakkar(o, cx, cz, comp=17, ao_longo_x=True):
+    """Barco-dragão de madeira escura com vela listrada (ancorado na água, y = nível do mar)."""
+    def p(a, y, b_, blk):
+        o.p(cx + a, y, cz + b_, blk) if ao_longo_x else o.p(cx + b_, y, cz + a, blk)
+    for a in range(comp):
+        meio = comp // 2
+        larg = 2 if abs(a - meio) < meio - 2 else 1 if abs(a - meio) < meio else 0
+        for b_ in range(-larg, larg + 1):
+            p(a, -1, b_, B("dark_oak_planks"))
+            p(a, 0, b_, B("dark_oak_planks") if abs(b_) == larg else B("air"))
+        if larg == 2 and a % 2 == 0:
+            for sgn in (1, -1):
+                p(a, 1, sgn * 2, B("red_wool") if a % 4 == 0 else B("white_wool"))  # escudos na amurada
+    p(-1, 1, 0, B("dark_oak_planks"))
+    p(-1, 2, 0, B("dark_oak_planks"))
+    p(-2, 3, 0, B("dark_oak_planks"))
+    p(comp, 1, 0, B("dark_oak_planks"))
+    p(comp, 2, 0, B("dark_oak_planks"))
+    m = comp // 2
+    for y in range(0, 10):
+        p(m, y, 0, _tora("spruce_log", "y"))
+    for y in range(4, 9):
+        for b_ in range(-3, 4):
+            p(m + 1, y, b_, B("red_wool") if (b_ + 10) % 2 else B("white_wool"))
+
+
+def arrabaldes(g, rng):
+    """Fora das muralhas do Porto Livre: bairro pobre de barracos, estrada de chegada, hortas e um estaleiro."""
+    # estrada do portão para o interior
+    for v in range(90, 126):
+        for u in range(-2, 3):
+            g.p(u, -1, v, B("gravel") if rng.random() < .5 else B("coarse_dirt"))
+    madeiras = [B("spruce_planks"), B("oak_planks"), B("dark_oak_planks"), B("stripped_spruce_log", pillar_axis="y")
+                if "stripped_spruce_log" in _ESTADOS else B("spruce_planks")]
+    tetos = [B("moss_block"), B("hay_block"), B("spruce_planks"), B("mud_bricks")]
+
+    def barraco(u0, v0):
+        w, d, h = int(rng.integers(3, 6)), int(rng.integers(3, 6)), int(rng.integers(3, 5))
+        m = madeiras[int(rng.integers(0, len(madeiras)))]
+        t = tetos[int(rng.integers(0, len(tetos)))]
+        for du in range(w):
+            for dv in range(d):
+                borda = du in (0, w - 1) or dv in (0, d - 1)
+                for y in range(h):
+                    g.p(u0 + du, y, v0 + dv, (m if rng.random() < .9 else B("cobblestone")) if borda else AR)
+                g.p(u0 + du, h, v0 + dv, t)
+        g.p(u0 + w // 2, 0, v0, AR)
+        g.p(u0 + w // 2, 1, v0, AR)
+        if rng.random() < .5:
+            g.p(u0 - 1, 0, v0 + 1, B("barrel"))
+        if rng.random() < .3:
+            g.p(u0 + w, 0, v0, B("composter") if "composter" in _ESTADOS else B("barrel"))
+
+    for lado in (-1, 1):
+        for v in range(6, 120, 8):
+            for k in range(3):
+                u = lado * (56 + k * 8 + int(rng.integers(0, 3)))
+                if rng.random() < .8:
+                    barraco(u, v + int(rng.integers(0, 3)))
+        # hortas
+        for v in range(100, 122):
+            for du in range(8, 22):
+                u = lado * du
+                g.p(u, -1, v, B("farmland") if v % 3 else B("water"))
+                if v % 3:
+                    g.p(u, 0, v, B("wheat", growth=7) if "wheat" in _ESTADOS else B("short_grass"))
+    # estaleiro na praia ao norte da cidade: casco em construção sobre a rampa
+    for v in range(-12, 8):
+        for u in range(58, 74):
+            g.p(u, -1, v, B("spruce_planks") if v >= 0 else B("stone_bricks"))
+    for v in range(-8, 6):
+        larg = 2 if -6 < v < 4 else 1
+        for u in range(66 - larg, 67 + larg):
+            g.p(u, 0, v, B("spruce_planks") if abs(u - 66) == larg or v in (-8, 5) else AR)
+        if v % 2 == 0:
+            for y in range(1, 3):
+                g.p(66 - larg, y, v, B("spruce_fence"))
+                g.p(66 + larg, y, v, B("spruce_fence"))
+    for y in range(0, 7):
+        g.p(60, y, -4, B("spruce_log"))
+        g.p(72, y, -4, B("spruce_log"))
+    for u in range(60, 73):
+        g.p(u, 7, -4, B("spruce_planks"))
+    g.p(66, 6, -4, B("chain"))
+    for k in range(10):
+        g.p(59 + k, 0, 7, B("spruce_log", pillar_axis="x") if k % 3 else B("barrel"))
+
+
 MARCOS_CHEFE = [  # nome, construtor, região onde procurar, preferência (alto/baixo)
     ("Ninho do Dragão Ancião", ninho_dragao, "ermos_gelados", "alto"),
     ("Cripta da Rainha", cripta, "floresta_sombria", "baixo"),
@@ -1979,6 +2429,22 @@ def marcos(T):
         T.p1[sl] = 0
         T.p2[sl] = 0
         T.sem_arvore[sl] = True
+
+    def nivelar_suave(x, z, raio, y, borda=14):
+        """Aplaina com uma rampa de borda irregular em volta (sem degrau quadrado)."""
+        R_ = raio + borda
+        x0, x1, z0, z1 = max(0, x - R_), min(N, x + R_ + 1), max(0, z - R_), min(N, z + R_ + 1)
+        dx_, dz_ = np.meshgrid(np.arange(x0, x1) - x, np.arange(z0, z1) - z, indexing="ij")
+        d = np.hypot(dx_, dz_) + 3 * fbm_local(x0, x1, z0, z1)
+        k = _suave(np.clip((d - raio) / borda, 0, 1))
+        hh = T.h[x0:x1, z0:z1].astype(np.float32)
+        novo = np.round((y - 1) + (hh - (y - 1)) * k).astype(np.int16)
+        agua = T.agua[x0:x1, z0:z1]
+        T.h[x0:x1, z0:z1] = np.where(agua, T.h[x0:x1, z0:z1], novo)
+        nucleo = d <= raio + 1
+        T.p1[x0:x1, z0:z1][nucleo] = 0
+        T.p2[x0:x1, z0:z1][nucleo] = 0
+        T.sem_arvore[x0:x1, z0:z1] |= d <= raio + 3
 
     longe = [(c["x"] - X0, c["z"] - X0) for c in G["R"]["caps"]] + [(f["x"] - X0, f["z"] - X0) for f in G["R"]["forts"]]
     longe.append((G["R"]["academia"]["x"] - X0, G["R"]["academia"]["z"] - X0))
@@ -2021,16 +2487,27 @@ def marcos(T):
     if melhor:
         _, x, z, d = melhor
         y = MAR + 2
-        for u in range(-52, 53):
-            for v in range(-2, 94):
+        # chão da cidade e dos arrabaldes; em volta, rampa irregular até o terreno natural
+        for u in range(-104, 105):
+            for v in range(-2, 150):
                 px, pz = x + u * -d[1] + v * d[0], z + u * d[0] + v * d[1]
-                T.h[px, pz] = y - 1
-                T.p1[px, pz] = 0
-                T.p2[px, pz] = 0
-                T.sem_arvore[px, pz] = True
-                T.agua[px, pz] = False
-                T.mar[px, pz] = False
-                T.praia[px, pz] = False
+                if not (0 <= px < N and 0 <= pz < N):
+                    continue
+                fora = max(abs(u) - 80, v - 124, 0)
+                if fora == 0:
+                    T.h[px, pz] = y - 1
+                    T.p1[px, pz] = 0
+                    T.p2[px, pz] = 0
+                    T.agua[px, pz] = False
+                    T.mar[px, pz] = False
+                    if abs(u) <= 52 and v <= 93:
+                        T.sem_arvore[px, pz] = True
+                        T.praia[px, pz] = False
+                    else:
+                        T.sem_arvore[px, pz] |= rng.random() < .85
+                elif not T.mar[px, pz]:
+                    k = _suave(min(1.0, (fora + 4 * fbm_local(px, px + 1, pz, pz + 1)[0, 0]) / 24))
+                    T.h[px, pz] = int(round((y - 1) + (T.h[px, pz] - (y - 1)) * max(0.0, k)))
         # bacia do porto: o mar chega até o cais
         for u in range(-52, 53):
             for v in range(-45, -2):
@@ -2046,6 +2523,7 @@ def marcos(T):
                 T.sem_arvore[px, pz] = True
         o = Obra("Porto Livre de Maréval", x, z, y)
         porto_livre(Girada(o, d), rng)
+        arrabaldes(Girada(o, d), rng)
         obras.append(o)
         usados.append((x + 44 * d[0], z + 44 * d[1], 75))
         print("Porto Livre de Maréval em", x + X0, y, z + X0, "terra para", d)
@@ -2102,6 +2580,95 @@ def marcos(T):
             obras.append(o)
             usados.append((x, z, raio))
             n += 1
+    # regiões temáticas: o norte em guerra e o ducado do vinho no sul
+    zw = lambda z: z + X0
+    norte = lambda x, z: zw(z) < -250 and T.reg[x, z] != RID["ermos_gelados"]
+    sul = lambda x, z: zw(z) > 450
+    temas = [("Aldeia queimada", aldeia_queimada, 12, norte, 20), ("Forca", forca, 10, norte, 4),
+             ("Acampamento militar", acampamento, 7, norte, 22), ("Campo de batalha", campo_batalha, 6, norte, 18),
+             ("Quinta do vinho", quinta_vinho, 10, sul, 26), ("Castelo claro", castelo_claro, 4, sul, 22)]
+    for nome, fn, qtd, onde, raio in temas:
+        n = tent = 0
+        while n < qtd and tent < 8000:
+            tent += 1
+            x, z = int(rng.integers(200, N - 200)), int(rng.integers(200, N - 200))
+            if T.dentro[x, z] < 40 or not onde(x, z) or T.reg[x, z] == RID["rio_ermeria"]:
+                continue
+            if not livre(x, z, raio + 2):
+                continue
+            jan = T.h[x - raio:x + raio + 1:3, z - raio:z + raio + 1:3]
+            if jan.max() - jan.min() > 14:  # nada de equilibrar obra em penhasco
+                continue
+            y = nivel_medio(x, z, raio) + 1
+            nivelar_suave(x, z, raio, y)
+            o = Obra(nome, x, z, y)
+            fn(o, rng)
+            obras.append(o)
+            usados.append((x, z, raio))
+            n += 1
+        print("  %s: %d" % (nome, n))
+    # arquipélago gelado: povoados nórdicos com drakkar no cais
+    n = tent = 0
+    motivo = {"ilha": 0, "cais": 0}
+    while n < 6 and tent < 30000:
+        tent += 1
+        x, z = int(rng.integers(60, N - 60)), int(rng.integers(60, N - 60))
+        if not T.ilha[x, z] or T.agua[x, z]:
+            continue
+        motivo["ilha"] += 1
+        jan = T.h[x - 14:x + 15:3, z - 14:z + 15:3]
+        if jan.max() - jan.min() > 40 or T.agua[x - 14:x + 15:3, z - 14:z + 15:3].mean() > 0.15:
+            motivo["relevo"] = motivo.get("relevo", 0) + 1
+            continue
+        if any(math.hypot(x - a, z - b) < max(70, r + 30) for a, b, r in usados):
+            motivo["perto"] = motivo.get("perto", 0) + 1
+            continue
+        # cais: água por perto em alguma direção
+        cais = None
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            for dist_ in range(20, 70, 3):
+                px, pz = x + dx * dist_, z + dz * dist_
+                if T.agua[px, pz] and T.h[px, pz] < MAR - 3:
+                    cais = (dx, dz, dist_)
+                    break
+            if cais:
+                break
+        if not cais:
+            motivo["cais"] += 1
+            continue
+        y = nivel_medio(x, z, 18) + 1
+        nivelar_suave(x, z, 20, y)
+        o = Obra("Povoado do Fiorde", x, z, y)
+        salao_nordico(o, rng)
+        obras.append(o)
+        dx, dz, dist_ = cais
+        b = Obra("Drakkar", x + dx * (dist_ + 4), z + dz * (dist_ + 4), MAR + 1)
+        drakkar(b, 0, 0, 17, ao_longo_x=(dx == 0))
+        obras.append(b)
+        # rampa escavada na encosta, do povoado até a beira d'água
+        terra_ate = next((k for k in range(16, dist_ + 1) if T.agua[x + dx * k, z + dz * k]), dist_)
+        for k in range(16, terra_ate):
+            alvo = int(round((y - 1) - ((y - 1) - (MAR + 1)) * (k - 16) / max(1, terra_ate - 16)))
+            for w_ in (-1, 0, 1):
+                px, pz = x + dx * k + (w_ if dx == 0 else 0), z + dz * k + (w_ if dz == 0 else 0)
+                T.h[px, pz] = alvo
+                T.p1[px, pz] = 0
+                T.p2[px, pz] = 0
+                T.sem_arvore[px, pz] = True
+        # trapiche até o barco
+        t = Obra("Trapiche", x, z, MAR + 1)
+        for k in range(terra_ate, dist_ + 3):
+            for w_ in (-1, 0, 1):
+                t.p(dx * k + (w_ if dx == 0 else 0), 0, dz * k + (w_ if dz == 0 else 0), B("spruce_planks"))
+            if k % 4 == 0:
+                for yy in range(-6, 0):
+                    t.p(dx * k + (1 if dx == 0 else 0), yy, dz * k + (1 if dz == 0 else 0), _tora("spruce_log", "y"))
+        obras.append(t)
+        usados.append((x, z, 30))
+        n += 1
+        print("  Povoado do Fiorde em", x + X0, y, z + X0)
+
+    print("  arquipélago:", motivo, int(T.ilha.sum()))
     # covis: encostas íngremes viradas para fora
     n = tent = 0
     while n < 14 and tent < 20000:

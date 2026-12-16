@@ -22,6 +22,7 @@ import icones  # noqa: E402
 import npcs  # noqa: E402
 import biomas  # noqa: E402
 import efeitos  # noqa: E402
+import agua_fx  # noqa: E402
 import ilustracoes  # noqa: E402
 biomas_mod = biomas
 import veiculos  # noqa: E402
@@ -1695,6 +1696,7 @@ def main():
     gerar_receitas()
     gerar_monstros()
     info_fx = efeitos.gerar(RP, MONSTROS)
+    info_fx['agua'] = agua_fx.gerar(RP)
     gerar_npcs()
     gerar_veiculos()
     gerar_povo()
