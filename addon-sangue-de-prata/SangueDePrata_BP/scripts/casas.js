@@ -131,6 +131,7 @@ const TELHADOS = {
   mangue: { escada: ["minecraft:mangrove_stairs"], bloco: ["minecraft:mangrove_planks"] },
   mar: { escada: ["minecraft:dark_prismarine_stairs"], bloco: ["minecraft:dark_prismarine"] },
   granito: { escada: ["minecraft:granite_stairs"], bloco: ["minecraft:granite"] },
+  turfa: { palha: true, bloco: ["minecraft:moss_block"] },
 };
 
 /** Estilo de cada região/nação. "reboco" e "telhados" são sorteados casa a casa. */
@@ -170,6 +171,18 @@ export const ESTILOS = {
     reboco: [["minecraft:mangrove_planks"], ["minecraft:mud_bricks"], ["minecraft:packed_mud"]],
     piso: ["minecraft:mangrove_planks"], telhados: ["palha", "palha", "mangue"], chamine: ["minecraft:mud_bricks"], palafita: true,
     cores: ["brown", "green", "gray"], terreoPedra: 0,
+  },
+  vinhedo: {
+    base: ["minecraft:stone_bricks"], baseEscada: ["minecraft:stone_brick_stairs"], madeira: "oak", viga: ["minecraft:stripped_oak_log"],
+    reboco: [["minecraft:orange_terracotta"], ["minecraft:yellow_terracotta"], ["minecraft:white_terracotta"], ["minecraft:smooth_sandstone"]],
+    piso: ["minecraft:oak_planks"], telhados: ["telha", "telha", "granito"], chamine: ["minecraft:brick_block"],
+    cores: ["purple", "magenta", "red", "yellow"], terreoPedra: 0.7,
+  },
+  nordico: {
+    base: ["minecraft:cobblestone"], baseEscada: ["minecraft:stone_stairs"], madeira: "spruce", viga: ["minecraft:spruce_log"],
+    reboco: [["minecraft:spruce_planks"], ["minecraft:stripped_spruce_log"], ["minecraft:dark_oak_planks"]],
+    piso: ["minecraft:spruce_planks"], telhados: ["turfa", "palha", "abeto"], chamine: ["minecraft:cobblestone"],
+    cores: ["red", "blue", "white", "black"], terreoPedra: 0.3,
   },
   // nações (capitais)
   solcardia: {

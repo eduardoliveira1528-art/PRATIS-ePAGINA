@@ -58,10 +58,19 @@ export function tickVilas() {
   }
 }
 
+/** Parte dos povoados vira Quinta dos Vinhedos (terras amenas e quentes) ou Assentamento do Fiorde (norte gelado). */
+function variante(tipo, c) {
+  if (!tipo) return tipo;
+  const h = Math.abs((Math.imul(Math.floor(c.x / 16), 73856093) ^ Math.imul(Math.floor(c.z / 16), 19349663)) % 6);
+  if ((tipo === "campo" && h < 2) || (tipo === "deserto" && h === 0)) return "vinhedo";
+  if ((tipo === "gelo" && h < 3) || (tipo === "costa" && h === 5)) return "nordico";
+  return tipo;
+}
+
 function construirVila(dim, c, cx, cz, chave) {
   const tema = temaDoTerreno(dim, c);
   // com as Paisagens de Ermeria ligadas, o povoado segue a região do mod
-  const tipo = tema && world.getDynamicProperty("sp:paisagem") !== false ? regiaoDe(c.x, c.z, world.getDefaultSpawnLocation()) : tema;
+  const tipo = variante(tema && world.getDynamicProperty("sp:paisagem") !== false ? regiaoDe(c.x, c.z, world.getDefaultSpawnLocation()) : tema, c);
   if (!tipo) {
     world.setDynamicProperty(chave, 0);
     ocupadas.delete(chave);

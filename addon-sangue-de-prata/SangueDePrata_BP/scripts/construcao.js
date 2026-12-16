@@ -640,7 +640,9 @@ export function* gerarVila(o, tipo, v, semente, saida) {
     const g = chao(o.dim, o.o.x + c.x, o.o.z + c.z);
     let yb = g ? g.y + 1 - o.o.y : 0;
     yb = Math.max(-3, Math.min(4, yb));
-    const info = yield* casaMedieval(o, { x: c.x, y: yb, z: c.z, porta: c.porta }, tipo, papel, rnd, c.lim, 2);
+    const info = tipo === "nordico" && papel === "capela"
+      ? yield* salaoLongo(o, { x: c.x, y: yb, z: c.z }, rnd)
+      : yield* casaMedieval(o, { x: c.x, y: yb, z: c.z, porta: c.porta }, tipo, papel, rnd, c.lim, 2);
     usados.push(info);
     // trilha da porta até a rua
     const ini = v.palafita ? 5 : 1;
@@ -683,7 +685,9 @@ export function* gerarVila(o, tipo, v, semente, saida) {
       o.caixa(fx, 0, fz + 3, fx + 6, 0, fz + 5, trigo);
     }
   }
-  if (tipo === "costa" || tipo === "pantano") yield* porto(o, tipo, saida);
+  if (tipo === "vinhedo") yield* vinhas(o, rnd);
+  if (tipo === "nordico") yield* nordico(o, rnd);
+  if (tipo === "costa" || tipo === "pantano" || tipo === "nordico") yield* porto(o, tipo, saida);
   saida.carrocas = [{ x: 20, y: 0, z: -26 }, { x: 17, y: 0, z: 13 }];
   // caminho da praça até a entrada nordeste, onde chegam as estradas
   const poste = perm(["minecraft:oak_fence", "minecraft:fence"]), luz = perm(["minecraft:lantern"]);
@@ -704,6 +708,143 @@ export function* gerarVila(o, tipo, v, semente, saida) {
   }
   saida.moradores = [{ x: 2, y: 0, z: -2 }, { x: -2, y: 0, z: 2 }, { x: 3, y: 0, z: 3 }, { x: 0, y: 0, z: 19 }, { x: -19, y: 0, z: 0 }, { x: 19, y: 0, z: 1 }];
   saida.mercador = { x: -2, y: 0, z: -2 };
+}
+
+// ---------------------------------------------------------------------------
+// Quinta dos Vinhedos e Assentamento do Fiorde
+// ---------------------------------------------------------------------------
+
+/** Altura relativa do chão numa coluna (limitada para não criar torres de terra). */
+function ySolo(o, x, z, lim = 5) {
+  const g = chao(o.dim, o.o.x + x, o.o.z + z);
+  const y = g ? g.y + 1 - o.o.y : 0;
+  return Math.max(-lim, Math.min(lim, y));
+}
+
+/** Cipreste: tronco fino e copa estreita e alta. */
+function cipreste(o, x, z, rnd) {
+  const y0 = ySolo(o, x, z), alt = 6 + Math.floor(rnd() * 4);
+  const tronco = B_("spruce_log", "log"), folha = B_("spruce_leaves", "leaves");
+  o.caixa(x, y0, z, x, y0 + alt, z, tronco);
+  for (let y = 2; y <= alt + 1; y++) {
+    const r = y < alt - 1 ? 1 : 0;
+    for (const [a, b] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (r) o.bloco(x + a, y0 + y, z + b, folha);
+  }
+  o.bloco(x, y0 + alt + 1, z, folha);
+  o.bloco(x, y0 + alt + 2, z, folha);
+}
+
+/** Vinhedos em fileiras, ciprestes no caminho, lagar e adega de barris. */
+function* vinhas(o, rnd) {
+  const ar = AR(), solo = B_("coarse_dirt", "dirt"), poste = B_("oak_fence", "fence");
+  const parra = B_("azalea_leaves", "oak_leaves", "leaves"), uva = B_("purple_wool", "wool");
+  for (const [x0, z0, x1, z1] of [[26, 18, 38, 34], [-42, 16, -33, 32]]) {
+    for (let x = x0; x <= x1; x++) {
+      for (let z = z0; z <= z1; z++) {
+        o.caixa(x, 0, z, x, 4, z, ar);
+        o.bloco(x, -1, z, solo);
+        if ((x - x0) % 3 === 0) {
+          if ((z - z0) % 4 === 0) o.caixa(x, 0, z, x, 1, z, poste);
+          else o.bloco(x, 0, z, rnd() < 0.18 ? uva : ar);
+          o.bloco(x, 1, z, (z - z0) % 4 === 0 ? poste : parra);
+          o.bloco(x, 2, z, parra);
+        }
+      }
+      yield;
+    }
+  }
+  // lagar: tanque de pedra com barris e o caldeirão da prensa
+  const pedra = B_("stone_bricks"), barril = B_("barrel");
+  o.caixa(28, -1, 36, 34, -1, 40, pedra);
+  o.caixa(28, 0, 36, 34, 4, 40, ar);
+  o.oca(29, 0, 37, 33, 0, 39, pedra);
+  o.bloco(31, 0, 38, B_("cauldron"));
+  o.bloco(31, 1, 38, B_("piston", "stone"));
+  for (const [x, z] of [[28, 36], [28, 40], [34, 36], [34, 40]]) o.caixa(x, 0, z, x, 3, z, B_("stripped_oak_log", "oak_log", "log"));
+  o.caixa(28, 4, 36, 34, 4, 40, B_("brick_block"));
+  for (let k = 0; k < 6; k++) o.caixa(35, 0, 36 + k, 35, k % 3, 36 + k, barril);
+  // ciprestes ao longo do caminho da entrada
+  for (let k = 16; k <= 34; k += 6) {
+    cipreste(o, k + 3, -k + 3, rnd);
+    cipreste(o, k - 3, -k - 3, rnd);
+  }
+  yield;
+}
+
+/** Salão comprido de troncos com telhado de turfa, lareira no meio e trono do chefe. */
+function* salaoLongo(o, c, rnd) {
+  const ar = AR(), tronco = B_("stripped_spruce_log", "spruce_log", "log"), tabua = B_("spruce_planks", "planks");
+  const turfa = B_("moss_block", "spruce_planks"), y = c.y;
+  const x0 = c.x - 4, x1 = c.x + 4, z0 = c.z - 9, z1 = c.z + 9;
+  o.caixa(x0 - 1, y, z0 - 1, x1 + 1, y + 10, z1 + 1, ar);
+  o.caixa(x0, y - 4, z0, x1, y - 2, z1, B_("cobblestone"));
+  o.caixa(x0, y - 1, z0, x1, y - 1, z1, tabua);
+  yield;
+  o.oca(x0, y, z0, x1, y + 2, z1, tronco);
+  o.caixa(x1, y, c.z - 1, x1, y + 2, c.z + 1, ar); // porta larga voltada para a rua (leste)
+  for (let k = 0; k <= 5; k++) {
+    o.caixa(x0 - 1 + k, y + 3 + k, z0 - 1, x0 - 1 + k, y + 3 + k, z1 + 1, turfa);
+    o.caixa(x1 + 1 - k, y + 3 + k, z0 - 1, x1 + 1 - k, y + 3 + k, z1 + 1, turfa);
+  }
+  for (const z of [z0, z1]) for (let k = 0; k <= 4; k++) o.caixa(x0 + k, y + 3 + k, z, x1 - k, y + 3 + k, z, tabua);
+  // cabeças de dragão de madeira nas pontas da cumeeira
+  for (const [z, d] of [[z0 - 2, -1], [z1 + 2, 1]]) {
+    o.caixa(c.x, y + 8, z, c.x, y + 9, z, B_("spruce_fence", "fence"));
+    o.bloco(c.x, y + 10, z + d, B_("spruce_planks", "planks"));
+  }
+  yield;
+  // interior: lareira comprida, bancos, trono e lanternas
+  o.caixa(c.x, y - 1, c.z - 5, c.x, y - 1, c.z + 5, B_("cobblestone"));
+  for (const z of [c.z - 4, c.z, c.z + 4]) o.bloco(c.x, y, z, B_("campfire"));
+  for (const x of [x0 + 1, x1 - 1]) o.caixa(x, y, z0 + 2, x, y, z1 - 2, B_("spruce_slab", "wooden_slab"));
+  o.caixa(c.x - 1, y, z0 + 1, c.x + 1, y, z0 + 1, tabua);
+  o.bloco(c.x, y + 1, z0 + 1, B_("spruce_stairs", "oak_stairs"));
+  for (const z of [c.z - 6, c.z + 6]) {
+    o.bloco(c.x, y + 6, z, B_("chain"));
+    o.bloco(c.x, y + 5, z, B_("lantern"));
+  }
+  o.bloco(x0 + 1, y, z1 - 1, B_("barrel"));
+  o.bloco(x0 + 1, y, z0 + 1, B_("barrel"));
+  return {
+    papel: "casa", nome: "Salão do Hidromel",
+    porta: { x: x1 + 1, y, z: c.z }, dentro: { x: c.x + 2, y, z: c.z }, cama: { x: c.x + 2, y, z: c.z - 6 },
+    placa: { pos: { x: x1 + 2, z: c.z + 2 }, frente: { x: 1, z: 0 } },
+  };
+}
+
+/** Paliçada de troncos pontudos em volta do povoado, pedras rúnicas e varais de secar peixe. */
+function* nordico(o, rnd) {
+  const tronco = B_("spruce_log", "log"), ponta = B_("spruce_fence", "fence");
+  for (let a = 0; a < 360; a += 1.6) {
+    const r = Math.PI / 180 * a;
+    const x = Math.round(Math.cos(r) * 40), z = Math.round(Math.sin(r) * 40);
+    if (a > 300 && a < 330) continue; // portão nordeste, onde chegam as estradas
+    const y0 = ySolo(o, x, z, 6);
+    o.caixa(x, y0 - 2, z, x, y0 + 3, z, tronco);
+    o.bloco(x, y0 + 4, z, ponta);
+    if (Math.floor(a) % 20 === 0) yield;
+  }
+  for (const s of [-1, 1]) {
+    const x = Math.round(Math.cos(Math.PI / 180 * (315 + s * 17)) * 40), z = Math.round(Math.sin(Math.PI / 180 * (315 + s * 17)) * 40);
+    const y0 = ySolo(o, x, z, 6);
+    o.caixa(x, y0, z, x, y0 + 6, z, tronco);
+    o.bloco(x, y0 + 7, z, B_("lantern"));
+  }
+  const runa = B_("chiseled_stone_bricks", "stone_bricks");
+  for (const [x, z] of [[-13, -15], [14, 15], [-15, 15]]) {
+    const y0 = ySolo(o, x, z);
+    o.caixa(x, y0, z, x, y0 + 2, z, B_("andesite", "stone"));
+    o.bloco(x, y0 + 1, z, runa);
+    o.bloco(x, y0 + 3, z, B_("andesite_wall", "cobblestone_wall"));
+  }
+  for (const [x, z] of [[17, 30], [-30, -28]]) {
+    const y0 = ySolo(o, x, z);
+    o.caixa(x, y0, z, x, y0 + 2, z, ponta);
+    o.caixa(x + 4, y0, z, x + 4, y0 + 2, z, ponta);
+    o.caixa(x, y0 + 3, z, x + 4, y0 + 3, z, B_("spruce_log", "log"));
+    for (let k = 1; k <= 3; k++) o.bloco(x + k, y0 + 2, z, B_("dried_kelp_block", "hay_block"));
+  }
+  yield;
 }
 
 /**
@@ -743,7 +884,7 @@ function* porto(o, tipo, saida) {
       yield;
     }
   }
-  const cores = tipo === "costa" ? ["red", "white"] : ["green", "brown"];
+  const cores = tipo === "costa" ? ["red", "white"] : tipo === "nordico" ? ["red", "white"] : ["green", "brown"];
   const madeira = perm(["minecraft:spruce_planks"]), poste = perm(["minecraft:spruce_log"]);
   const cerca = perm(["minecraft:spruce_fence", "minecraft:oak_fence"]), luz = perm(["minecraft:lantern"]);
   if (melhor) {
@@ -1016,6 +1157,102 @@ export const CIDADE_CASAS = [];
 
 /** @param {Obra} o */
 
+/**
+ * Palácio do Sol (Aurásia, Solcárdia): jardins em quadras com chafariz, colunata,
+ * salão do trono sob uma cúpula dourada e duas torres-minarete com cupulinhas.
+ * Mantém o rei em (0, 1, 4) e os guardas em (±3, 0, -9).
+ */
+function* palacioSol(o, rnd) {
+  const ar = AR(), branco = B_("smooth_quartz", "quartz_block", "calcite"), creme = B_("smooth_sandstone", "sandstone");
+  const ouro = B_("gold_block", "yellow_concrete"), cobre = B_("cut_copper", "yellow_terracotta");
+  const coluna = B_("quartz_pillar", "quartz_block"), vidro = B_("yellow_stained_glass_pane", "glass_pane");
+  const sebe = B_("azalea_leaves", "oak_leaves", "leaves"), agua = B_("water"), luz = B_("lantern");
+  // praça branca e jardins em quatro quadras
+  o.caixa(-15, -1, -15, 15, -1, 15, branco);
+  for (const sx of [-1, 1]) {
+    const xa = sx < 0 ? -13 : 5, xb = sx < 0 ? -5 : 13;
+    o.caixa(xa, -1, -13, xb, -1, -3, B_("grass_block", "grass"));
+    o.oca(xa, 0, -13, xb, 0, -3, sebe);
+    o.caixa(sx < 0 ? -5 : 5, 0, -9, sx < 0 ? -5 : 5, 0, -7, ar); // entrada do canteiro
+    const flores = ["minecraft:sunflower", "minecraft:orange_tulip", "minecraft:allium", "minecraft:dandelion"];
+    for (let k = 0; k < 18; k++) {
+      const x = xa + 1 + Math.floor(rnd() * (xb - xa - 1)), z = -12 + Math.floor(rnd() * 9);
+      o.bloco(x, 0, z, perm([flores[k % 4], "minecraft:red_flower", "minecraft:yellow_flower"]));
+    }
+    o.bloco(sx * 9, 0, -8, B_("orange_terracotta", "terracotta"));
+    o.bloco(sx * 9, 1, -8, B_("flowering_azalea", "azalea", "oak_leaves"));
+  }
+  yield;
+  // chafariz central
+  o.caixa(-2, -1, -11, 2, -1, -7, branco);
+  o.oca(-2, 0, -11, 2, 0, -7, branco);
+  o.caixa(-1, 0, -10, 1, 0, -8, agua);
+  o.caixa(0, 0, -9, 0, 2, -9, coluna);
+  o.bloco(0, 3, -9, agua);
+  // mureta ornamental com portão
+  o.oca(-15, 0, -15, 15, 1, 15, creme);
+  for (let i = -15; i <= 15; i += 3) for (const [x, z] of [[i, -15], [i, 15], [-15, i], [15, i]]) o.bloco(x, 2, z, luz);
+  o.caixa(-2, 0, -15, 2, 2, -15, ar);
+  o.caixa(-2, 0, -15, 2, 2, -15, ar);
+  yield;
+  // corpo do palácio
+  o.caixa(-11, 0, -1, 11, 9, 13, branco);
+  o.caixa(-10, 0, 0, 10, 8, 12, ar);
+  o.caixa(-11, -1, -1, 11, -1, 13, B_("polished_diorite", "smooth_quartz"));
+  o.caixa(-11, 9, -1, 11, 9, 13, cobre);
+  for (let i = -11; i <= 11; i += 2) {
+    o.bloco(i, 10, -1, ouro);
+    o.bloco(i, 10, 13, ouro);
+  }
+  for (const x of [-8, -5, 5, 8]) o.caixa(x, 3, -1, x, 6, -1, vidro);
+  for (const z of [3, 7, 11]) for (const x of [-11, 11]) o.caixa(x, 3, z, x, 6, z, vidro);
+  o.caixa(-2, 0, -1, 2, 4, -1, ar); // portal
+  // colunata na frente
+  o.caixa(-11, 6, -4, 11, 6, -2, branco);
+  for (let x = -11; x <= 11; x += 3) o.caixa(x, 0, -4, x, 5, -4, coluna);
+  o.caixa(-11, 7, -4, 11, 7, -4, ouro);
+  yield;
+  // cúpula dourada sobre o salão do trono
+  for (let k = 0; k <= 6; k++) {
+    const r = Math.sqrt(Math.max(0, 36 - k * k));
+    for (let x = -7; x <= 7; x++)
+      for (let z = -7; z <= 7; z++) {
+        const d = Math.hypot(x, z);
+        if (d <= r && d > r - 1.3) o.bloco(x, 10 + k, 6 + z, k >= 5 ? ouro : cobre);
+      }
+    yield;
+  }
+  o.caixa(0, 17, 6, 0, 18, 6, ouro);
+  o.bloco(0, 19, 6, B_("lightning_rod", "end_rod"));
+  o.caixa(-5, 9, 1, 5, 9, 11, ar);
+  // minaretes
+  for (const x of [-13, 13]) {
+    o.caixa(x - 1, 0, -3, x + 1, 17, -1, creme);
+    o.caixa(x, 1, -2, x, 16, -2, ar);
+    o.caixa(x - 2, 14, -4, x + 2, 14, 0, branco);
+    for (let k = 0; k <= 2; k++) o.caixa(x - 1 + (k > 1 ? 1 : 0), 18 + k, -3 + (k > 1 ? 1 : 0), x + 1 - (k > 1 ? 1 : 0), 18 + k, -1 - (k > 1 ? 1 : 0), ouro);
+    o.bloco(x, 21, -2, B_("lightning_rod", "end_rod"));
+    o.bloco(x, 15, -4, luz);
+    yield;
+  }
+  // salão do trono: tapete, colunas, estrado e trono dourado
+  o.caixa(-1, 0, 0, 1, 0, 9, B_("red_carpet", "carpet"));
+  for (const z of [2, 6, 10]) for (const x of [-6, 6]) {
+    o.caixa(x, 0, z, x, 8, z, coluna);
+    o.bloco(x, 8, z, ouro);
+    o.bloco(x + (x < 0 ? 1 : -1), 6, z, luz);
+  }
+  o.caixa(-3, 0, 3, 3, 0, 8, branco);
+  o.caixa(-1, 1, 6, 1, 1, 6, ouro);
+  o.bloco(0, 1, 5, B_("acacia_stairs", "oak_stairs"));
+  o.caixa(-1, 2, 7, 1, 5, 7, ouro);
+  o.caixa(-2, 1, 8, 2, 7, 8, B_("red_wool", "wool"));
+  o.bloco(-3, 1, 6, B_("chest"));
+  o.bloco(3, 1, 6, B_("bookshelf"));
+  o.bloco(0, 8, 6, B_("lantern"));
+  yield;
+}
+
 export function* gerarCidade(o, nacao, semente) {
   const m = nacao.materiais;
   const rnd = rngDe(semente);
@@ -1072,6 +1309,8 @@ export function* gerarCidade(o, nacao, semente) {
     o.bloco(cx, 19, cz, destaque);
     yield;
   }
+  if (nacao.id === "solcardia") yield* palacioSol(o, rnd);
+  else {
   // castelo: muralha interna, torres e torre de menagem com sala do trono
   o.oca(-14, 0, -14, 14, 9, 14, torre);
   for (let i = -14; i <= 14; i += 2) for (const [x, z] of [[i, -14], [i, 14], [-14, i], [14, i]]) o.bloco(x, 10, z, torre);
@@ -1126,6 +1365,7 @@ export function* gerarCidade(o, nacao, semente) {
   o.bloco(-11, -1, 11, agua);
   for (const [x, z] of [[11, 11], [11, -11], [-11, -11]]) o.bloco(x, 0, z, perm(["minecraft:oak_leaves", "minecraft:azalea_leaves", "minecraft:leaves"]));
   yield;
+  }
   // bairros: casas dos quatro quadrantes e das laterais
   const lotes = [];
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {

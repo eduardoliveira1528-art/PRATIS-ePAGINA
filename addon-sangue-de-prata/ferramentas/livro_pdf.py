@@ -348,7 +348,8 @@ def mapa_svg():
 
 def cap_mundo():
     onde = {"pantano": "pântanos e mangues · casas sobre palafitas", "gelo": "neve e gelo", "deserto": "desertos",
-            "campo": "planícies", "costa": "praias e litoral · palafitas", "floresta": "florestas densas"}
+            "campo": "planícies", "costa": "praias e litoral · palafitas", "floresta": "florestas densas",
+            "vinhedo": "planícies e terras quentes · vinhas em fileiras", "nordico": "terras geladas · casas compridas e paliçada"}
     vilas = "".join(f"<tr><td><b>{e(v['regiao'])}</b></td><td>{e(v['nome'])}</td><td>{e(onde[k])}</td></tr>" for k, v in VILAS.items())
     forts = "".join(f"<tr><td>{slot('sp:colar_' + es['id'])}</td><td>{e(es['nome'])}</td><td><b>{e(es['fortaleza']['nome'])}</b></td>"
                     f"<td>{e(es['mestre'])}</td></tr>" for es in ESCOLAS)

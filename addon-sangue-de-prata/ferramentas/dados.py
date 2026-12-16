@@ -279,6 +279,16 @@ VILAS = {
                  "tronco": ["minecraft:dark_oak_log", "minecraft:log2", "minecraft:log"],
                  "telhado": ["minecraft:dark_oak_planks", "minecraft:planks"], "chao": ["minecraft:coarse_dirt", "minecraft:dirt"],
                  "palafita": False},
+    "vinhedo": {"nome": "Quinta dos Vinhedos", "regiao": "Encostas Douradas",
+                "madeira": ["minecraft:oak_planks", "minecraft:planks"],
+                "tronco": ["minecraft:stripped_oak_log", "minecraft:oak_log", "minecraft:log"],
+                "telhado": ["minecraft:brick_block"], "chao": ["minecraft:gravel", "minecraft:dirt_path", "minecraft:grass_path"],
+                "palafita": False},
+    "nordico": {"nome": "Assentamento do Fiorde", "regiao": "Costas do Norte",
+                "madeira": ["minecraft:spruce_planks", "minecraft:planks"],
+                "tronco": ["minecraft:spruce_log", "minecraft:log"],
+                "telhado": ["minecraft:moss_block", "minecraft:spruce_planks"], "chao": ["minecraft:coarse_dirt", "minecraft:gravel"],
+                "palafita": False},
 }
 
 # ---------------------------------------------------------------------------
